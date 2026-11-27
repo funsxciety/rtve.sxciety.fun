@@ -244,3 +244,16 @@ select {
     --muted: #fff;
   }
 }
+
+.pocket-preview {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+}
+.pocket-preview iframe {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 40vh, 380px);
+  border: 0;
+}

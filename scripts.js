@@ -1341,7 +1341,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 window.addEventListener("load", () => {
   if (!window.isSecureContext || !/^https?:$/.test(location.protocol) || !("serviceWorker" in navigator)) return;
-  navigator.serviceWorker.register("./sw.js?v=12", { updateViaCache: "none" }).catch(error => {
+  navigator.serviceWorker.register("./sw.js?v=13", { updateViaCache: "none" }).catch(error => {
     console.warn("No se pudo activar el modo offline:", error);
   });
 });
