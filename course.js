@@ -265,8 +265,6 @@
     ["dither-gradient", "Dither Gradient"],
     ["halftone-gradient", "Halftone Gradient"]
   ], "rtve.pocket.style");
-  const preview = element("div", "", pocketSettings);
-  preview.className = "pocket-preview";
   const styleStatus = element("p", "", pocketSettings);
   styleStatus.hidden = true;
   styleStatus.setAttribute("role", "status");
@@ -280,24 +278,19 @@
   function applyTheme() {
     styleStatus.hidden = true;
     const enabled = theme.value === "pocket";
-    const inSettings = location.hash === "#ajustes";
     pocketSettings.hidden = !enabled;
     pocketFrame?.remove();
-    document.body.classList.toggle("pocket", enabled && !inSettings);
+    document.body.classList.toggle("pocket", enabled);
     if (!enabled) return;
 
     pocketFrame = document.createElement("iframe");
-    pocketFrame.title = inSettings ? "Vista previa de Pocketstudio" : "Fondo animado Pocketstudio";
+    pocketFrame.title = "Fondo animado Pocketstudio";
     pocketFrame.tabIndex = -1;
-    if (!inSettings) {
-      pocketFrame.id = "pocket-layer";
-      pocketFrame.setAttribute("aria-hidden", "true");
-    }
-    pocketFrame.src = "pocket.html?" + new URLSearchParams({ animal: animal.value, style: style.value, v: "13" });
-    if (inSettings) preview.append(pocketFrame);
-    else document.body.prepend(pocketFrame);
+    pocketFrame.id = "pocket-layer";
+    pocketFrame.setAttribute("aria-hidden", "true");
+    pocketFrame.src = "pocket.html?" + new URLSearchParams({ animal: animal.value, style: style.value, v: "14" });
+    document.body.prepend(pocketFrame);
   }
-  window.addEventListener("hashchange", applyTheme);
   try { theme.value = localStorage.getItem("rtve.fondo") || "kit"; } catch { notice(); }
   theme.onchange = () => { applyTheme(); try { localStorage.setItem("rtve.fondo", theme.value); } catch { notice(); } };
   applyTheme();
