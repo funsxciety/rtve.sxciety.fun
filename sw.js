@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v14`;
+const CACHE_NAME = `${CACHE_PREFIX}v15`;
 const CACHE_FILES = [
-  "./index.html", "./styles.css", "./appearance.js", "./navigation.js?v=14", "./navigation.css?v=14", "./course-modal.css?v=14", "./dashboard.css?v=14", "./course.js?v=14", "./pocket.html", "./pocket-background.js?v=14", "./study-engine.js", "./scripts.js?v=14", "./manifest.webmanifest",
+  "./index.html", "./styles.css", "./appearance.js?v=15", "./navigation.js?v=15", "./navigation.css?v=15", "./course-modal.css?v=15", "./dashboard.css?v=15", "./course.js?v=15", "./pocket.html", "./pocket-background.js?v=15", "./study-engine.js", "./scripts.js?v=15", "./manifest.webmanifest",
   "./pocket-assets/devault/edge.worker.js",
   "./pocket-assets/devault/engine.js",
   "./pocket-assets/devault/fonts.css",

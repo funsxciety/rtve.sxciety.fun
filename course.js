@@ -265,6 +265,17 @@
     ["dither-gradient", "Dither Gradient"],
     ["halftone-gradient", "Halftone Gradient"]
   ], "rtve.pocket.style");
+  const intensity = element("label", "Intensidad del fondo ", pocketSettings);
+  intensity.className = "pocket-intensity";
+  const opacityValue = element("output", "100 %", intensity);
+  opacityValue.id = "pocket-opacity-value";
+  opacityValue.setAttribute("for", "pocket-opacity");
+  const opacity = element("input", "", intensity);
+  opacity.id = "pocket-opacity";
+  opacity.type = "range";
+  opacity.min = "0";
+  opacity.max = "100";
+  opacity.value = "100";
   const styleStatus = element("p", "", pocketSettings);
   styleStatus.hidden = true;
   styleStatus.setAttribute("role", "status");
@@ -288,7 +299,7 @@
     pocketFrame.tabIndex = -1;
     pocketFrame.id = "pocket-layer";
     pocketFrame.setAttribute("aria-hidden", "true");
-    pocketFrame.src = "pocket.html?" + new URLSearchParams({ animal: animal.value, style: style.value, v: "14" });
+    pocketFrame.src = "pocket.html?" + new URLSearchParams({ animal: animal.value, style: style.value, v: "15" });
     document.body.prepend(pocketFrame);
   }
   try { theme.value = localStorage.getItem("rtve.fondo") || "kit"; } catch { notice(); }
