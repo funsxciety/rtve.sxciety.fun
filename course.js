@@ -63,12 +63,85 @@
     el.onclick = action;
     return el;
   }
-  function show(route) {
-    mode = route;
-    dialog.showModal();
-    render();
+  // ModalHost's two cubic segments sampled for the native Web Animations API.
+  const modalEase = "linear(0.0000 0.00%, 0.0525 6.69%, 0.1139 11.57%, 0.1827 14.95%, 0.2572 17.13%, 0.3358 18.43%, 0.4169 19.16%, 0.4989 19.63%, 0.5801 20.13%, 0.6591 21.00%, 0.7341 22.52%, 0.8036 25.02%, 0.8660 28.80%, 0.8941 31.52%, 0.9179 34.95%, 0.9380 39.05%, 0.9545 43.79%, 0.9679 49.13%, 0.9784 55.02%, 0.9864 61.44%, 0.9921 68.34%, 0.9961 75.68%, 0.9985 83.43%, 0.9997 91.55%, 1.0000 100.00%)";
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const title = dialog.querySelector("#course-title");
+  title.tabIndex = -1;
+  let origin;
+  let flight;
+  let contentFade;
+  let closing = false;
+
+  function originMask() {
+    const box = origin.getBoundingClientRect();
+    if (!box.width || !box.height) return "inset(5% round 24px)";
+    return `inset(${box.top}px ${dialog.clientWidth - box.right}px ${dialog.clientHeight - box.bottom}px ${box.left}px round ${getComputedStyle(origin).borderTopLeftRadius})`;
   }
-  function redraw() { save(); render(); }
+
+  function move(opening) {
+    const current = getComputedStyle(dialog).clipPath;
+    const opacity = getComputedStyle(panel).opacity;
+    flight?.cancel();
+    contentFade?.cancel();
+    if (still.matches || !dialog.animate) return Promise.resolve();
+    const full = "inset(0px 0px 0px 0px round 0px)";
+    const originShape = originMask();
+    const from = opening ? originShape : current === "none" ? full : current;
+    const duration = opening ? 700 : 500;
+    const easing = CSS.supports("animation-timing-function", modalEase) ? modalEase : "ease-out";
+    flight = dialog.animate(
+      [{ clipPath: from }, { clipPath: opening ? full : originShape }],
+      { duration, easing, fill: "both" }
+    );
+    contentFade = panel.animate(
+      [{ opacity: opening ? 0 : opacity }, { opacity: opening ? 1 : 0 }],
+      { duration: opening ? 400 : 350, delay: opening ? 150 : 0, easing: "ease-out", fill: "both" }
+    );
+    return flight.finished.catch(() => {});
+  }
+
+  function show(route, trigger) {
+    if (dialog.open) return;
+    mode = route;
+    origin = trigger;
+    render();
+    dialog.showModal();
+    panel.scrollTop = 0;
+    title.focus({ preventScroll: true });
+    move(true);
+  }
+
+  async function dismiss(afterClose) {
+    if (closing || !dialog.open) return;
+    closing = true;
+    await move(false);
+    dialog.close();
+    flight?.cancel();
+    contentFade?.cancel();
+    closing = false;
+    if (afterClose) afterClose();
+    else origin?.focus({ preventScroll: true });
+  }
+
+  still.addEventListener("change", () => {
+    if (still.matches && dialog.open) {
+      flight?.finish();
+      contentFade?.finish();
+    }
+  });
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    dismiss();
+  });
+  function redraw(focusSelector = "h3") {
+    save();
+    render();
+    panel.scrollTop = 0;
+    const target = panel.querySelector(focusSelector) || title;
+    target.tabIndex = -1;
+    target.focus();
+  }
   function render() {
     panel.replaceChildren();
     const guided = mode === "guided";
@@ -102,7 +175,7 @@
       } else {
         element("h3", state.finished ? "Intensivo completado" : "Simulacro final");
         element("p", "40 preguntas de los 18 temas. Verás la corrección al entregar el simulacro.");
-        button(state.finished ? "Repetir simulacro" : "Comenzar simulacro", () => { dialog.close(); document.dispatchEvent(new Event("course-exam")); }, true);
+        button(state.finished ? "Repetir simulacro" : "Comenzar simulacro", () => dismiss(() => document.dispatchEvent(new Event("course-exam"))), true);
       }
       return;
     }
@@ -116,7 +189,7 @@
       element("p", q.explanation);
       element("h4", "Ejemplo del tema");
       element("p", examples[q.tema - 1]);
-      button("Comprobar lo aprendido", () => { answers[q.id] = { choice: null }; redraw(); }, true);
+      button("Comprobar lo aprendido", () => { answers[q.id] = { choice: null }; redraw("h4"); }, true);
       return;
     }
     element("h4", q.question);
@@ -127,15 +200,17 @@
         answers[q.id] = { choice: i };
         if (!guided && !correct && !state.errors.includes(q.id)) state.errors.push(q.id);
         document.dispatchEvent(new CustomEvent("course-answer", { detail: { id: q.id, correct } }));
-        redraw();
+        redraw(".course-feedback");
       });
       el.disabled = Boolean(resolved);
       if (resolved && i === attempt.choice) el.textContent = "Tu respuesta · " + option;
     });
     if (resolved) {
       const correct = attempt.choice === q.answer;
-      element("strong", correct ? "Correcto" : "Respuesta correcta · " + q.options[q.answer]);
-      element("p", q.explanation);
+      const feedback = element("div", "");
+      feedback.className = "course-feedback";
+      element("strong", correct ? "Correcto" : "Respuesta correcta · " + q.options[q.answer], feedback);
+      element("p", q.explanation, feedback);
       button("Continuar", () => {
         delete answers[q.id];
         if (guided) state.positions[state.topic] = (state.positions[state.topic] || 0) + 1;
@@ -145,9 +220,9 @@
       }, true);
     }
   }
-  document.querySelector("#guided").onclick = () => show("guided");
-  document.querySelector("#intensive").onclick = () => show("intensive");
-  document.querySelector("#course-close").onclick = () => dialog.close();
+  document.querySelector("#guided").onclick = event => show("guided", event.currentTarget);
+  document.querySelector("#intensive").onclick = event => show("intensive", event.currentTarget);
+  document.querySelector("#course-close").onclick = () => dismiss();
   document.addEventListener("course-exam-finished", () => { data.intensive.finished = true; save(); });
   document.querySelector("#open-settings").onclick = () => document.querySelector("#settings-dialog").showModal();
   function applyTheme() {

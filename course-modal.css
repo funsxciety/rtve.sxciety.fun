@@ -1,0 +1,45 @@
+#course-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+#course-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+#course-dialog::backdrop {
+  background: transparent;
+}
+
+#course-dialog .game-header {
+  position: static;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, calc((100% - 920px) / 2), env(safe-area-inset-right)) 16px max(20px, calc((100% - 920px) / 2), env(safe-area-inset-left));
+}
+
+#course-dialog .course-content {
+  width: 100%;
+  min-height: 0;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vh, 56px) max(20px, calc((100% - 760px) / 2), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, calc((100% - 760px) / 2), env(safe-area-inset-left));
+}
+
+#course-dialog #course-title:focus {
+  outline: none;
+}

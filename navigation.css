@@ -1,0 +1,93 @@
+.workspace-shell,
+.site-header,
+.site-footer {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+}
+.workspace-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(148px, 16vw, 212px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 28px);
+  padding-top: 16px;
+}
+.workspace-nav {
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--glass-fill, rgb(32 31 44 / 85%));
+  border: 1px solid var(--glass-edge, rgb(255 255 255 / 15%));
+  backdrop-filter: var(--glass-blur, blur(18px));
+  -webkit-backdrop-filter: var(--glass-blur, blur(18px));
+  box-shadow: var(--glass-shadow);
+}
+.workspace-nav nav { display: grid; gap: 4px }
+.workspace-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: white;
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 550;
+}
+.workspace-link:is(:hover,:focus-visible) { background: rgb(255 255 255 / 10%) }
+.workspace-link[aria-current="page"] { background: rgb(255 255 255 / 16%); font-weight: 700 }
+.workspace-link svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.workspace-shell > main {
+  align-self: stretch;
+  min-width: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+.workspace-shell .home-view,
+.workspace-shell .activity-view {
+  min-height: 0;
+  padding: 0 2px 16px;
+}
+.workspace-shell .selection-view {
+  min-height: 0;
+  max-width: none;
+  margin: 0 0 16px;
+}
+.workspace-shell .topic-list {
+  flex: none;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+}
+.activity-grid { display: grid; gap: 16px; margin-top: 16px }
+.activity-view .panel-heading h1 { font-size: clamp(1.9rem, 4vw, 3rem) }
+@media (max-width: 760px) {
+  .workspace-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0,1fr);
+    padding-top: 8px;
+    gap: 10px;
+  }
+  .workspace-nav { padding: 4px; border-radius: 16px }
+  .workspace-nav nav { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px }
+  .workspace-link { justify-content: center; gap: 6px; padding: 6px 2px; font-size: .76rem }
+  .workspace-link svg { width: 16px; height: 16px }
+}
+@media (max-height: 520px) and (min-width: 520px) {
+  .workspace-shell {
+    grid-template-columns: 118px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .workspace-nav nav { grid-template-columns: 1fr }
+}

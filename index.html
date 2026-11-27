@@ -24,15 +24,26 @@
   <link rel="stylesheet" href="styles.css">
   <style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');</style>
   <script src="study-engine.js" defer></script>
-  <script src="scripts.js?v=10" defer></script>
-  <script src="course.js?v=10" defer></script><link rel="stylesheet" href="dashboard.css?v=10">
+  <script src="scripts.js?v=11" defer></script>
+  <script src="course.js?v=11" defer></script><link rel="stylesheet" href="dashboard.css?v=11">
   <script defer src="appearance.js"></script>
+  <link rel="stylesheet" href="navigation.css?v=11">
+  <script defer src="navigation.js?v=11"></script>
+  <link rel="stylesheet" href="course-modal.css?v=11">
 </head>
 <body class="view-home">
-  <header class="site-header"><a class="brand" href="index.html" aria-label="RTVE Estudio, inicio"><span class="brand-mark" aria-hidden="true">r.</span><span>RTVE Estudio<small>Técnica Informática · Banco de datos</small></span></a><div class="header-tools"><button id="open-settings" class="secondary-button" aria-haspopup="dialog">Ajustes</button><button id="show-progress" class="secondary-button progress-button" type="button" aria-haspopup="dialog" aria-controls="progress-dialog">Tu progreso <span aria-hidden="true">↗</span></button></div></header>
+  <header class="site-header"><a class="brand" href="#resumen" aria-label="RTVE Estudio, inicio"><span class="brand-mark" aria-hidden="true">r.</span><span>RTVE Estudio<small>Técnica Informática · Banco de datos</small></span></a><div class="header-tools"><button id="open-settings" class="secondary-button" aria-haspopup="dialog">Ajustes</button><button id="show-progress" class="secondary-button progress-button" type="button" aria-haspopup="dialog" aria-controls="progress-dialog">Tu progreso <span aria-hidden="true">↗</span></button></div></header>
+  <div class="workspace-shell">
+    <aside class="workspace-nav">
+      <nav aria-label="Navegación del panel">
+        <a class="workspace-link" href="#resumen" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM15 3h6v5h-6zM15 12h6v9h-6zM3 15h8v6H3z"/></svg>Resumen</a>
+        <a class="workspace-link" href="#practica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>Práctica</a>
+        <a class="workspace-link" href="#actividad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9v-6"/></svg>Actividad</a>
+      </nav>
+    </aside>
   <main id="main">
     <section id="home-view" class="home-view" aria-labelledby="page-title">
-      <header class="panel-heading"><div><p class="eyebrow">TÉCNICA INFORMÁTICA</p><h1 id="page-title">Panel de estudio</h1></div><div class="study-consistency"><strong id="study-level">Nivel 1</strong><span id="study-xp">0 XP</span><span><strong id="study-streak">0</strong> días seguidos</span></div>
+      <header class="panel-heading"><div><p class="eyebrow">TÉCNICA INFORMÁTICA</p><h1 id="page-title" tabindex="-1">Panel de estudio</h1></div>
 </header>
       <dl class="study-metrics"><div><dt>Hoy</dt><dd id="daily-count">0 / 10</dd></div><div><dt>Repasos pendientes</dt><dd id="due-total">0</dd></div><div><dt>Preguntas practicadas</dt><dd id="tested-total">0</dd></div><div><dt>Consolidadas</dt><dd id="mastered-total">0</dd></div></dl>
 
@@ -40,10 +51,17 @@
         <section class="pretty-container"><div data-v-32393eee class="background" aria-hidden="true"></div><p class="eyebrow">TEMARIO DEL ANEXO 1</p><h2>Estudio guiado</h2><p>18 temas con lecciones, ejemplos y corrección razonada.</p><div class="home-actions"><button class="primary-button" id="guided">Estudiar por temas →</button><button id="intensive" class="secondary-button">Intensivo de 10 jornadas</button></div></section>
         <section class="grid-card" data-v-63d92af5><h2>Objetivo de hoy</h2><label class="sr-only" for="daily-progress">Preguntas distintas completadas hoy</label><progress id="daily-progress" max="10" value="0"></progress>
           <p id="daily-message"></p><button id="start-daily" class="primary-button">Practicar 10 preguntas →</button></section>
-        <section class="grid-card" data-v-63d92af5><h2>Últimos 7 días</h2><ul id="activity-week" class="activity-week" aria-label="Preguntas distintas de los últimos siete días"></ul>
-</section>
+
         <section class="grid-card" data-v-63d92af5><h2>Banco de práctica</h2><div class="library-stats"><span><strong id="question-total">416</strong> preguntas</span><span><strong id="learned-total">0</strong> tarjetas marcadas</span></div>
 <button id="go-play" class="secondary-button">Elegir modalidad →</button></section>
+
+      </div>
+    </section>
+    <section id="activity-view" class="activity-view" aria-labelledby="activity-title" hidden>
+      <header class="panel-heading"><h1 id="activity-title" tabindex="-1">Actividad</h1><div class="study-consistency"><strong id="study-level">Nivel 1</strong><span id="study-xp">0 XP</span><span><strong id="study-streak">0</strong> días seguidos</span></div></header>
+      <div class="activity-grid">
+        <section class="grid-card" data-v-63d92af5><h2>Últimos 7 días</h2><ul id="activity-week" class="activity-week" aria-label="Preguntas distintas de los últimos siete días"></ul>
+</section>
         <section class="grid-card reinforce" data-v-63d92af5><h2>Temas para reforzar</h2><ul id="weak-topics" class="weak-topics"></ul></section>
       </div>
     </section>
@@ -55,6 +73,7 @@
       <div class="selection-actions"><div><p id="selection-count" role="status"></p><p class="best-mark">Mejor marca Kahoot: <strong id="best-score">0</strong></p></div><button id="play-now" type="button" class="primary-button">Jugar ahora <span aria-hidden="true">↗</span></button></div>
     </section>
   </main>
+  </div>
   <footer class="site-footer"><span>Material de preparación · No oficial</span></footer>
   <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><span class="eyebrow">RTVE / ESTUDIO</span><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
         <section id="kahoot-view" class="mode-view" aria-label="Kahoot individual">
