@@ -55,7 +55,9 @@
   overflow-x: clip;
 }
 .workspace-shell .home-view,
-.workspace-shell .activity-view {
+.workspace-shell .activity-view,
+.workspace-shell #settings-view,
+.workspace-shell #progress-view {
   min-height: 0;
   padding: 0 2px 16px;
 }
@@ -80,8 +82,8 @@
     gap: 10px;
   }
   .workspace-nav { padding: 4px; border-radius: 16px }
-  .workspace-nav nav { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px }
-  .workspace-link { justify-content: center; gap: 6px; padding: 6px 2px; font-size: .76rem }
+  .workspace-nav nav { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 2px }
+  .workspace-link { flex-direction: column; justify-content: center; gap: 4px; padding: 5px 1px; text-align: center; line-height: 1.15; font-size: clamp(.65rem, 2.7vw, .78rem) }
   .workspace-link svg { width: 16px; height: 16px }
 }
 @media (max-height: 520px) and (min-width: 520px) {
@@ -89,5 +91,7 @@
     grid-template-columns: 118px minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
   }
+  .workspace-nav { max-height: 100%; overflow-y: auto }
   .workspace-nav nav { grid-template-columns: 1fr }
+  .workspace-link { flex-direction: row; justify-content: flex-start; gap: 6px; padding-inline: 6px }
 }

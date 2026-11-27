@@ -224,8 +224,59 @@
   document.querySelector("#intensive").onclick = event => show("intensive", event.currentTarget);
   document.querySelector("#course-close").onclick = () => dismiss();
   document.addEventListener("course-exam-finished", () => { data.intensive.finished = true; save(); });
-  document.querySelector("#open-settings").onclick = () => document.querySelector("#settings-dialog").showModal();
+  const pocketSettings = document.querySelector("#pocket-settings");
+  function preferenceControl(id, title, options, storageKey) {
+    const label = element("label", title, pocketSettings);
+    const select = element("select", "", label);
+    select.id = id;
+    for (const [value, caption] of options) select.add(new Option(caption, value));
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (options.some(([value]) => value === saved)) select.value = saved;
+    } catch { notice(); }
+    select.addEventListener("change", () => {
+      try { localStorage.setItem(storageKey, select.value); } catch { notice(); }
+      applyTheme();
+    });
+    return select;
+  }
+  const animal = preferenceControl("pocket-animal", "Animal", [
+    ["butterflies", "Mariposas"], ["koi", "Carpas koi"], ["jellyfish", "Medusas"],
+    ["dragonflies", "Libélulas"], ["frogs", "Ranas"], ["cranes", "Grullas"], ["crabs", "Cangrejos"]
+  ], "rtve.pocket.animal");
+  const style = preferenceControl("pocket-style", "Estilo visual", [
+    ["pocketstudio", "Pocketstudio original"],
+    ["devault", "Devault"],
+    ["mono", "Mono"],
+    ["terminal", "Old monitor"],
+    ["amber", "Amber glow"],
+    ["matrix", "Digital rain"],
+    ["newsprint", "Printed page"],
+    ["braille", "Braille"],
+    ["halftone", "Halftone"],
+    ["colour", "True colour"],
+    ["bricks", "Brick mosaic"],
+    ["tiles", "Letter tiles"],
+    ["film", "Film"],
+    ["particle", "Particle"],
+    ["tiles-grey", "Grey tiles"],
+    ["ascii-gradient", "ASCII Gradient"],
+    ["binary-gradient", "Binary Gradient"],
+    ["dither-gradient", "Dither Gradient"],
+    ["halftone-gradient", "Halftone Gradient"]
+  ], "rtve.pocket.style");
+  const styleStatus = element("p", "", pocketSettings);
+  styleStatus.hidden = true;
+  styleStatus.setAttribute("role", "status");
+  window.addEventListener("message", event => {
+    if (event.origin !== location.origin || event.source !== document.querySelector("#pocket-layer")?.contentWindow ||
+        event.data?.type !== "pocket-style-unavailable") return;
+    styleStatus.textContent = "Este navegador no ha podido mostrar el estilo seleccionado. Se muestra el estilo original.";
+    styleStatus.hidden = false;
+  });
   function applyTheme() {
+    styleStatus.hidden = true;
+    pocketSettings.hidden = theme.value !== "pocket";
     document.querySelector("#pocket-layer")?.remove();
     document.body.classList.toggle("pocket", theme.value === "pocket");
     if (theme.value === "pocket") {
@@ -234,7 +285,7 @@
       frame.title = "Fondo animado Pocketstudio";
       frame.tabIndex = -1;
       frame.setAttribute("aria-hidden", "true");
-      frame.src = "pocket.html";
+      frame.src = "pocket.html?" + new URLSearchParams({ animal: animal.value, style: style.value });
       document.body.prepend(frame);
     }
   }

@@ -746,7 +746,7 @@ document.addEventListener("DOMContentLoaded", () => {
     byId("selection-count").textContent = `${state.temas.length} ${state.temas.length === 1 ? "tema" : "temas"} · ${count} preguntas`;
     byId("play-now").disabled = count === 0;
     renderDashboard();
-    if (byId("progress-dialog").open) renderProgress();
+    if (!byId("progress-view").hidden) renderProgress();
   }
 
   function stopTimer() {
@@ -1209,13 +1209,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   byId("go-home").addEventListener("click", () => { setView("home"); byId("go-play").focus(); });
   byId("play-now").addEventListener("click", () => openGame());
-  byId("show-progress").addEventListener("click", () => {
-    renderProgress();
-    byId("progress-dialog").showModal();
-    byId("progress-dialog").scrollTop = 0;
-  });
-  byId("close-progress").addEventListener("click", () => byId("progress-dialog").close());
-  byId("progress-dialog").addEventListener("close", () => byId("show-progress").focus());
+  byId("progress-view").addEventListener("view-enter", renderProgress);
   byId("close-game").addEventListener("click", () => byId("game-dialog").close());
   byId("game-dialog").addEventListener("close", () => {
     pauseKahoot();
@@ -1347,7 +1341,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 window.addEventListener("load", () => {
   if (!window.isSecureContext || !/^https?:$/.test(location.protocol) || !("serviceWorker" in navigator)) return;
-  navigator.serviceWorker.register("./sw.js?v=11", { updateViaCache: "none" }).catch(error => {
+  navigator.serviceWorker.register("./sw.js?v=12", { updateViaCache: "none" }).catch(error => {
     console.warn("No se pudo activar el modo offline:", error);
   });
 });

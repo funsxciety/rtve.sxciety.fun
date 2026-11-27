@@ -8,7 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const openPractice = document.getElementById("go-play");
   const openHome = document.getElementById("go-home");
   const links = Array.from(document.querySelectorAll(".workspace-link"));
-  const routes = { resumen: home, practica: practice, actividad: activity };
+  const routes = {
+    resumen: home,
+    practica: practice,
+    actividad: activity,
+    progreso: document.getElementById("progress-view"),
+    ajustes: document.getElementById("settings-view")
+  };
   let moving = false;
 
   function currentRoute() {
@@ -29,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (link.hash === "#" + route) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
+    if (route === "progreso") routes.progreso.dispatchEvent(new Event("view-enter"));
     main.scrollTop = 0;
     if (focus && !document.querySelector("dialog[open]")) {
       routes[route].querySelector("h1").focus({ preventScroll: true });

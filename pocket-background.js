@@ -4353,4 +4353,24 @@ class AsciiAnimalsAnimation {
     this.renderer.render(this.flock, FIXED_TIMESTEP);
   }
 }
-new AsciiAnimalsAnimation(document.querySelector("canvas"), { animal: "butterflies", theme: "dark" });
+const preferences = new URLSearchParams(location.search);
+const animalKey = preferences.get("animal");
+const animation = new AsciiAnimalsAnimation(document.querySelector("canvas"), {
+  animal: Object.hasOwn(ANIMALS, animalKey) ? animalKey : "butterflies",
+  theme: "dark",
+});
+
+async function applyStyle(id) {
+  if (!id || id === "pocketstudio") return;
+  const reportFailure = () => parent.postMessage({ type: "pocket-style-unavailable" }, location.origin);
+  try {
+    const [{ DevaultThemeRenderer }, { i: presets }] = await Promise.all([
+      import("./pocket-assets/devault-renderer.js"), import("./pocket-assets/devault/engine.js")
+    ]);
+    const preset = presets.find(candidate => candidate.id === id);
+    if (!preset) return;
+    const renderer = new DevaultThemeRenderer(animation, { onError: reportFailure });
+    await renderer.setPreset(preset);
+  } catch { reportFailure(); }
+}
+applyStyle(preferences.get("style"));
