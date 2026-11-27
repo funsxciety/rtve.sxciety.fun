@@ -35,3 +35,36 @@ body.pocket {isolation:isolate;background:#151419}
 }
 @media(prefers-reduced-motion:reduce){.background:before,.background:after{animation:none!important}}
 @media(max-width:600px){.site-header{gap:6px}.brand small{display:none}.header-tools{gap:6px}.theme-label{font-size:.68rem}.pretty-container,.practice-panel{padding:24px}.selection-view{padding:14px}}
+:root {color-scheme:light}
+.home-view {display:block;padding:24px 0 32px}
+.panel-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:var(--paper);border-radius:24px}
+.panel-heading h1 {font-size:clamp(1.9rem,4vw,3rem);line-height:1.12}
+.panel-heading .eyebrow {margin-bottom:6px}
+.study-consistency {font-size:.78rem}
+.home-view .study-metrics {margin:16px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.study-metrics>div {background:var(--paper);padding:18px;border-radius:18px;border:1px solid var(--line)}
+.study-metrics dt {font-size:.78rem}
+.study-metrics dd {font-size:1.8rem;font-variant-numeric:tabular-nums}
+.panel-grid {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.grid-card,.panel-grid .pretty-container {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:16px;border-radius:24px;padding:24px;min-width:0}
+.grid-card {background:var(--paper);color:var(--ink)}
+.grid-card h2,.panel-grid h2 {font-size:1.35rem;letter-spacing:-.035em}
+.grid-card p,.panel-grid .pretty-container p {line-height:1.5}
+.grid-card>button {align-self:start;margin-top:auto}
+.panel-grid .home-actions {justify-content:start}
+.home-actions>button {min-width:0}
+.reinforce {grid-column:1/-1}
+.reinforce ul {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.header-tools .secondary-button,.secondary-button {background:var(--paper);color:var(--ink);border-color:var(--line)}
+.pocket .site-header,.pocket .site-footer {background:#191721;color:#fff;border-radius:16px;padding-inline:12px}
+.pretty-choice__options {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pretty-choice__option {border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 20px}
+.pretty-choice__option.selected {background:#514180;color:white}
+#settings-dialog {width:min(440px,calc(100% - 32px))}
+@media(max-width:700px){
+.panel-grid {grid-template-columns:minmax(0,1fr)}
+.home-view .study-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.panel-heading {align-items:start;flex-direction:column}
+.study-metrics>div {padding:12px}
+.site-header .header-tools button {min-width:0;padding:8px;font-size:.75rem}
+}

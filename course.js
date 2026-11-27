@@ -149,6 +149,7 @@
   document.querySelector("#intensive").onclick = () => show("intensive");
   document.querySelector("#course-close").onclick = () => dialog.close();
   document.addEventListener("course-exam-finished", () => { data.intensive.finished = true; save(); });
+  document.querySelector("#open-settings").onclick = () => document.querySelector("#settings-dialog").showModal();
   function applyTheme() {
     document.querySelector("#pocket-layer")?.remove();
     document.body.classList.toggle("pocket", theme.value === "pocket");

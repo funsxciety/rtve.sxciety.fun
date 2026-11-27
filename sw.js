@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const CACHE_NAME = `${CACHE_PREFIX}v10`;
 const CACHE_FILES = [
-  "./index.html", "./styles.css", "./dashboard.css", "./course.js", "./pocket.html", "./pocket-background.js", "./study-engine.js", "./scripts.js?v=9", "./manifest.webmanifest",
+  "./index.html", "./styles.css", "./appearance.js", "./dashboard.css?v=10", "./course.js?v=10", "./pocket.html", "./pocket-background.js", "./study-engine.js", "./scripts.js?v=10", "./manifest.webmanifest",
   "./icons/favicon.ico",
   ...[16, 32, 48, 64, 72, 96, 120, 128, 144, 152, 167, 180, 192, 256, 384, 512, 1024].map(size => `./icons/icon-${size}.png`),
   "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"
