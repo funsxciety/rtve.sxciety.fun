@@ -956,6 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       saved.study.exams.push({ day: Study.day(answeredAt), correct: grade.correct, wrong: grade.wrong, blank: grade.blank, total: round.deck.length, net: grade.net });
     });
+    if (round === intensiveRound) document.dispatchEvent(new Event("course-exam-finished"));
     byId("exam-confirm").disabled = false;
     if (state.quiz !== round || !byId("game-dialog").open) return;
     renderQuiz();
@@ -1188,6 +1189,18 @@ document.addEventListener("DOMContentLoaded", () => {
     else { startFlashSession(); byId("flash-card").focus(); }
   }
 
+  let intensiveRound = null;
+  document.addEventListener("course-answer", ({detail}) => {
+    saveProgress(saved => Study.answer(saved.study, detail.id, detail.correct, new Date()));
+  });
+  document.addEventListener("course-exam", () => {
+    selectTopics(Object.keys(TOPIC_NAMES).map(Number));
+    switchMode("exam");
+    const groups = Object.keys(TOPIC_NAMES).map(n => shuffle(filteredQuestions([Number(n)])));
+    const core = groups.flatMap(group => group.splice(0, 2));
+    openGame(shuffle([...core, ...shuffle(groups.flat()).slice(0, EXAM_LENGTH - core.length)]));
+    intensiveRound = state.quiz;
+  });
   byId("go-play").addEventListener("click", () => { setView("selection"); byId("selection-title").focus(); });
   byId("start-daily").addEventListener("click", () => {
     selectTopics(Object.keys(TOPIC_NAMES).map(Number));

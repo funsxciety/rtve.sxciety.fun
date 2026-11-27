@@ -25,16 +25,21 @@
   <style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');</style>
   <script src="study-engine.js" defer></script>
   <script src="scripts.js" defer></script>
+  <script src="course.js" defer></script><link rel="stylesheet" href="dashboard.css">
 </head>
 <body class="view-home">
-  <header class="site-header"><a class="brand" href="index.html" aria-label="RTVE Estudio, inicio"><span class="brand-mark" aria-hidden="true">r.</span><span>RTVE Estudio<small>Técnica Informática · Banco de datos</small></span></a><div class="header-tools"><span class="local-badge">Solo tú. A tu ritmo.</span><button id="show-progress" class="secondary-button progress-button" type="button" aria-haspopup="dialog" aria-controls="progress-dialog">Tu progreso <span aria-hidden="true">↗</span></button></div></header>
+  <header class="site-header"><a class="brand" href="index.html" aria-label="RTVE Estudio, inicio"><span class="brand-mark" aria-hidden="true">r.</span><span>RTVE Estudio<small>Técnica Informática · Banco de datos</small></span></a><div class="header-tools"><label class="theme-label">Fondo <select id="theme-choice"><option value="kit">Dashboard</option><option value="pocket">Pocketstudio</option></select></label><button id="show-progress" class="secondary-button progress-button" type="button" aria-haspopup="dialog" aria-controls="progress-dialog">Tu progreso <span aria-hidden="true">↗</span></button></div></header>
   <main id="main">
     <section id="home-view" class="home-view" aria-labelledby="page-title">
-      <p class="eyebrow">UN POCO CADA DÍA</p>
-      <h1 id="page-title">Tu próxima respuesta<br>empieza aquí.</h1>
-      <p class="intro-copy">Elige qué estudiar. Entiende el porqué. Vuelve a intentarlo.</p>
-      <div class="library-stats"><span><strong id="question-total">416</strong> preguntas</span><span><strong>18</strong> temas oficiales</span><span><strong id="learned-total">0</strong> tarjetas marcadas por ti</span></div>
-      <div class="home-actions"><button id="go-play" class="primary-button" type="button">Empezar a estudiar <span aria-hidden="true">↗</span></button><button id="start-daily" class="secondary-button" type="button">Plan diario · 10 preguntas <span aria-hidden="true">→</span></button></div>
+      <div class="pretty-container"><div data-v-32393eee class="background" aria-hidden="true"></div>
+        <p class="eyebrow">TÉCNICA INFORMÁTICA · RTVE</p>
+        <h1 id="page-title">Cuaderno de estudio</h1>
+        <p>Prepara los 18 temas del anexo, desde los primeros conceptos hasta el simulacro.</p>
+        <div class="home-actions"><button class="primary-button" id="guided">Estudiar por temas →</button><button id="intensive" class="secondary-button">Intensivo de 10 jornadas</button></div>
+      </div>
+      <div class="practice-panel"><h2>Banco de práctica</h2>
+      <div class="library-stats"><span><strong id="question-total">416</strong> preguntas</span><span><strong id="learned-total">0</strong> tarjetas marcadas</span></div>
+      <div class="home-actions"><button id="go-play" class="secondary-button">Elegir modalidad</button><button id="start-daily" class="secondary-button">Plan diario · 10 preguntas</button></div></div>
       <details class="study-overview"><summary>Tu estudio de hoy</summary>
         <div class="overview-content">
           <dl class="study-metrics"><div><dt>Hoy</dt><dd id="daily-count">0 / 10</dd></div><div><dt>Repasos pendientes</dt><dd id="due-total">0</dd></div><div><dt>Preguntas practicadas</dt><dd id="tested-total">0</dd></div><div><dt>Consolidadas</dt><dd id="mastered-total">0</dd></div></dl>
@@ -118,6 +123,7 @@
           <div id="flash-empty" class="empty-state" hidden><span aria-hidden="true">◇</span><h3 id="flash-empty-title">Sin tarjetas pendientes.</h3><p id="flash-empty-message" class="muted"></p><button type="button" id="restart-flash" class="secondary-button">Volver a repasar</button></div>
         </section>
   </div></div></dialog>
+  <dialog id="course-dialog" class="progress-dialog" aria-labelledby="course-title"><header class="game-header"><h2 id="course-title"></h2><button class="secondary-button" id="course-close">Cerrar</button></header><div class="course-content" id="lesson"></div></dialog>
   <dialog id="progress-dialog" class="progress-dialog" aria-labelledby="progress-title">
     <header class="game-header"><div><span class="eyebrow">EN ESTE NAVEGADOR</span><h2 id="progress-title">Tu progreso</h2></div><button id="close-progress" class="secondary-button" type="button" aria-label="Cerrar tu progreso">Cerrar <span aria-hidden="true">×</span></button></header>
     <div class="progress-content">
