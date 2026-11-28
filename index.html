@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111111">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RTVE Estudio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Estudia los 18 temas de Técnica Informática RTVE con 416 preguntas, test, Trivial y flashcards.">
+  <title>RTVE Estudio · Técnica Informática</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="icons/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/icon-180.png" sizes="180x180">
+  <link rel="apple-touch-icon" href="icons/icon-167.png" sizes="167x167">
+  <link rel="apple-touch-icon" href="icons/icon-152.png" sizes="152x152">
+  <link rel="apple-touch-icon" href="icons/icon-120.png" sizes="120x120">
+  <script defer src="./app.js"></script>
+  <script type="module" crossorigin src="./assets/index-CwFJF2yN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DGQxkYVH.css">
+</head>
+<body class="view-home">
+  <div id="app" class="app-main">
+    <div class="app-container">
+      <main id="main" class="app-view">
+        <div class="app-view-content">
+    <section id="home-view" class="home-view" aria-labelledby="page-title">
+      <header class="panel-heading"><div><p class="eyebrow">TÉCNICA INFORMÁTICA</p><h1 id="page-title" tabindex="-1">Panel de estudio</h1></div>
+</header>
+      <dl class="study-metrics"><div><dt>Hoy</dt><dd id="daily-count">0 / 10</dd></div><div><dt>Repasos pendientes</dt><dd id="due-total">0</dd></div><div><dt>Preguntas practicadas</dt><dd id="tested-total">0</dd></div><div><dt>Consolidadas</dt><dd id="mastered-total">0</dd></div></dl>
+
+      <div class="panel-grid">
+        <section class="pretty-container"><div data-v-32393eee class="background" aria-hidden="true"></div><p class="eyebrow">TEMARIO DEL ANEXO 1</p><h2>Estudio guiado</h2><p>18 temas con lecciones, ejemplos y corrección razonada.</p><div class="home-actions"><button class="primary-button" id="guided">Estudiar por temas →</button><button id="intensive" class="secondary-button">Intensivo de 10 jornadas</button></div></section>
+        <section class="grid-card" data-v-63d92af5><h2>Objetivo de hoy</h2><label class="sr-only" for="daily-progress">Preguntas distintas completadas hoy</label><progress id="daily-progress" max="10" value="0"></progress>
+          <p id="daily-message"></p><button id="start-daily" class="primary-button">Practicar 10 preguntas →</button></section>
+
+        <section class="grid-card" data-v-63d92af5><h2>Banco de práctica</h2><div class="library-stats"><span><strong id="question-total">416</strong> preguntas</span><span><strong id="learned-total">0</strong> tarjetas marcadas</span></div>
+<button id="go-play" class="secondary-button">Elegir modalidad →</button></section>
+
+      </div>
+    </section>
+    <section id="activity-view" class="activity-view" aria-labelledby="activity-title" hidden>
+      <header class="panel-heading"><h1 id="activity-title" tabindex="-1">Actividad</h1><div class="study-consistency"><strong id="study-level">Nivel 1</strong><span id="study-xp">0 XP</span><span><strong id="study-streak">0</strong> días seguidos</span></div></header>
+      <div class="activity-grid">
+        <section class="grid-card" data-v-63d92af5><h2>Últimos 7 días</h2><ul id="activity-week" class="activity-week" aria-label="Preguntas distintas de los últimos siete días"></ul>
+</section>
+        <section class="grid-card reinforce" data-v-63d92af5><h2>Temas para reforzar</h2><ul id="weak-topics" class="weak-topics"></ul></section>
+      </div>
+    </section>
+    <section id="selection-view" class="selection-view" aria-labelledby="selection-title" hidden>
+      <div class="selection-heading"><div><p class="eyebrow">TU SESIÓN, TUS TEMAS</p><h1 id="selection-title" tabindex="-1">¿Qué quieres estudiar?</h1></div><button id="go-home" class="text-button" type="button">← Inicio</button></div>
+      <nav class="mode-switch" aria-label="Modo de estudio"></nav>
+      <p id="mode-description" class="mode-description"></p>
+      <fieldset class="topic-picker"><legend>Temario oficial · Anexo 1</legend><div class="topic-tools"><span>Incluye los temas que quieras</span><div><button id="select-all" type="button" class="text-button">Todos</button><button id="select-none" type="button" class="text-button">Ninguno</button></div></div><div id="topic-list" class="topic-list"></div></fieldset>
+      <div class="selection-actions"><div><p id="selection-count" role="status"></p><p class="best-mark">Mejor marca Kahoot: <strong id="best-score">0</strong></p></div><button id="play-now" type="button" class="primary-button">Jugar ahora <span aria-hidden="true">↗</span></button></div>
+    </section>
+    <section id="progress-view" class="activity-view" aria-labelledby="progress-title" hidden>
+      <header class="panel-heading"><h1 id="progress-title" tabindex="-1">Tu progreso</h1></header>
+      <div class="activity-grid">
+        <div class="grid-card progress-content">
+          <p id="progress-save-status" class="muted" role="status"></p>
+          <dl class="progress-summary">
+            <div><dt>Preguntas practicadas</dt><dd id="progress-tested">0</dd></div>
+            <div><dt>Consolidadas</dt><dd id="progress-mastered">0</dd></div>
+            <div><dt>Repasos pendientes</dt><dd id="progress-due">0</dd></div>
+            <div><dt>Mejor Kahoot</dt><dd id="progress-best">0</dd></div>
+            <div><dt>Flashcards: «Aprendido» manual</dt><dd id="progress-learned">0</dd></div>
+            <div><dt>Flashcards: «Repasar» manual</dt><dd id="progress-review">0</dd></div>
+            <div><dt>Temas completados en Trivial</dt><dd id="progress-trivial">0 / 18</dd></div>
+          </dl>
+          <section class="exam-history" aria-labelledby="exam-history-title"><h2 id="exam-history-title">Últimos simulacros</h2><ul id="progress-exams" class="progress-exams"></ul></section>
+          <h2>Progreso por tema</h2>
+          <p class="muted">Una pregunta se consolida tras tres repasos programados correctos en días distintos. «Aprendido» en flashcards es una marca manual y no se evalúa. En Trivial, tres aciertos completan una pieza del tablero.</p>
+          <ul id="progress-topics" class="progress-topics"></ul>
+          <p id="progress-legacy" class="muted" hidden></p>
+          <p class="muted">Se conserva al cerrar y al volver sin conexión, después de cargar la aplicación online. Si borras los datos de este sitio, perderás el progreso. No se sincroniza con otros dispositivos.</p>
+        </div>
+      </div>
+    </section>
+    <section id="settings-view" class="activity-view" aria-labelledby="settings-title" hidden>
+      <header class="panel-heading"><h1 id="settings-title" tabindex="-1">Ajustes</h1></header>
+      <div class="activity-grid">
+        <section class="grid-card" aria-labelledby="appearance-title">
+          <h2>Navegación</h2><div id="nav-settings"></div>
+          <h2 id="appearance-title">Apariencia</h2>
+          <div id="appearance-options"></div>
+          <select aria-label="Fondo del panel" id="theme-choice"><option value="kit">Dashboard</option><option value="pocket">Pocketstudio</option></select>
+          <div id="pocket-settings"></div>
+        </section>
+      </div>
+    </section>
+          <footer class="site-footer"><span>Material de preparación · No oficial</span></footer>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="rtve-ui"></div>
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><span class="eyebrow">RTVE / ESTUDIO</span><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
+        <section id="kahoot-view" class="mode-view" aria-label="Kahoot individual">
+          <div id="kahoot-play" hidden>
+            <div class="question-meta"><p id="kahoot-meta"></p><span id="kahoot-position"></span></div>
+            <div id="timed-hud"><div class="timer-row"><span><strong id="timer-seconds">30</strong> s <span id="timer-state">restantes</span></span><button type="button" id="pause-timer" class="text-button" aria-pressed="false">Pausar</button></div><progress id="timer-progress" class="timer-progress" max="30" value="30" aria-label="Tiempo restante en segundos"></progress></div>
+            <div id="study-session-hud" class="session-hud" hidden><strong id="session-kind"></strong><span id="session-state"></span></div>
+            <h3 id="kahoot-question" class="question-title" tabindex="-1"></h3>
+            <div id="kahoot-options" class="answer-options" aria-label="Opciones de respuesta"></div>
+            <div id="kahoot-feedback" class="feedback" role="status" hidden></div>
+            <button type="button" id="mark-doubt" class="secondary-button" hidden>La acerté con dudas</button>
+            <div id="exam-controls" class="exam-controls" hidden><button type="button" id="exam-prev" class="text-button">← Anterior</button><button type="button" id="exam-clear" class="text-button">Dejar en blanco</button><button type="button" id="exam-next" class="text-button">Siguiente →</button><button type="button" id="exam-finish" class="primary-button">Terminar simulacro</button></div>
+            <div id="exam-submit-area" class="exam-submit-area" hidden><p id="exam-submit-summary"></p><div class="exam-submit-actions"><button type="button" id="exam-confirm" class="primary-button">Corregir simulacro</button><button type="button" id="exam-cancel" class="secondary-button">Seguir revisando</button></div></div>
+            <div class="question-bottom"><span><span id="kahoot-score-label">ACIERTOS</span> <strong id="kahoot-score">0</strong> <span id="kahoot-score-unit"></span></span><span class="keyboard-hint">Teclas 1–4 para responder</span></div>
+            <p id="kahoot-note" class="session-note"></p>
+            <button type="button" id="kahoot-next" class="primary-button" hidden>Siguiente pregunta <span aria-hidden="true">→</span></button>
+          </div>
+          <section id="kahoot-result" class="result-panel" aria-labelledby="result-title" hidden>
+            <span class="result-symbol" aria-hidden="true">✓</span><p class="eyebrow">ENTRENAMIENTO COMPLETADO</p>
+            <h3 id="result-title" tabindex="-1">Una sesión más.<br>Un paso adelante.</h3>
+            <div class="result-score"><strong id="result-score">0</strong><span id="result-score-unit">puntos</span></div>
+            <p id="result-accuracy" class="muted"></p>
+            <p id="result-summary" class="result-summary"></p>
+            <section id="result-review-area" aria-label="Repaso de preguntas pendientes"><p id="result-review-meta" class="muted"></p><h4 id="result-review-question"></h4><div id="result-review" class="feedback"></div><div class="pager"><button id="review-prev" type="button" class="text-button" aria-label="Pregunta pendiente anterior">←</button><span id="result-review-position"></span><button id="review-next" type="button" class="text-button" aria-label="Pregunta pendiente siguiente">→</button></div></section>
+            <button type="button" id="practice-missed" class="secondary-button" hidden>Practicar los errores</button>
+            <button type="button" id="restart-kahoot" class="primary-button">Otra ronda <span aria-hidden="true">↗</span></button>
+          </section>
+        </section>
+
+        <section id="trivial-view" class="mode-view" aria-label="Trivial por categorías" hidden>
+          <div id="trivial-board-area"><div class="board-status"><span id="trivial-progress-text"></span><span>3 aciertos por tema</span></div><progress id="trivial-progress" max="54" value="0" aria-label="Aciertos del tablero"></progress><div id="trivial-board" class="trivial-board" aria-label="Temas del tablero"></div><div class="pager"><button id="board-prev" type="button" class="text-button" aria-label="Temas anteriores">←</button><span id="board-position"></span><button id="board-next" type="button" class="text-button" aria-label="Temas siguientes">→</button></div></div>
+          <div id="trivial-complete" class="board-complete" role="status" hidden><h3>Tablero completo.</h3><p>Has completado todos los temas seleccionados.</p><button id="reset-trivial" type="button" class="primary-button">Nuevo tablero</button></div>
+          <div id="trivial-play" class="trivial-play" hidden>
+            <div class="question-meta"><p id="trivial-meta"></p><span id="trivial-position"></span></div>
+            <h3 id="trivial-question" class="question-title" tabindex="-1"></h3>
+            <div id="trivial-options" class="answer-options" aria-label="Opciones de respuesta"></div>
+            <div id="trivial-feedback" class="feedback" role="status" hidden></div>
+            <button type="button" id="trivial-next" class="primary-button" hidden>Volver al tablero <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="flashcards-view" class="mode-view" aria-label="Flashcards de repaso" hidden>
+          <div class="flash-scopes" aria-label="Filtrar tarjetas"></div>
+          <div id="flash-session">
+            <div class="question-meta"><p id="flash-meta"></p><span id="flash-position"></span></div>
+            <div class="flash-stage">
+              <button type="button" id="flash-card" class="flash-card" aria-pressed="false" aria-label="Mostrar respuesta">
+                <span class="flash-inner">
+                  <span id="flash-front-face" class="flash-face flash-front"><span class="tiny-label">PREGUNTA</span><strong id="flash-front" class="flash-question"></strong><span class="flip-hint">Toca para descubrir <span aria-hidden="true">↻</span></span></span>
+                  <span id="flash-back-face" class="flash-face flash-back" aria-hidden="true"><span class="tiny-label">RESPUESTA</span><strong id="flash-answer" class="flash-question"></strong><span id="flash-explanation" class="flash-explanation"></span><span class="flip-hint">Toca para volver <span aria-hidden="true">↻</span></span></span>
+                </span>
+              </button>
+            </div>
+            <p id="flash-guidance" class="flash-guidance">Primero intenta responder. Después gira la tarjeta.</p>
+            <div class="flash-actions"><button type="button" id="mark-review" class="secondary-button" disabled>Repasar <span aria-hidden="true">↻</span></button><button type="button" id="mark-learned" class="primary-button" disabled>Aprendido <span aria-hidden="true">✓</span></button></div>
+            <button type="button" id="skip-flash" class="text-button skip-flash">Saltar esta tarjeta →</button>
+          </div>
+          <div id="flash-empty" class="empty-state" hidden><span aria-hidden="true">◇</span><h3 id="flash-empty-title">Sin tarjetas pendientes.</h3><p id="flash-empty-message" class="muted"></p><button type="button" id="restart-flash" class="secondary-button">Volver a repasar</button></div>
+        </section>
+  </div></div></dialog>
+  <dialog id="course-dialog" class="progress-dialog" aria-labelledby="course-title"><header class="game-header"><h2 id="course-title"></h2><button class="secondary-button" id="course-close">Cerrar</button></header><div class="course-content" id="lesson"></div></dialog>
+  <p id="storage-notice" class="storage-notice" role="status" hidden>No se puede leer o guardar el progreso. Los cambios se conservan en esta sesión; los datos anteriores no se han borrado.</p>
+  <noscript><p class="storage-notice">Activa JavaScript para estudiar.</p></noscript>
+</body>
+</html>
