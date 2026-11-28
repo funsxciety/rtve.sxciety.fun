@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="icons/icon-152.png" sizes="152x152">
   <link rel="apple-touch-icon" href="icons/icon-120.png" sizes="120x120">
   <script defer src="./app.js"></script>
-  <script type="module" crossorigin src="./assets/index-DaQKRH9w.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DbEUAcyU.css">
+  <script type="module" crossorigin src="./assets/index-HEGAP9Hs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNreHYAe.css">
 </head>
 <body class="view-home">
   <div id="app" class="app-main">
@@ -98,12 +98,12 @@
     </div>
   </div>
   <div id="rtve-ui"></div>
-  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><span class="eyebrow">RTVE / ESTUDIO</span><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
         <section id="kahoot-view" class="mode-view" aria-label="Kahoot individual">
-          <div id="kahoot-play" hidden>
+          <div id="kahoot-play" class="test-sheet" hidden>
             <div class="question-meta"><p id="kahoot-meta"></p><span id="kahoot-position"></span></div>
             <div id="timed-hud"><div class="timer-row"><span><strong id="timer-seconds">30</strong> s <span id="timer-state">restantes</span></span><button type="button" id="pause-timer" class="text-button" aria-pressed="false">Pausar</button></div><progress id="timer-progress" class="timer-progress" max="30" value="30" aria-label="Tiempo restante en segundos"></progress></div>
-            <div id="study-session-hud" class="session-hud" hidden><strong id="session-kind"></strong><span id="session-state"></span></div>
+            <progress id="question-progress" class="question-progress" aria-label="Posición en la sesión"></progress>
             <h3 id="kahoot-question" class="question-title" tabindex="-1"></h3>
             <div id="kahoot-options" class="answer-options" aria-label="Opciones de respuesta"></div>
             <div id="kahoot-feedback" class="feedback" role="status" hidden></div>
@@ -111,7 +111,7 @@
             <div id="exam-controls" class="exam-controls" hidden><button type="button" id="exam-prev" class="text-button">← Anterior</button><button type="button" id="exam-clear" class="text-button">Dejar en blanco</button><button type="button" id="exam-next" class="text-button">Siguiente →</button><button type="button" id="exam-finish" class="primary-button">Terminar simulacro</button></div>
             <div id="exam-submit-area" class="exam-submit-area" hidden><p id="exam-submit-summary"></p><div class="exam-submit-actions"><button type="button" id="exam-confirm" class="primary-button">Corregir simulacro</button><button type="button" id="exam-cancel" class="secondary-button">Seguir revisando</button></div></div>
             <div class="question-bottom"><span><span id="kahoot-score-label">ACIERTOS</span> <strong id="kahoot-score">0</strong> <span id="kahoot-score-unit"></span></span><span class="keyboard-hint">Teclas 1–4 para responder</span></div>
-            <p id="kahoot-note" class="session-note"></p>
+            <details class="session-rules"><summary>Cómo se puntúa</summary><p id="kahoot-note" class="session-note"></p></details>
             <button type="button" id="kahoot-next" class="primary-button" hidden>Siguiente pregunta <span aria-hidden="true">→</span></button>
           </div>
           <section id="kahoot-result" class="result-panel" aria-labelledby="result-title" hidden>

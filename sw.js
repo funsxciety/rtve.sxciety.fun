@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = "rtve-estudio-pwa-a08780a928c0b1b6";
+const CACHE_NAME = "rtve-estudio-pwa-28cbf416766329b6";
 const CACHE_FILES = [
   "./app.js",
   "./assets/0026-get-fonts.gstatic.com__s_dmsans_v17_rP2Hp2ywxg089UriCZOIHTWEBlw-BNY05QUC.woff2",
@@ -13,8 +13,8 @@ const CACHE_FILES = [
   "./assets/0040-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrgdmhHkjkotbA-DqVHphH-.woff2",
   "./assets/0041-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrkdmhHkjkotbA-Dyk9XLrL.woff2",
   "./assets/0042-get-onts.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko-pyAoGB9p.woff2",
-  "./assets/index-DaQKRH9w.js",
-  "./assets/index-DbEUAcyU.css",
+  "./assets/index-BNreHYAe.css",
+  "./assets/index-HEGAP9Hs.js",
   "./icons/favicon.ico",
   "./icons/icon-1024.png",
   "./icons/icon-120.png",
