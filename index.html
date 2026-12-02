@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="icons/icon-152.png" sizes="152x152">
   <link rel="apple-touch-icon" href="icons/icon-120.png" sizes="120x120">
   <script defer src="./app.js"></script>
-  <script type="module" crossorigin src="./assets/index-BaJJk-Zf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DbBzZdQ-.css">
+  <script type="module" crossorigin src="./assets/index-DCXlXIl4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-sdKt13y9.css">
 </head>
 <body class="view-home">
   <div id="app" class="app-main">
@@ -52,9 +52,11 @@
     </section>
     <section id="selection-view" class="selection-view" aria-labelledby="selection-title" hidden>
       <div class="selection-heading"><div><p class="eyebrow">TU SESIÓN, TUS TEMAS</p><h1 id="selection-title" tabindex="-1">¿Qué quieres estudiar?</h1></div><button id="go-home" class="text-button" type="button">← Inicio</button></div>
+      <div class="session-toolbar"><div id="bank-source-picker"></div><p id="bank-source-note" class="session-source-note">Las preguntas anteriores se clasifican por el temario actual.</p></div>
+      <div class="bank-filter" hidden><label for="bank-source">Preguntas de la sesión</label><select id="bank-source"><option value="all">Todo el banco · los 18 temas</option><option value="historical">Solo exámenes anteriores revisados</option><option value="own">Solo preguntas propias del temario</option></select></div>
       <nav class="mode-switch" aria-label="Modo de estudio"></nav>
       <p id="mode-description" class="mode-description"></p>
-      <div class="bank-filter"><label for="bank-source">Preguntas de la sesión</label><select id="bank-source"><option value="all">Todo el banco · los 18 temas</option><option value="historical">Solo exámenes anteriores revisados</option><option value="own">Solo preguntas propias del temario</option></select><p id="bank-source-note">Las preguntas anteriores se clasifican por el temario actual.</p></div>
+
       <fieldset class="topic-picker"><legend>Temario oficial · Anexo 1</legend><div class="topic-tools"><span>Incluye los temas que quieras</span><div><button id="select-all" type="button" class="text-button">Todos</button><button id="select-none" type="button" class="text-button">Ninguno</button></div></div><div id="topic-list" class="topic-list"></div></fieldset>
       <div class="selection-actions"><div><p id="selection-count" role="status"></p><p class="best-mark">Mejor marca Kahoot: <strong id="best-score">0</strong></p></div><button id="play-now" type="button" class="primary-button">Jugar ahora <span aria-hidden="true">↗</span></button></div>
     </section>
@@ -72,6 +74,7 @@
             <div><dt>Flashcards: «Repasar» manual</dt><dd id="progress-review">0</dd></div>
             <div><dt>Temas completados en Trivial</dt><dd id="progress-trivial">0 / 18</dd></div>
           </dl>
+          <section class="adaptive-overview" aria-labelledby="adaptive-title"><p class="eyebrow">APRENDIZAJE ADAPTATIVO</p><h2 id="adaptive-title">Tu próximo paso, con más criterio</h2><p id="adaptive-status" role="status"></p><dl class="progress-summary"><div><dt>Respuestas analizadas</dt><dd id="adaptive-observations">0</dd></div><div><dt>Tiempo mediano activo</dt><dd id="adaptive-time">—</dd></div><div><dt>Preguntas que te llevan más tiempo</dt><dd id="adaptive-slow">0</dd></div><div><dt>Preguntas para reforzar</dt><dd id="adaptive-fragile">0</dd></div></dl><ul id="adaptive-focus" class="progress-exams"></ul><p class="muted">El tiempo es una señal, no una nota: se ajusta a la longitud de la pregunta y a tu ritmo. Se excluyen pestañas ocultas y pausas largas. Los aciertos con ayuda y las repeticiones inmediatas no equivalen a recuerdo consolidado. La selección se adapta en práctica, plan diario, Kahoot, Trivial y flashcards. Los simulacros mantienen su reparto y el estudio guiado conserva el orden de las lecciones.</p></section>
           <section class="exam-history" aria-labelledby="exam-history-title"><h2 id="exam-history-title">Últimos simulacros</h2><ul id="progress-exams" class="progress-exams"></ul></section>
           <h2>Progreso por tema</h2>
           <p class="muted">Una pregunta se consolida tras tres repasos programados correctos en días distintos. «Aprendido» en flashcards es una marca manual y no se evalúa. En Trivial, tres aciertos completan una pieza del tablero.</p>
