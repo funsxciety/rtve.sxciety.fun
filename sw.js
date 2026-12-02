@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = "rtve-estudio-pwa-984b225b58d8f11c";
+const CACHE_NAME = "rtve-estudio-pwa-bef4d258b095533d";
 const CACHE_FILES = [
   "./app.js",
   "./assets/0026-get-fonts.gstatic.com__s_dmsans_v17_rP2Hp2ywxg089UriCZOIHTWEBlw-BNY05QUC.woff2",
