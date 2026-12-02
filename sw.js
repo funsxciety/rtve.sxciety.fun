@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = "rtve-estudio-pwa-a08780a928c0b1b6";
+const CACHE_NAME = "rtve-estudio-pwa-8b738e30e59ae583";
 const CACHE_FILES = [
   "./app.js",
   "./assets/0026-get-fonts.gstatic.com__s_dmsans_v17_rP2Hp2ywxg089UriCZOIHTWEBlw-BNY05QUC.woff2",
@@ -13,8 +13,19 @@ const CACHE_FILES = [
   "./assets/0040-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrgdmhHkjkotbA-DqVHphH-.woff2",
   "./assets/0041-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrkdmhHkjkotbA-Dyk9XLrL.woff2",
   "./assets/0042-get-onts.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko-pyAoGB9p.woff2",
-  "./assets/index-DaQKRH9w.js",
-  "./assets/index-DbEUAcyU.css",
+  "./assets/index-BaJJk-Zf.js",
+  "./assets/index-DbBzZdQ-.css",
+  "./exam-media/TEI-2020-032.webp",
+  "./exam-media/TEI-2023-027.webp",
+  "./exam-media/TEI-2023-085.webp",
+  "./exam-media/TEI-P2025-007.webp",
+  "./exam-media/TEI-P2025-014.webp",
+  "./exam-media/TEI-P2025-019.webp",
+  "./exam-media/TEI-P2025-023.webp",
+  "./exam-media/TEI-P2025-025.webp",
+  "./exam-media/TEI-P2025-029.webp",
+  "./exam-media/TEI-P2025-030.webp",
+  "./exam-media/TEI-P2025-034.webp",
   "./icons/favicon.ico",
   "./icons/icon-1024.png",
   "./icons/icon-120.png",

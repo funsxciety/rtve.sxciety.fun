@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="icons/icon-152.png" sizes="152x152">
   <link rel="apple-touch-icon" href="icons/icon-120.png" sizes="120x120">
   <script defer src="./app.js"></script>
-  <script type="module" crossorigin src="./assets/index-DaQKRH9w.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DbEUAcyU.css">
+  <script type="module" crossorigin src="./assets/index-BaJJk-Zf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DbBzZdQ-.css">
 </head>
 <body class="view-home">
   <div id="app" class="app-main">
@@ -28,7 +28,7 @@
       <main id="main" class="app-view">
         <div class="app-view-content">
     <section id="home-view" class="home-view" aria-labelledby="page-title">
-      <header class="panel-heading"><div><p class="eyebrow">TÉCNICA INFORMÁTICA</p><h1 id="page-title" tabindex="-1">Panel de estudio</h1></div>
+      <header class="panel-heading"><div><p class="eyebrow">TÉCNICA INFORMÁTICA</p><h1 id="page-title" tabindex="-1">Un poco cada día.<br>Mucho más cerca.</h1><p class="view-intro">Tu espacio para preparar Técnica Informática. Continúa a tu ritmo y haz que cada sesión cuente.</p></div>
 </header>
       <dl class="study-metrics"><div><dt>Hoy</dt><dd id="daily-count">0 / 10</dd></div><div><dt>Repasos pendientes</dt><dd id="due-total">0</dd></div><div><dt>Preguntas practicadas</dt><dd id="tested-total">0</dd></div><div><dt>Consolidadas</dt><dd id="mastered-total">0</dd></div></dl>
 
@@ -37,7 +37,7 @@
         <section class="grid-card" data-v-63d92af5><h2>Objetivo de hoy</h2><label class="sr-only" for="daily-progress">Preguntas distintas completadas hoy</label><progress id="daily-progress" max="10" value="0"></progress>
           <p id="daily-message"></p><button id="start-daily" class="primary-button">Practicar 10 preguntas →</button></section>
 
-        <section class="grid-card" data-v-63d92af5><h2>Banco de práctica</h2><div class="library-stats"><span><strong id="question-total">416</strong> preguntas</span><span><strong id="learned-total">0</strong> tarjetas marcadas</span></div>
+        <section class="grid-card" data-v-63d92af5><h2>Banco de práctica</h2><div class="library-stats"><span><strong id="question-total">783</strong> preguntas</span><span><strong id="learned-total">0</strong> tarjetas marcadas</span></div>
 <button id="go-play" class="secondary-button">Elegir modalidad →</button></section>
 
       </div>
@@ -54,11 +54,12 @@
       <div class="selection-heading"><div><p class="eyebrow">TU SESIÓN, TUS TEMAS</p><h1 id="selection-title" tabindex="-1">¿Qué quieres estudiar?</h1></div><button id="go-home" class="text-button" type="button">← Inicio</button></div>
       <nav class="mode-switch" aria-label="Modo de estudio"></nav>
       <p id="mode-description" class="mode-description"></p>
+      <div class="bank-filter"><label for="bank-source">Preguntas de la sesión</label><select id="bank-source"><option value="all">Todo el banco · los 18 temas</option><option value="historical">Solo exámenes anteriores revisados</option><option value="own">Solo preguntas propias del temario</option></select><p id="bank-source-note">Las preguntas anteriores se clasifican por el temario actual.</p></div>
       <fieldset class="topic-picker"><legend>Temario oficial · Anexo 1</legend><div class="topic-tools"><span>Incluye los temas que quieras</span><div><button id="select-all" type="button" class="text-button">Todos</button><button id="select-none" type="button" class="text-button">Ninguno</button></div></div><div id="topic-list" class="topic-list"></div></fieldset>
       <div class="selection-actions"><div><p id="selection-count" role="status"></p><p class="best-mark">Mejor marca Kahoot: <strong id="best-score">0</strong></p></div><button id="play-now" type="button" class="primary-button">Jugar ahora <span aria-hidden="true">↗</span></button></div>
     </section>
     <section id="progress-view" class="activity-view" aria-labelledby="progress-title" hidden>
-      <header class="panel-heading"><h1 id="progress-title" tabindex="-1">Tu progreso</h1></header>
+      <header class="panel-heading"><div><p class="eyebrow">CADA SESIÓN CUENTA</p><h1 id="progress-title" tabindex="-1">Tu progreso</h1><p class="view-intro">Lo que ya sabes y lo que puedes seguir reforzando.</p></div></header>
       <div class="activity-grid">
         <div class="grid-card progress-content">
           <p id="progress-save-status" class="muted" role="status"></p>
@@ -81,7 +82,7 @@
       </div>
     </section>
     <section id="settings-view" class="activity-view" aria-labelledby="settings-title" hidden>
-      <header class="panel-heading"><h1 id="settings-title" tabindex="-1">Ajustes</h1></header>
+      <header class="panel-heading"><div><p class="eyebrow">A TU MANERA</p><h1 id="settings-title" tabindex="-1">Ajustes</h1><p class="view-intro">Haz de este espacio un lugar cómodo para concentrarte.</p></div></header>
       <div class="activity-grid">
         <section class="grid-card" aria-labelledby="appearance-title">
           <h2>Navegación</h2><div id="nav-settings"></div>
@@ -100,14 +101,20 @@
   <div id="rtve-ui"></div>
   <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><span class="eyebrow">RTVE / ESTUDIO</span><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
         <section id="kahoot-view" class="mode-view" aria-label="Kahoot individual">
-          <div id="kahoot-play" hidden>
+          <aside id="question-rail" class="question-rail" aria-label="Preguntas de la sesión"><div class="rail-heading"><strong>Preguntas</strong><span id="rail-count"></span></div><div id="question-thumbnails" class="question-thumbnails"></div><p class="rail-legend">○ En blanco · ● Respondida<br>⚑ Con dudas · ✓ Correcta · × Error</p></aside>
+          <div id="quiz-stage" class="quiz-stage"><div id="kahoot-play" class="question-card" hidden>
             <div class="question-meta"><p id="kahoot-meta"></p><span id="kahoot-position"></span></div>
             <div id="timed-hud"><div class="timer-row"><span><strong id="timer-seconds">30</strong> s <span id="timer-state">restantes</span></span><button type="button" id="pause-timer" class="text-button" aria-pressed="false">Pausar</button></div><progress id="timer-progress" class="timer-progress" max="30" value="30" aria-label="Tiempo restante en segundos"></progress></div>
             <div id="study-session-hud" class="session-hud" hidden><strong id="session-kind"></strong><span id="session-state"></span></div>
+            <div id="exam-clock" class="exam-clock" hidden><span>Tiempo restante</span><strong id="exam-time" role="timer" aria-label="Tiempo restante">120:00</strong><span id="exam-clock-note">50 + 10 de reserva</span></div>
             <h3 id="kahoot-question" class="question-title" tabindex="-1"></h3>
+            <div id="question-media" class="question-media" hidden></div>
+            <p id="question-instructions" class="question-instructions">Elige una respuesta. Puedes tachar opciones para descartarlas.</p>
             <div id="kahoot-options" class="answer-options" aria-label="Opciones de respuesta"></div>
             <div id="kahoot-feedback" class="feedback" role="status" hidden></div>
             <button type="button" id="mark-doubt" class="secondary-button" hidden>La acerté con dudas</button>
+            <div class="question-tools"><button type="button" id="exam-flag" class="text-button" hidden>⚑ Marcar con dudas</button><button type="button" id="practice-skip" class="text-button" hidden>No lo sé · dejar en blanco</button><button type="button" id="review-summary" class="text-button" hidden>Volver al resultado</button></div>
+            <div id="review-navigation" class="review-navigation" hidden><button type="button" id="review-question-prev" class="text-button">← Anterior</button><button type="button" id="review-question-next" class="text-button">Siguiente →</button></div>
             <div id="exam-controls" class="exam-controls" hidden><button type="button" id="exam-prev" class="text-button">← Anterior</button><button type="button" id="exam-clear" class="text-button">Dejar en blanco</button><button type="button" id="exam-next" class="text-button">Siguiente →</button><button type="button" id="exam-finish" class="primary-button">Terminar simulacro</button></div>
             <div id="exam-submit-area" class="exam-submit-area" hidden><p id="exam-submit-summary"></p><div class="exam-submit-actions"><button type="button" id="exam-confirm" class="primary-button">Corregir simulacro</button><button type="button" id="exam-cancel" class="secondary-button">Seguir revisando</button></div></div>
             <div class="question-bottom"><span><span id="kahoot-score-label">ACIERTOS</span> <strong id="kahoot-score">0</strong> <span id="kahoot-score-unit"></span></span><span class="keyboard-hint">Teclas 1–4 para responder</span></div>
@@ -120,10 +127,12 @@
             <div class="result-score"><strong id="result-score">0</strong><span id="result-score-unit">puntos</span></div>
             <p id="result-accuracy" class="muted"></p>
             <p id="result-summary" class="result-summary"></p>
+            <div id="topic-diagnosis" class="topic-diagnosis"></div>
+            <button type="button" id="review-all" class="secondary-button">Revisar todas las preguntas</button>
             <section id="result-review-area" aria-label="Repaso de preguntas pendientes"><p id="result-review-meta" class="muted"></p><h4 id="result-review-question"></h4><div id="result-review" class="feedback"></div><div class="pager"><button id="review-prev" type="button" class="text-button" aria-label="Pregunta pendiente anterior">←</button><span id="result-review-position"></span><button id="review-next" type="button" class="text-button" aria-label="Pregunta pendiente siguiente">→</button></div></section>
             <button type="button" id="practice-missed" class="secondary-button" hidden>Practicar los errores</button>
             <button type="button" id="restart-kahoot" class="primary-button">Otra ronda <span aria-hidden="true">↗</span></button>
-          </section>
+          </section></div>
         </section>
 
         <section id="trivial-view" class="mode-view" aria-label="Trivial por categorías" hidden>
