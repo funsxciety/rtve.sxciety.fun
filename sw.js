@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = "rtve-estudio-pwa-ba56a1a978b7b873";
+const CACHE_NAME = "rtve-estudio-pwa-984b225b58d8f11c";
 const CACHE_FILES = [
   "./app.js",
   "./assets/0026-get-fonts.gstatic.com__s_dmsans_v17_rP2Hp2ywxg089UriCZOIHTWEBlw-BNY05QUC.woff2",
@@ -13,8 +13,8 @@ const CACHE_FILES = [
   "./assets/0040-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrgdmhHkjkotbA-DqVHphH-.woff2",
   "./assets/0041-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrkdmhHkjkotbA-Dyk9XLrL.woff2",
   "./assets/0042-get-onts.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko-pyAoGB9p.woff2",
-  "./assets/index-BYpBNm_3.js",
-  "./assets/index-DL2a9vTk.css",
+  "./assets/index-BfqNxbAB.js",
+  "./assets/index-DJOxkLuZ.css",
   "./exam-media/TEI-2020-032.webp",
   "./exam-media/TEI-2023-027.webp",
   "./exam-media/TEI-2023-085.webp",

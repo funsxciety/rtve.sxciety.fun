@@ -19,8 +19,8 @@
   <link rel="apple-touch-icon" href="icons/icon-152.png" sizes="152x152">
   <link rel="apple-touch-icon" href="icons/icon-120.png" sizes="120x120">
   <script defer src="./app.js"></script>
-  <script type="module" crossorigin src="./assets/index-BYpBNm_3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DL2a9vTk.css">
+  <script type="module" crossorigin src="./assets/index-BfqNxbAB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DJOxkLuZ.css">
 </head>
 <body class="view-home">
   <div id="app" class="app-main">
@@ -28,12 +28,12 @@
       <main id="main" class="app-view">
         <div class="app-view-content">
     <section id="home-view" class="home-view" aria-labelledby="page-title">
-      <header class="panel-heading"><div><p class="eyebrow">TÉCNICA INFORMÁTICA</p><h1 id="page-title" tabindex="-1">Un poco cada día.<br>Mucho más cerca.</h1><p class="view-intro">Tu espacio para preparar Técnica Informática. Continúa a tu ritmo y haz que cada sesión cuente.</p></div>
+      <header class="panel-heading"><div><h1 id="page-title" tabindex="-1">Técnica Informática</h1></div>
 </header>
       <dl class="study-metrics"><div><dt>Hoy</dt><dd id="daily-count">0 / 10</dd></div><div><dt>Repasos pendientes</dt><dd id="due-total">0</dd></div><div><dt>Preguntas practicadas</dt><dd id="tested-total">0</dd></div><div><dt>Consolidadas</dt><dd id="mastered-total">0</dd></div></dl>
 
       <div class="panel-grid">
-        <section class="pretty-container"><div data-v-32393eee class="background" aria-hidden="true"></div><p class="eyebrow">TEMARIO DEL ANEXO 1</p><h2>Estudio guiado</h2><p>18 temas con lecciones, ejemplos y corrección razonada.</p><div class="home-actions"><button class="primary-button" id="guided">Estudiar por temas →</button><button id="intensive" class="secondary-button">Intensivo de 10 jornadas</button></div></section>
+        <section class="pretty-container"><div data-v-32393eee class="background" aria-hidden="true"></div><h2>Estudio guiado</h2><p>18 temas del Anexo 1</p><div class="home-actions"><button class="primary-button" id="guided">Estudiar por temas →</button><button id="intensive" class="secondary-button">Intensivo de 10 jornadas</button></div></section>
         <section class="grid-card" data-v-63d92af5><h2>Objetivo de hoy</h2><label class="sr-only" for="daily-progress">Preguntas distintas completadas hoy</label><progress id="daily-progress" max="10" value="0"></progress>
           <p id="daily-message"></p><button id="start-daily" class="primary-button">Practicar 10 preguntas →</button></section>
 
@@ -51,20 +51,30 @@
       </div>
     </section>
     <section id="selection-view" class="selection-view" aria-labelledby="selection-title" hidden>
-      <div class="selection-heading"><div><p class="eyebrow">TU SESIÓN, TUS TEMAS</p><h1 id="selection-title" tabindex="-1">¿Qué quieres estudiar?</h1></div><button id="go-home" class="text-button" type="button">← Inicio</button></div>
-      <div class="session-toolbar"><div id="bank-source-picker"></div><p id="bank-source-note" class="session-source-note">Las preguntas anteriores se clasifican por el temario actual.</p></div>
+      <div class="selection-heading"><h1 id="selection-title" tabindex="-1">Práctica</h1><div id="bank-source-picker"></div></div>
+      <p id="bank-source-note" class="session-source-note" role="status"></p>
       <div class="bank-filter" hidden><label for="bank-source">Preguntas de la sesión</label><select id="bank-source"><option value="all">Todo el banco · los 18 temas</option><option value="historical">Solo exámenes anteriores revisados</option><option value="own">Solo preguntas propias del temario</option></select></div>
       <nav class="mode-switch" aria-label="Modo de estudio"></nav>
-      <p id="mode-description" class="mode-description"></p>
-
-      <fieldset class="topic-picker"><legend>Temario oficial · Anexo 1</legend><div class="topic-tools"><span>Incluye los temas que quieras</span><div><button id="select-all" type="button" class="text-button">Todos</button><button id="select-none" type="button" class="text-button">Ninguno</button></div></div><div id="topic-list" class="topic-list"></div></fieldset>
-      <div class="selection-actions"><div><p id="selection-count" role="status"></p><p class="best-mark">Mejor marca Kahoot: <strong id="best-score">0</strong></p></div><button id="play-now" type="button" class="primary-button">Jugar ahora <span aria-hidden="true">↗</span></button></div>
+      <fieldset class="topic-picker">
+        <legend>Temario oficial · Anexo 1</legend>
+        <div class="topic-tools">
+          <details class="mode-help"><summary>Ayuda del modo</summary><p id="mode-description" class="mode-description"></p></details>
+          <div><button id="select-all" type="button" class="text-button" aria-label="Seleccionar todos los temas">Todos</button><button id="select-none" type="button" class="text-button" aria-label="Quitar todos los temas">Ninguno</button></div>
+        </div>
+        <div id="topic-list" class="topic-list"></div>
+        <div id="topic-pager" class="pager" hidden>
+          <button id="topic-prev" type="button" class="text-button" aria-label="Temas anteriores" aria-controls="topic-list">←</button>
+          <span id="topic-page" role="status"></span>
+          <button id="topic-next" type="button" class="text-button" aria-label="Temas siguientes" aria-controls="topic-list">→</button>
+        </div>
+      </fieldset>
+      <div class="selection-actions"><button id="go-home" class="text-button" type="button">Inicio</button><div><p id="selection-count" role="status"></p><p class="best-mark" hidden>Mejor marca Kahoot: <strong id="best-score">0</strong></p></div><button id="play-now" type="button" class="primary-button">Jugar ahora <span aria-hidden="true">↗</span></button></div>
     </section>
     <section id="progress-view" class="activity-view" aria-labelledby="progress-title" hidden>
-      <header class="panel-heading"><div><p class="eyebrow">CADA SESIÓN CUENTA</p><h1 id="progress-title" tabindex="-1">Tu progreso</h1><p class="view-intro">Lo que ya sabes y lo que puedes seguir reforzando.</p></div></header>
+      <header class="panel-heading"><div><h1 id="progress-title" tabindex="-1">Tu progreso</h1></div></header>
       <div class="activity-grid">
         <div class="grid-card progress-content">
-          <p id="progress-save-status" class="muted" role="status"></p>
+          <p id="progress-save-status" class="muted" role="status" hidden></p>
           <dl class="progress-summary">
             <div><dt>Preguntas practicadas</dt><dd id="progress-tested">0</dd></div>
             <div><dt>Consolidadas</dt><dd id="progress-mastered">0</dd></div>
@@ -74,25 +84,25 @@
             <div><dt>Flashcards: «Repasar» manual</dt><dd id="progress-review">0</dd></div>
             <div><dt>Temas completados en Trivial</dt><dd id="progress-trivial">0 / 18</dd></div>
           </dl>
-          <section class="adaptive-overview" aria-labelledby="adaptive-title"><p class="eyebrow">APRENDIZAJE ADAPTATIVO</p><h2 id="adaptive-title">Tu próximo paso, con más criterio</h2><p id="adaptive-status" role="status"></p><dl class="progress-summary"><div><dt>Respuestas analizadas</dt><dd id="adaptive-observations">0</dd></div><div><dt>Tiempo mediano activo</dt><dd id="adaptive-time">—</dd></div><div><dt>Preguntas que te llevan más tiempo</dt><dd id="adaptive-slow">0</dd></div><div><dt>Preguntas para reforzar</dt><dd id="adaptive-fragile">0</dd></div></dl><ul id="adaptive-focus" class="progress-exams"></ul><p class="muted">El tiempo es una señal, no una nota: se ajusta a la longitud de la pregunta y a tu ritmo. Se excluyen pestañas ocultas y pausas largas. Los aciertos con ayuda y las repeticiones inmediatas no equivalen a recuerdo consolidado. La selección se adapta en práctica, plan diario, Kahoot, Trivial y flashcards. Los simulacros mantienen su reparto y el estudio guiado conserva el orden de las lecciones.</p></section>
-          <section class="exam-history" aria-labelledby="exam-history-title"><h2 id="exam-history-title">Últimos simulacros</h2><ul id="progress-exams" class="progress-exams"></ul></section>
-          <h2>Progreso por tema</h2>
+          <section class="adaptive-overview" aria-labelledby="adaptive-title"><h2 id="adaptive-title">Aprendizaje adaptativo</h2><p id="adaptive-status" role="status"></p><details name="progress-detail" class="view-detail"><summary>Detalle del aprendizaje</summary><dl class="progress-summary"><div><dt>Respuestas analizadas</dt><dd id="adaptive-observations">0</dd></div><div><dt>Tiempo mediano activo</dt><dd id="adaptive-time">—</dd></div><div><dt>Preguntas que te llevan más tiempo</dt><dd id="adaptive-slow">0</dd></div><div><dt>Preguntas para reforzar</dt><dd id="adaptive-fragile">0</dd></div></dl><ul id="adaptive-focus" class="progress-exams"></ul><p class="muted">El tiempo es una señal, no una nota: se ajusta a la longitud de la pregunta y a tu ritmo. Se excluyen pestañas ocultas y pausas largas. Los aciertos con ayuda y las repeticiones inmediatas no equivalen a recuerdo consolidado. La selección se adapta en práctica, plan diario, Kahoot, Trivial y flashcards. Los simulacros mantienen su reparto y el estudio guiado conserva el orden de las lecciones.</p></details></section>
+          <details name="progress-detail" class="view-detail"><summary>Últimos simulacros</summary><ul id="progress-exams" class="progress-exams"></ul></details>
+          <details name="progress-detail" class="view-detail"><summary>Progreso por tema</summary>
           <p class="muted">Una pregunta se consolida tras tres repasos programados correctos en días distintos. «Aprendido» en flashcards es una marca manual y no se evalúa. En Trivial, tres aciertos completan una pieza del tablero.</p>
-          <ul id="progress-topics" class="progress-topics"></ul>
+          <ul id="progress-topics" class="progress-topics"></ul></details>
           <p id="progress-legacy" class="muted" hidden></p>
-          <p class="muted">Se conserva al cerrar y al volver sin conexión, después de cargar la aplicación online. Si borras los datos de este sitio, perderás el progreso. No se sincroniza con otros dispositivos.</p>
+          <details name="progress-detail" class="view-detail"><summary>Guardado del progreso</summary><p class="muted">El progreso se guarda en este navegador y está disponible sin conexión. Si borras los datos del sitio, perderás el progreso.</p></details>
         </div>
       </div>
     </section>
     <section id="settings-view" class="activity-view" aria-labelledby="settings-title" hidden>
-      <header class="panel-heading"><div><p class="eyebrow">A TU MANERA</p><h1 id="settings-title" tabindex="-1">Ajustes</h1><p class="view-intro">Haz de este espacio un lugar cómodo para concentrarte.</p></div></header>
+      <header class="panel-heading"><div><h1 id="settings-title" tabindex="-1">Ajustes</h1></div></header>
       <div class="activity-grid">
         <section class="grid-card" aria-labelledby="appearance-title">
           <h2>Navegación</h2><div id="nav-settings"></div>
           <h2 id="appearance-title">Apariencia</h2>
           <div id="appearance-options"></div>
           <select aria-label="Fondo del panel" id="theme-choice"><option value="kit">Dashboard</option><option value="pocket">Pocketstudio</option></select>
-          <div id="pocket-settings"></div>
+          <details class="view-detail pocket-detail"><summary>Personalizar Pocketstudio</summary><div id="pocket-settings"></div></details>
         </section>
       </div>
     </section>
@@ -102,9 +112,9 @@
     </div>
   </div>
   <div id="rtve-ui"></div>
-  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><span class="eyebrow">RTVE / ESTUDIO</span><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title"><div class="game-shell"><header class="game-header"><div><h2 id="game-title">Kahoot</h2></div><button id="close-game" type="button" class="secondary-button" aria-label="Cerrar juego y volver a la selección">Cerrar <span aria-hidden="true">×</span></button></header><div class="game-content">
         <section id="kahoot-view" class="mode-view" aria-label="Kahoot individual">
-          <aside id="question-rail" class="question-rail" aria-label="Preguntas de la sesión"><div class="rail-heading"><strong>Preguntas</strong><span id="rail-count"></span></div><div id="question-thumbnails" class="question-thumbnails"></div><p class="rail-legend">○ En blanco · ● Respondida<br>⚑ Con dudas · ✓ Correcta · × Error</p></aside>
+          <aside id="question-rail" class="question-rail" aria-label="Preguntas de la sesión"><div class="rail-heading"><strong>Preguntas</strong><span id="rail-count"></span></div><div id="question-thumbnails" class="question-thumbnails"></div></aside>
           <div id="quiz-stage" class="quiz-stage"><div id="kahoot-play" class="question-card" hidden>
             <div class="question-meta"><p id="kahoot-meta"></p><span id="kahoot-position"></span></div>
             <div id="timed-hud"><div class="timer-row"><span><strong id="timer-seconds">30</strong> s <span id="timer-state">restantes</span></span><button type="button" id="pause-timer" class="text-button" aria-pressed="false">Pausar</button></div><progress id="timer-progress" class="timer-progress" max="30" value="30" aria-label="Tiempo restante en segundos"></progress></div>
@@ -112,21 +122,17 @@
             <div id="exam-clock" class="exam-clock" hidden><span>Tiempo restante</span><strong id="exam-time" role="timer" aria-label="Tiempo restante">120:00</strong><span id="exam-clock-note">50 + 10 de reserva</span></div>
             <h3 id="kahoot-question" class="question-title" tabindex="-1"></h3>
             <div id="question-media" class="question-media" hidden></div>
-            <p id="question-instructions" class="question-instructions">Elige una respuesta. Puedes tachar opciones para descartarlas.</p>
             <div id="kahoot-options" class="answer-options" aria-label="Opciones de respuesta"></div>
             <div id="kahoot-feedback" class="feedback" role="status" hidden></div>
-            <button type="button" id="mark-doubt" class="secondary-button" hidden>La acerté con dudas</button>
             <div class="question-tools"><button type="button" id="exam-flag" class="text-button" hidden>⚑ Marcar con dudas</button><button type="button" id="practice-skip" class="text-button" hidden>No lo sé · dejar en blanco</button><button type="button" id="review-summary" class="text-button" hidden>Volver al resultado</button></div>
             <div id="review-navigation" class="review-navigation" hidden><button type="button" id="review-question-prev" class="text-button">← Anterior</button><button type="button" id="review-question-next" class="text-button">Siguiente →</button></div>
             <div id="exam-controls" class="exam-controls" hidden><button type="button" id="exam-prev" class="text-button">← Anterior</button><button type="button" id="exam-clear" class="text-button">Dejar en blanco</button><button type="button" id="exam-next" class="text-button">Siguiente →</button><button type="button" id="exam-finish" class="primary-button">Terminar simulacro</button></div>
             <div id="exam-submit-area" class="exam-submit-area" hidden><p id="exam-submit-summary"></p><div class="exam-submit-actions"><button type="button" id="exam-confirm" class="primary-button">Corregir simulacro</button><button type="button" id="exam-cancel" class="secondary-button">Seguir revisando</button></div></div>
-            <div class="question-bottom"><span><span id="kahoot-score-label">ACIERTOS</span> <strong id="kahoot-score">0</strong> <span id="kahoot-score-unit"></span></span><span class="keyboard-hint">Teclas 1–4 para responder</span></div>
-            <p id="kahoot-note" class="session-note"></p>
-            <button type="button" id="kahoot-next" class="primary-button" hidden>Siguiente pregunta <span aria-hidden="true">→</span></button>
+            <div class="question-bottom"><span><span id="kahoot-score-label">ACIERTOS</span> <strong id="kahoot-score">0</strong> <span id="kahoot-score-unit"></span></span><details id="quiz-help" class="quiz-help"><summary>Ayuda</summary><p id="question-instructions">El botón − descarta una opción y ↶ la recupera. Puedes responder con las teclas 1–4.</p><p id="kahoot-note" class="session-note"></p></details></div>
+            <div class="question-actions"><button type="button" id="mark-doubt" class="secondary-button" hidden>La acerté con dudas</button><button type="button" id="kahoot-next" class="primary-button" hidden>Siguiente pregunta <span aria-hidden="true">→</span></button></div>
           </div>
           <section id="kahoot-result" class="result-panel" aria-labelledby="result-title" hidden>
-            <span class="result-symbol" aria-hidden="true">✓</span><p class="eyebrow">ENTRENAMIENTO COMPLETADO</p>
-            <h3 id="result-title" tabindex="-1">Una sesión más.<br>Un paso adelante.</h3>
+            <span class="result-symbol" aria-hidden="true">✓</span><h3 id="result-title" tabindex="-1">Resultado de la sesión</h3>
             <div class="result-score"><strong id="result-score">0</strong><span id="result-score-unit">puntos</span></div>
             <p id="result-accuracy" class="muted"></p>
             <p id="result-summary" class="result-summary"></p>
@@ -162,7 +168,6 @@
                 </span>
               </button>
             </div>
-            <p id="flash-guidance" class="flash-guidance">Primero intenta responder. Después gira la tarjeta.</p>
             <div class="flash-actions"><button type="button" id="mark-review" class="secondary-button" disabled>Repasar <span aria-hidden="true">↻</span></button><button type="button" id="mark-learned" class="primary-button" disabled>Aprendido <span aria-hidden="true">✓</span></button></div>
             <button type="button" id="skip-flash" class="text-button skip-flash">Saltar esta tarjeta →</button>
           </div>
