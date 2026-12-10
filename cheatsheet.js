@@ -6267,6 +6267,7 @@ const GUIDE_PRACTICE = {
     label: "Subredes",
     questions: [
       {
+        id: "red-01",
         "prompt": "Una interfaz tiene 192.168.44.203/29. ¿Qué direcciones de host puede tener su subred?",
         "options": [
           ".200–.207",
@@ -6282,6 +6283,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-02",
         "prompt": "¿Qué prefijo representa la máscara 255.255.252.0?",
         "options": [
           "/22",
@@ -6297,6 +6299,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-03",
         "prompt": "En 10.18.9.17/23, ¿cuál es la dirección de difusión?",
         "options": [
           "10.18.9.0",
@@ -6312,6 +6315,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-04",
         "prompt": "Divides 192.168.70.0/24 en ocho subredes iguales. ¿Cuál es la quinta si cuentas desde .0?",
         "options": [
           "192.168.70.96/27",
@@ -6327,6 +6331,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-05",
         "prompt": "Quieres asignar 30 interfaces en una subred IPv4 convencional. ¿Qué ocurre si añades una interfaz más a la red mínima?",
         "options": [
           "La red mínima era /27 y necesitarías /26",
@@ -6342,6 +6347,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-06",
         "prompt": "¿Cuál de estos pares comparte directamente la misma subred con máscara /25?",
         "options": [
           "192.168.2.120 y 192.168.2.140",
@@ -6357,6 +6363,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-07",
         "prompt": "¿Cuántas direcciones de host asignables tiene una subred IPv4 convencional /20?",
         "options": [
           "4096",
@@ -6372,6 +6379,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-08",
         "prompt": "Un router conoce 10.0.0.0/8, 10.2.0.0/16 y 10.2.16.0/20. ¿Qué entrada elige para 10.2.26.9 por coincidencia de prefijo más largo?",
         "options": [
           "10.0.0.0/8",
@@ -6387,6 +6395,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-09",
         prompt: "Un equipo tiene 192.168.5.117/28. ¿Cuáles son su dirección de red y la de difusión?",
         options: ["192.168.5.96 y 192.168.5.111", "192.168.5.112 y 192.168.5.127", "192.168.5.116 y 192.168.5.131", "192.168.5.112 y 192.168.5.128"],
         answer: 1,
@@ -6397,6 +6406,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-10",
         prompt: "Tienes 10.4.0.0/24 y necesitas al menos diez subredes del mismo tamaño, con la mayor capacidad posible por subred. ¿Qué prefijo y capacidad asignable convencional corresponden a cada una?",
         options: ["/27 y 30 hosts", "/28 y 16 hosts", "/29 y 6 hosts", "/28 y 14 hosts"],
         answer: 3,
@@ -6407,6 +6417,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-11",
         prompt: "¿Qué puerta de enlace está en la subred de 172.16.11.40/22 y se puede asignar a una interfaz de router?",
         options: ["172.16.8.1", "172.16.12.1", "172.16.11.255", "172.16.8.0"],
         answer: 0,
@@ -6417,6 +6428,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "red-12",
         prompt: "Necesitas una subred IPv4 convencional para 120 interfaces. ¿Cuál es el bloque más pequeño que las admite?",
         options: ["/26 con 62 hosts", "/24 con 254 hosts", "/25 con 126 hosts", "/25 con 128 hosts"],
         answer: 2,
@@ -6432,6 +6444,7 @@ const GUIDE_PRACTICE = {
     label: "SQL",
     questions: [
       {
+        id: "sql-01",
         "prompt": "¿Qué identificadores devuelve este filtro?",
         "options": [
           "1 y 2",
@@ -6448,6 +6461,7 @@ const GUIDE_PRACTICE = {
         "input": "piezas(id, minutos, activa)\n1  25  1\n2  15  1\n3  30  0\n4   8  1\n\nSELECT id FROM piezas\nWHERE minutos >= 15 AND activa = 1\nORDER BY id;"
       },
       {
+        id: "sql-02",
         "prompt": "¿Cuántas filas devuelve el producto cartesiano tras aplicar la condición WHERE?",
         "options": [
           "6",
@@ -6464,6 +6478,7 @@ const GUIDE_PRACTICE = {
         "input": "tecnicos(nombre, sala)    turnos(id, sala)\nAna   Estudio            1  Estudio\nLuis  Estudio            2  Archivo\nEva   Control\n\nSELECT t.nombre, u.id\nFROM tecnicos AS t CROSS JOIN turnos AS u\nWHERE t.sala = u.sala;"
       },
       {
+        id: "sql-03",
         "prompt": "¿Qué resultado muestra SELECT DISTINCT sala en esta tabla?",
         "options": [
           "Estudio, Estudio, Control",
@@ -6480,6 +6495,7 @@ const GUIDE_PRACTICE = {
         "input": "partes(id, sala)\n5  Estudio\n6  Estudio\n7  Control\n\nSELECT DISTINCT sala FROM partes;"
       },
       {
+        id: "sql-04",
         "prompt": "¿Qué efecto tiene la secuencia sobre la tabla si la transacción se inicia correctamente?",
         "options": [
           "El id 1 queda en 90",
@@ -6496,6 +6512,7 @@ const GUIDE_PRACTICE = {
         "input": "material(id, precio)\n1  80\n2  120\n\nBEGIN;\nUPDATE material SET precio = precio + 10 WHERE id = 1;\nROLLBACK;"
       },
       {
+        id: "sql-05",
         "prompt": "¿Qué fila aparece con la suma menor?",
         "options": [
           "B con 25",
@@ -6512,6 +6529,7 @@ const GUIDE_PRACTICE = {
         "input": "gastos(sala, importe)\nA  20\nB  15\nA  20\nB  10\n\nSELECT sala, SUM(importe) AS total\nFROM gastos GROUP BY sala\nORDER BY total ASC LIMIT 1;"
       },
       {
+        id: "sql-06",
         "prompt": "Una tabla tiene PRIMARY KEY (canal, fecha). Ya existe (Radio, 2026-12-10). ¿Qué pareja puedes añadir de las propuestas?",
         "options": [
           "La misma pareja con otro título",
@@ -6527,6 +6545,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "sql-07",
         "prompt": "¿Qué devuelve la consulta para una sala cuyo segundo valor es NULL?",
         "options": [
           "NULL",
@@ -6543,6 +6562,7 @@ const GUIDE_PRACTICE = {
         "input": "tomas(sala, minutos)\nA  20\nA  NULL\nB  40\n\nSELECT sala, AVG(minutos)\nFROM tomas GROUP BY sala;"
       },
       {
+        id: "sql-08",
         "prompt": "¿Qué devuelve la consulta si buscas todas las salas que empiezan por L y terminan en un solo carácter adicional?",
         "options": [
           "L1, L2 y L12",
@@ -6559,6 +6579,7 @@ const GUIDE_PRACTICE = {
         "input": "salas(nombre)\nL\nL1\nL2\nL12\n\nSELECT nombre FROM salas\nWHERE nombre LIKE 'L_' ORDER BY nombre;"
       },
       {
+        id: "sql-09",
         prompt: "¿Qué identificadores devuelve la consulta y en qué orden?",
         input: "piezas(id, tipo, segundos)\n1  radio  30\n2  video  80\n3  radio  50\n4  radio  20\n\nSELECT id FROM piezas\nWHERE tipo = 'radio' AND segundos >= 30\nORDER BY segundos DESC, id ASC;",
         options: ["2, 3, 1", "1, 3", "3", "3, 1"],
@@ -6570,6 +6591,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "sql-10",
         prompt: "¿Qué filas devuelve la consulta?",
         input: "ingestas(sala, minutos)\nA  20\nA  30\nB  40\nC  55\nC   5\n\nSELECT sala, SUM(minutos) AS total\nFROM ingestas GROUP BY sala\nHAVING SUM(minutos) > 50;",
         options: ["Solo C con 60", "A con 50 y C con 60", "Solo C con 55", "A, B y C"],
@@ -6581,6 +6603,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "sql-11",
         prompt: "Para el equipo B, ¿qué valores devuelve COUNT(*) y COUNT(p.id), respectivamente?",
         input: "equipos(id)     partes(id, equipo_id)\nA               7  A\nB               8  A\n\nSELECT e.id, COUNT(*), COUNT(p.id)\nFROM equipos AS e\nLEFT JOIN partes AS p ON p.equipo_id = e.id\nGROUP BY e.id;",
         options: ["0 y 0", "1 y 1", "1 y 0", "0 y 1"],
@@ -6592,6 +6615,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "sql-12",
         prompt: "Hay cuatro contactos con correo igual a NULL, «a@ejemplo.org», «a@ejemplo.org» y «b@ejemplo.org». ¿Qué resultado produce esta consulta?",
         input: "SELECT COUNT(correo), COUNT(DISTINCT correo)\nFROM contactos\nWHERE correo IS NOT NULL;",
         options: ["4 y 3", "3 y 2", "3 y 3", "2 y 2"],
@@ -6608,6 +6632,7 @@ const GUIDE_PRACTICE = {
     label: "Audio y vídeo",
     questions: [
       {
+        id: "av-01",
         "prompt": "Un audio PCM estéreo de 24 kHz y 16 bits dura 25 segundos. ¿Cuánto ocupa sin cabeceras en MB decimales?",
         "options": [
           "2,4 MB",
@@ -6623,6 +6648,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-02",
         "prompt": "Una pista se muestrea a 32 kHz. ¿Cuál es su frecuencia de Nyquist y qué pasa con una componente a 18 kHz?",
         "options": [
           "32 kHz. Queda por debajo",
@@ -6638,6 +6664,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-03",
         "prompt": "Un clip de 12 segundos contiene 360 fotogramas. ¿A qué cadencia se reprodujo si fue constante?",
         "options": [
           "24 fps",
@@ -6653,6 +6680,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-04",
         "prompt": "¿Cuánto ocupa en MB decimales un vídeo de 90 segundos a 4 Mbit/s sin otras pistas ni sobrecarga?",
         "options": [
           "360 MB",
@@ -6668,6 +6696,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-05",
         "prompt": "El audio tiene tasa constante de 192 kbit/s y dura dos minutos. ¿Cuánto ocupa, en MB decimales?",
         "options": [
           "23,04 MB",
@@ -6683,6 +6712,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-06",
         "prompt": "Una imagen mide 1440 × 1080 píxeles cuadrados. ¿Qué proporción tiene? ¿Y si cada píxel tiene proporción 4:3 de ancho a alto?",
         "options": [
           "16:9 y 16:9",
@@ -6698,6 +6728,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-07",
         "prompt": "Mantienes duración, cadencia y bits por píxel, pero pasas de 640 × 360 a 1280 × 720 sin compresión. ¿Qué ocurre con el tamaño?",
         "options": [
           "Se cuadruplica",
@@ -6713,6 +6744,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-08",
         "prompt": "Un clip incluye vídeo a 7,2 Mbit/s y audio a 0,8 Mbit/s. Si ocupa 75 MB decimales sin sobrecarga, ¿cuánto dura?",
         "options": [
           "60 s",
@@ -6728,6 +6760,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-09",
         prompt: "Una toma PCM mono se graba a 32 kHz y 16 bits durante 30 segundos. Ignora cabeceras. ¿Cuánto ocupa en MB decimales?",
         options: ["0,96 MB", "3,84 MB", "1,92 MB", "15,36 MB"],
         answer: 2,
@@ -6738,6 +6771,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-10",
         prompt: "Un audio PCM pasa de 24 kHz y 16 bits a 48 kHz y 24 bits. Conserva el número de canales. ¿Por cuánto se multiplica la tasa de bits?",
         options: ["Por 2", "Por 3", "Por 4", "Por 1,5"],
         answer: 1,
@@ -6748,6 +6782,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-11",
         prompt: "Una pieza dura 40 s. El vídeo se codifica a 12 Mbit/s y el audio a 0,8 Mbit/s, ambos con tasa constante. ¿Cuánto ocupa en MB decimales sin sobrecarga?",
         options: ["64 MB", "60 MB", "512 MB", "12,8 MB"],
         answer: 0,
@@ -6758,6 +6793,7 @@ const GUIDE_PRACTICE = {
         ]
       },
       {
+        id: "av-12",
         prompt: "Un clip progresivo de 720 × 480 píxeles dura 8 s a 25 fotogramas/s. Supón 16 bits por píxel, sin compresión, audio ni relleno. ¿Cuántos fotogramas contiene y qué tamaño ocupa?",
         options: ["200 y 69,12 MB", "25 y 17,28 MB", "400 y 276,48 MB", "200 y 138,24 MB"],
         answer: 3,
@@ -6783,7 +6819,55 @@ function initializeCheatsheet() {
   }
 
   const questionsPerBlock = 4;
-  const practiceDraws = new Map();
+  const practiceKey = "rtve-cheatsheet-practice-v1";
+  const practiceQuestions = new Map(Object.values(GUIDE_PRACTICE).flatMap(block =>
+    block.questions.map(question => [question.id, { ...question, topic: block.label }])
+  ));
+  let storageWarning = false;
+  const practiceState = readPractice();
+
+  function knownIds(ids) {
+    return Array.isArray(ids) ? [...new Set(ids.filter(id => practiceQuestions.has(id)))] : [];
+  }
+
+  function readPractice() {
+    const empty = { pending: [], draws: {}, session: null };
+    try {
+      const saved = JSON.parse(localStorage.getItem(practiceKey));
+      if (!saved || typeof saved !== "object") return empty;
+      const current = saved.session;
+      const ids = knownIds(current?.ids);
+      const session = ids.length ? {
+        ids,
+        answers: ids.map(id => {
+          const answer = current.answers?.[current.ids.indexOf(id)];
+          return Number.isInteger(answer) && answer >= 0 && answer < practiceQuestions.get(id).options.length
+            ? answer : null;
+        }),
+        corrected: current.corrected === true
+      } : null;
+      const draws = saved.draws && typeof saved.draws === "object" && !Array.isArray(saved.draws) ? saved.draws : {};
+      return { pending: knownIds(saved.pending), draws, session };
+    } catch (error) {
+      storageWarning = !(error instanceof SyntaxError);
+      return empty;
+    }
+  }
+
+  function savePractice() {
+    try {
+      localStorage.setItem(practiceKey, JSON.stringify(practiceState));
+      storageWarning = false;
+    } catch {
+      storageWarning = true;
+    }
+    const warning = practicePanel.querySelector(".guide-practice-warning");
+    if (warning) warning.hidden = !storageWarning;
+  }
+
+  function currentQuestions() {
+    return practiceState.session.ids.map(id => practiceQuestions.get(id));
+  }
   const practicePanel = document.createElement("section");
   practicePanel.className = "guide-practice";
   practicePanel.hidden = true;
@@ -6794,7 +6878,10 @@ function initializeCheatsheet() {
     picker.hidden = true;
     for (const label of picker.labels) label.hidden = true;
     practicePanel.hidden = false;
-    showPracticeSetup();
+    const session = practiceState.session;
+    if (!session) showPracticeSetup();
+    else if (session.corrected) showPracticeResults(currentQuestions(), session.answers);
+    else showPracticeQuestions(currentQuestions(), session.answers);
   }
 
   function closePractice() {
@@ -6817,24 +6904,49 @@ function initializeCheatsheet() {
     const heading = element("h2", title);
     heading.tabIndex = -1;
     practicePanel.replaceChildren(heading);
-    practicePanel.append(practiceButton("Volver al temario", closePractice));
+    const warning = element("p", "El navegador no ha podido guardar la práctica. Mantén esta página abierta para conservar la sesión.");
+    warning.className = "guide-practice-warning";
+    warning.setAttribute("role", "status");
+    warning.hidden = !storageWarning;
+    practicePanel.append(practiceButton("Volver al temario", closePractice), warning);
     heading.focus();
   }
 
-  function drawPracticeBlock(block) {
-    const history = practiceDraws.get(block) || { seen: new Set(), last: [] };
-    let available = shuffle(block.questions.filter(question => !history.seen.has(question)));
+  function beginPractice(questions) {
+    practiceState.session = {
+      ids: questions.map(question => question.id),
+      answers: questions.map(() => null),
+      corrected: false
+    };
+    savePractice();
+    showPracticeQuestions(questions, practiceState.session.answers);
+    updatePracticeEntry();
+  }
+
+  function drawPracticeBlock([topic, block]) {
+    const previous = practiceState.draws[topic];
+    const seen = new Set(knownIds(previous?.seen));
+    const last = new Set(knownIds(previous?.last));
+    let available = shuffle(block.questions.filter(question => !seen.has(question.id)));
     if (available.length < questionsPerBlock) {
       const remaining = shuffle(block.questions.filter(
-        question => !history.last.includes(question) && !available.includes(question)
+        question => !last.has(question.id) && !available.includes(question)
       ));
       available = available.concat(remaining);
-      history.seen.clear();
+      seen.clear();
     }
-    history.last = available.slice(0, questionsPerBlock);
-    for (const question of history.last) history.seen.add(question);
-    practiceDraws.set(block, history);
-    return history.last.map(question => ({ ...question, topic: block.label }));
+    const selected = available.slice(0, questionsPerBlock);
+    const ids = selected.map(question => question.id);
+    for (const id of ids) seen.add(id);
+    practiceState.draws[topic] = { seen: [...seen], last: ids };
+    return ids.map(id => practiceQuestions.get(id));
+  }
+
+  function showPendingButton(label) {
+    if (!practiceState.pending.length) return;
+    practicePanel.append(practiceButton(label + " (" + practiceState.pending.length + ")", () => {
+      beginPractice(shuffle(practiceState.pending.map(id => practiceQuestions.get(id))));
+    }, true));
   }
 
   function showPracticeSetup() {
@@ -6854,13 +6966,14 @@ function initializeCheatsheet() {
     form.append(label, select, start);
     form.addEventListener("submit", event => {
       event.preventDefault();
-      const blocks = select.value === "all" ? Object.values(GUIDE_PRACTICE) : [GUIDE_PRACTICE[select.value]];
-      showPracticeQuestions(shuffle(blocks.flatMap(drawPracticeBlock)));
+      const blocks = Object.entries(GUIDE_PRACTICE).filter(([topic]) => select.value === "all" || topic === select.value);
+      beginPractice(shuffle(blocks.flatMap(drawPracticeBlock)));
     });
     practicePanel.append(form);
+    showPendingButton("Repasar falladas y en blanco");
   }
 
-  function showPracticeQuestions(questions) {
+  function showPracticeQuestions(questions, savedAnswers) {
     showPracticeScreen("Resuelve los ejercicios");
     const form = document.createElement("form");
     questions.forEach((question, index) => {
@@ -6878,6 +6991,7 @@ function initializeCheatsheet() {
         radio.type = "radio";
         radio.name = "question-" + index;
         radio.value = String(choice);
+        radio.checked = savedAnswers[index] === choice;
         label.className = "guide-practice-choice";
         label.append(radio, element("span", option));
         field.append(label);
@@ -6890,15 +7004,36 @@ function initializeCheatsheet() {
     const finish = element("button", "Terminar y corregir");
     finish.className = "primary-button";
     finish.type = "submit";
+    function readAnswers() {
+      const responses = new FormData(form);
+      return questions.map((_, index) => {
+        const answer = responses.get("question-" + index);
+        return answer === null ? null : Number(answer);
+      });
+    }
     function updateAnswered() {
-      const count = [...new FormData(form)].length;
+      const count = practiceState.session.answers.filter(answer => answer !== null).length;
       progress.textContent = count + " de " + questions.length + " respondidos";
     }
-    form.addEventListener("change", updateAnswered);
+    form.addEventListener("change", () => {
+      practiceState.session.answers = readAnswers();
+      savePractice();
+      updateAnswered();
+    });
     form.addEventListener("submit", event => {
       event.preventDefault();
-      const responses = new FormData(form);
-      showPracticeResults(questions, questions.map((_, index) => responses.get("question-" + index)));
+      const answers = readAnswers();
+      const pending = new Set(practiceState.pending);
+      questions.forEach((question, index) => {
+        if (answers[index] === question.answer) pending.delete(question.id);
+        else pending.add(question.id);
+      });
+      practiceState.pending = [...pending];
+      practiceState.session.answers = answers;
+      practiceState.session.corrected = true;
+      savePractice();
+      showPracticeResults(questions, answers);
+      updatePracticeEntry();
     });
     form.append(progress, finish);
     practicePanel.append(form);
@@ -6907,21 +7042,18 @@ function initializeCheatsheet() {
 
   function showPracticeResults(questions, answers) {
     showPracticeScreen("Corrección paso a paso");
-    const pending = questions.filter((question, index) => answers[index] !== String(question.answer));
+    const pending = questions.filter((question, index) => answers[index] !== question.answer);
     const correct = questions.length - pending.length;
     const blank = answers.filter(answer => answer === null).length;
     practicePanel.append(
       element("p", correct + " de " + questions.length + " aciertos · " + blank + " sin responder"),
       practiceButton("Empezar otra sesión", showPracticeSetup)
     );
-    if (pending.length) {
-      practicePanel.append(practiceButton("Repetir falladas y en blanco (" + pending.length + ")",
-        () => showPracticeQuestions(shuffle(pending)), true));
-    }
+    showPendingButton("Repetir falladas y en blanco");
     questions.forEach((question, index) => {
       const answer = answers[index];
       const details = document.createElement("details");
-      const status = answer === null ? "Sin responder" : answer === String(question.answer) ? "Correcta" : "Incorrecta";
+      const status = answer === null ? "Sin responder" : answer === question.answer ? "Correcta" : "Incorrecta";
       details.append(element("summary", (index + 1) + ". " + question.topic + " · " + status));
       details.append(element("p", question.prompt));
       if (question.input) {
@@ -6977,6 +7109,14 @@ function initializeCheatsheet() {
     article.append(practice);
   }
 
+  function updatePracticeEntry() {
+    const start = article.querySelector(".guide-practice-start");
+    if (!start) return;
+    const session = practiceState.session;
+    start.textContent = session?.corrected ? "Ver última corrección" :
+      session ? "Continuar práctica" : "Practicar sin calculadora";
+  }
+
   function readChapter() {
     const topic = Number(picker.value);
     article.replaceChildren(element("h2", TOPIC_NAMES[topic]));
@@ -6984,6 +7124,7 @@ function initializeCheatsheet() {
     const startPractice = practiceButton("Practicar sin calculadora", openPractice, true);
     startPractice.classList.add("guide-practice-start");
     article.append(startPractice);
+    updatePracticeEntry();
     const glossary = document.createElement("details");
     glossary.append(element("summary", "Siglas y conceptos del tema"));
     const definitions = document.createElement("dl");
