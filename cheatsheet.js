@@ -6267,6 +6267,126 @@ const GUIDE_PRACTICE = {
     label: "Subredes",
     questions: [
       {
+        "prompt": "Una interfaz tiene 192.168.44.203/29. ¿Qué direcciones de host puede tener su subred?",
+        "options": [
+          ".200–.207",
+          ".200–.206",
+          ".201–.206",
+          ".201–.207"
+        ],
+        "answer": 2,
+        "steps": [
+          "Quedan 32 − 29 = 3 bits de host. El salto es 2³ = 8.",
+          "El múltiplo de ocho por debajo de 203 es 200. El bloque abarca .200–.207.",
+          "Reserva .200 para la red y .207 para difusión. Los hosts van de .201 a .206."
+        ]
+      },
+      {
+        "prompt": "¿Qué prefijo representa la máscara 255.255.252.0?",
+        "options": [
+          "/22",
+          "/21",
+          "/23",
+          "/26"
+        ],
+        "answer": 0,
+        "steps": [
+          "Los dos primeros octetos completos aportan 16 bits de red.",
+          "En el tercero, 252 equivale a 256 − 4. Los dos bits de menor peso quedan a cero y los seis restantes valen uno.",
+          "Suma 16 + 6 = 22. El cuarto octeto queda enteramente para hosts."
+        ]
+      },
+      {
+        "prompt": "En 10.18.9.17/23, ¿cuál es la dirección de difusión?",
+        "options": [
+          "10.18.9.0",
+          "10.18.10.255",
+          "10.18.8.255",
+          "10.18.9.255"
+        ],
+        "answer": 3,
+        "steps": [
+          "Un /23 deja un bit de host en el tercer octeto. El salto en ese octeto es 2.",
+          "El 9 entra en el bloque que empieza en 8 y termina en 9.",
+          "La última dirección del bloque es 10.18.9.255. El siguiente bloque empieza en 10.18.10.0."
+        ]
+      },
+      {
+        "prompt": "Divides 192.168.70.0/24 en ocho subredes iguales. ¿Cuál es la quinta si cuentas desde .0?",
+        "options": [
+          "192.168.70.96/27",
+          "192.168.70.128/27",
+          "192.168.70.160/27",
+          "192.168.70.128/26"
+        ],
+        "answer": 1,
+        "steps": [
+          "Ocho subredes exigen tres bits adicionales porque 2³ = 8. El prefijo pasa a /27.",
+          "Quedan cinco bits de host. El salto es 32.",
+          "Enumera .0, .32, .64, .96 y .128. El quinto inicio es .128 y su prefijo es /27."
+        ]
+      },
+      {
+        "prompt": "Quieres asignar 30 interfaces en una subred IPv4 convencional. ¿Qué ocurre si añades una interfaz más a la red mínima?",
+        "options": [
+          "La red mínima era /27 y necesitarías /26",
+          "La red mínima era /28 y necesitarías /27",
+          "La red mínima era /27 y todavía cabe la interfaz 31",
+          "La red mínima era /26 y todavía cabe la interfaz 31"
+        ],
+        "answer": 0,
+        "steps": [
+          "Para 30 interfaces más red y difusión hacen falta 32 direcciones, equivalentes a un /27.",
+          "La interfaz 31 eleva el mínimo a 33 direcciones.",
+          "El siguiente bloque posible tiene 64 direcciones y corresponde a /26."
+        ]
+      },
+      {
+        "prompt": "¿Cuál de estos pares comparte directamente la misma subred con máscara /25?",
+        "options": [
+          "192.168.2.120 y 192.168.2.140",
+          "192.168.2.126 y 192.168.3.126",
+          "192.168.2.129 y 192.168.2.254",
+          "192.168.2.125 y 192.168.2.130"
+        ],
+        "answer": 2,
+        "steps": [
+          "Con /25 los primeros tres octetos deben coincidir y el último pertenece al bloque .0–.127 o .128–.255.",
+          ".129 y .254 están dentro del bloque superior y son asignables.",
+          "Los pares que cruzan .127/.128 o cambian el tercer octeto pertenecen a redes distintas."
+        ]
+      },
+      {
+        "prompt": "¿Cuántas direcciones de host asignables tiene una subred IPv4 convencional /20?",
+        "options": [
+          "4096",
+          "4094",
+          "2046",
+          "8190"
+        ],
+        "answer": 1,
+        "steps": [
+          "Quedan 32 − 20 = 12 bits de host.",
+          "Recuerda 2¹⁰ = 1024. Dos duplicaciones dan 4096 direcciones totales.",
+          "Quita la dirección de red y la de difusión. Quedan 4094."
+        ]
+      },
+      {
+        "prompt": "Un router conoce 10.0.0.0/8, 10.2.0.0/16 y 10.2.16.0/20. ¿Qué entrada elige para 10.2.26.9 por coincidencia de prefijo más largo?",
+        "options": [
+          "10.0.0.0/8",
+          "10.2.0.0/16",
+          "La ruta por defecto",
+          "10.2.16.0/20"
+        ],
+        "answer": 3,
+        "steps": [
+          "El /20 avanza de 16 en 16 en el tercer octeto. Su bloque cubre del 16 al 31.",
+          "El destino 10.2.26.9 encaja en las tres entradas.",
+          "La coincidencia con más bits de prefijo es /20 y por eso se selecciona."
+        ]
+      },
+      {
         prompt: "Un equipo tiene 192.168.5.117/28. ¿Cuáles son su dirección de red y la de difusión?",
         options: ["192.168.5.96 y 192.168.5.111", "192.168.5.112 y 192.168.5.127", "192.168.5.116 y 192.168.5.131", "192.168.5.112 y 192.168.5.128"],
         answer: 1,
@@ -6311,6 +6431,133 @@ const GUIDE_PRACTICE = {
   8: {
     label: "SQL",
     questions: [
+      {
+        "prompt": "¿Qué identificadores devuelve este filtro?",
+        "options": [
+          "1 y 2",
+          "1 y 3",
+          "2 y 3",
+          "Solo 1"
+        ],
+        "answer": 0,
+        "steps": [
+          "La primera fila cumple minutos >= 15 y activa = 1.",
+          "La segunda también cumple porque >= incluye 15.",
+          "La tercera falla por activa = 0. La cuarta es menor de 15 minutos."
+        ],
+        "input": "piezas(id, minutos, activa)\n1  25  1\n2  15  1\n3  30  0\n4   8  1\n\nSELECT id FROM piezas\nWHERE minutos >= 15 AND activa = 1\nORDER BY id;"
+      },
+      {
+        "prompt": "¿Cuántas filas devuelve el producto cartesiano tras aplicar la condición WHERE?",
+        "options": [
+          "6",
+          "3",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "steps": [
+          "Sin filtro se forman las seis parejas posibles, tres técnicos por dos turnos.",
+          "La igualdad conserva las parejas con la misma sala. Ana y Luis coinciden con Estudio.",
+          "Eva está en Control y ningún turno pertenece a esa sala. Quedan dos filas."
+        ],
+        "input": "tecnicos(nombre, sala)    turnos(id, sala)\nAna   Estudio            1  Estudio\nLuis  Estudio            2  Archivo\nEva   Control\n\nSELECT t.nombre, u.id\nFROM tecnicos AS t CROSS JOIN turnos AS u\nWHERE t.sala = u.sala;"
+      },
+      {
+        "prompt": "¿Qué resultado muestra SELECT DISTINCT sala en esta tabla?",
+        "options": [
+          "Estudio, Estudio, Control",
+          "Estudio, Control",
+          "Solo Estudio",
+          "Tres filas, una por id"
+        ],
+        "answer": 1,
+        "steps": [
+          "SELECT sala elige una columna y obtiene Estudio, Estudio y Control.",
+          "DISTINCT compara los valores proyectados. Las dos filas con Estudio se reducen a una.",
+          "El listado final tiene dos valores. Sin ORDER BY, la consulta no garantiza su orden."
+        ],
+        "input": "partes(id, sala)\n5  Estudio\n6  Estudio\n7  Control\n\nSELECT DISTINCT sala FROM partes;"
+      },
+      {
+        "prompt": "¿Qué efecto tiene la secuencia sobre la tabla si la transacción se inicia correctamente?",
+        "options": [
+          "El id 1 queda en 90",
+          "El id 1 queda en 70",
+          "Se eliminan ambas filas",
+          "Ambos precios quedan como estaban"
+        ],
+        "answer": 3,
+        "steps": [
+          "Dentro de la transacción, WHERE id = 1 selecciona solo el precio 80.",
+          "UPDATE le suma 10, así que la transacción ve 90 mientras está abierta.",
+          "ROLLBACK cancela la modificación pendiente. Los precios finales siguen siendo 80 y 120."
+        ],
+        "input": "material(id, precio)\n1  80\n2  120\n\nBEGIN;\nUPDATE material SET precio = precio + 10 WHERE id = 1;\nROLLBACK;"
+      },
+      {
+        "prompt": "¿Qué fila aparece con la suma menor?",
+        "options": [
+          "B con 25",
+          "A con 20",
+          "B con 35",
+          "A con 40"
+        ],
+        "answer": 0,
+        "steps": [
+          "Agrupa los tres importes de A y B por separado.",
+          "A suma 20 + 20 = 40. B suma 15 + 10 = 25.",
+          "ORDER BY total ASC coloca primero B con 25. LIMIT 1 conserva únicamente esa fila."
+        ],
+        "input": "gastos(sala, importe)\nA  20\nB  15\nA  20\nB  10\n\nSELECT sala, SUM(importe) AS total\nFROM gastos GROUP BY sala\nORDER BY total ASC LIMIT 1;"
+      },
+      {
+        "prompt": "Una tabla tiene PRIMARY KEY (canal, fecha). Ya existe (Radio, 2026-12-10). ¿Qué pareja puedes añadir de las propuestas?",
+        "options": [
+          "La misma pareja con otro título",
+          "Radio con fecha NULL",
+          "Radio con fecha 2026-12-11",
+          "Canal NULL con fecha 2026-12-10"
+        ],
+        "answer": 2,
+        "steps": [
+          "La clave representa la combinación de canal y fecha.",
+          "Cambiar el título no modifica esa combinación. Ambas columnas tampoco admiten NULL por formar la clave primaria.",
+          "Radio puede repetirse con una fecha diferente, porque la pareja completa es nueva."
+        ]
+      },
+      {
+        "prompt": "¿Qué devuelve la consulta para una sala cuyo segundo valor es NULL?",
+        "options": [
+          "NULL",
+          "20",
+          "10",
+          "0"
+        ],
+        "answer": 1,
+        "steps": [
+          "La sala A aporta dos filas, una con 20 y otra con NULL.",
+          "AVG ignora valores nulos, de modo que suma 20 y divide entre un valor presente.",
+          "B permanece en otro grupo. La media de A es 20."
+        ],
+        "input": "tomas(sala, minutos)\nA  20\nA  NULL\nB  40\n\nSELECT sala, AVG(minutos)\nFROM tomas GROUP BY sala;"
+      },
+      {
+        "prompt": "¿Qué devuelve la consulta si buscas todas las salas que empiezan por L y terminan en un solo carácter adicional?",
+        "options": [
+          "L1, L2 y L12",
+          "L, L1 y L2",
+          "Solo L12",
+          "L1 y L2"
+        ],
+        "answer": 3,
+        "steps": [
+          "LIKE exige que el valor completo encaje con el patrón.",
+          "La L es literal y el guion bajo representa exactamente un carácter.",
+          "L no tiene carácter extra y L12 tiene dos. L1 y L2 son las coincidencias."
+        ],
+        "input": "salas(nombre)\nL\nL1\nL2\nL12\n\nSELECT nombre FROM salas\nWHERE nombre LIKE 'L_' ORDER BY nombre;"
+      },
       {
         prompt: "¿Qué identificadores devuelve la consulta y en qué orden?",
         input: "piezas(id, tipo, segundos)\n1  radio  30\n2  video  80\n3  radio  50\n4  radio  20\n\nSELECT id FROM piezas\nWHERE tipo = 'radio' AND segundos >= 30\nORDER BY segundos DESC, id ASC;",
@@ -6360,6 +6607,126 @@ const GUIDE_PRACTICE = {
   15: {
     label: "Audio y vídeo",
     questions: [
+      {
+        "prompt": "Un audio PCM estéreo de 24 kHz y 16 bits dura 25 segundos. ¿Cuánto ocupa sin cabeceras en MB decimales?",
+        "options": [
+          "2,4 MB",
+          "1,2 MB",
+          "4,8 MB",
+          "19,2 MB"
+        ],
+        "answer": 0,
+        "steps": [
+          "16 bits son 2 bytes por muestra. Cada instante de dos canales ocupa 4 bytes.",
+          "Multiplica 24 000 por cuatro y obtienes 96 kB/s.",
+          "Multiplica 96 por 25 como 96 × 100 ÷ 4 = 2400 kB. Son 2,4 MB."
+        ]
+      },
+      {
+        "prompt": "Una pista se muestrea a 32 kHz. ¿Cuál es su frecuencia de Nyquist y qué pasa con una componente a 18 kHz?",
+        "options": [
+          "32 kHz. Queda por debajo",
+          "16 kHz. Queda por encima",
+          "16 kHz. Queda por debajo",
+          "64 kHz. Queda por debajo"
+        ],
+        "answer": 1,
+        "steps": [
+          "La frecuencia de Nyquist es la mitad de la frecuencia de muestreo.",
+          "32 ÷ 2 = 16 kHz.",
+          "18 es mayor que 16. Debe atenuarse antes de muestrear para reducir aliasing."
+        ]
+      },
+      {
+        "prompt": "Un clip de 12 segundos contiene 360 fotogramas. ¿A qué cadencia se reprodujo si fue constante?",
+        "options": [
+          "24 fps",
+          "25 fps",
+          "30 fps",
+          "36 fps"
+        ],
+        "answer": 2,
+        "steps": [
+          "La cadencia se mide en fotogramas por segundo.",
+          "Divide 360 fotogramas entre 12 segundos.",
+          "36 ÷ 12 = 3. Con el cero restante se obtienen 30 fps."
+        ]
+      },
+      {
+        "prompt": "¿Cuánto ocupa en MB decimales un vídeo de 90 segundos a 4 Mbit/s sin otras pistas ni sobrecarga?",
+        "options": [
+          "360 MB",
+          "90 MB",
+          "22,5 MB",
+          "45 MB"
+        ],
+        "answer": 3,
+        "steps": [
+          "Divide primero 4 Mbit/s entre ocho. Son 0,5 MB/s.",
+          "El archivo tiene 90 segundos de esa tasa constante.",
+          "La mitad de 90 son 45 MB."
+        ]
+      },
+      {
+        "prompt": "El audio tiene tasa constante de 192 kbit/s y dura dos minutos. ¿Cuánto ocupa, en MB decimales?",
+        "options": [
+          "23,04 MB",
+          "2,88 MB",
+          "1,44 MB",
+          "24 MB"
+        ],
+        "answer": 1,
+        "steps": [
+          "192 ÷ 8 da 24 kB de datos por segundo.",
+          "Dos minutos son 120 segundos. 24 × 12 = 288 y por diez da 2880 kB.",
+          "Divide entre mil. El resultado es 2,88 MB."
+        ]
+      },
+      {
+        "prompt": "Una imagen mide 1440 × 1080 píxeles cuadrados. ¿Qué proporción tiene? ¿Y si cada píxel tiene proporción 4:3 de ancho a alto?",
+        "options": [
+          "16:9 y 16:9",
+          "4:3 y 4:3",
+          "4:3 y 16:9",
+          "3:4 y 1:1"
+        ],
+        "answer": 2,
+        "steps": [
+          "Reduce 1440:1080 dividiendo ambos números entre 360. Da 4:3 con píxeles cuadrados.",
+          "Si cada píxel se ensancha en proporción 4:3, multiplica la proporción de la cuadrícula por la del píxel.",
+          "4/3 × 4/3 = 16/9. La proporción final de presentación es 16:9."
+        ]
+      },
+      {
+        "prompt": "Mantienes duración, cadencia y bits por píxel, pero pasas de 640 × 360 a 1280 × 720 sin compresión. ¿Qué ocurre con el tamaño?",
+        "options": [
+          "Se cuadruplica",
+          "Se duplica",
+          "Se triplica",
+          "Permanece igual"
+        ],
+        "answer": 0,
+        "steps": [
+          "La anchura y la altura se duplican.",
+          "El número de píxeles por fotograma se multiplica por 2 × 2 = 4.",
+          "Con el mismo número de fotogramas y bits por píxel, el tamaño también se multiplica por cuatro."
+        ]
+      },
+      {
+        "prompt": "Un clip incluye vídeo a 7,2 Mbit/s y audio a 0,8 Mbit/s. Si ocupa 75 MB decimales sin sobrecarga, ¿cuánto dura?",
+        "options": [
+          "60 s",
+          "600 s",
+          "9,375 s",
+          "75 s"
+        ],
+        "answer": 3,
+        "steps": [
+          "Las dos pistas suman 8 Mbit/s.",
+          "Dividir por ocho da 1 MB/s para el conjunto.",
+          "Si cada segundo ocupa 1 MB, 75 MB corresponden a 75 s."
+        ]
+      },
       {
         prompt: "Una toma PCM mono se graba a 32 kHz y 16 bits durante 30 segundos. Ignora cabeceras. ¿Cuánto ocupa en MB decimales?",
         options: ["0,96 MB", "3,84 MB", "1,92 MB", "15,36 MB"],
@@ -6415,6 +6782,8 @@ function initializeCheatsheet() {
     return node;
   }
 
+  const questionsPerBlock = 4;
+  const practiceDraws = new Map();
   const practicePanel = document.createElement("section");
   practicePanel.className = "guide-practice";
   practicePanel.hidden = true;
@@ -6452,6 +6821,22 @@ function initializeCheatsheet() {
     heading.focus();
   }
 
+  function drawPracticeBlock(block) {
+    const history = practiceDraws.get(block) || { seen: new Set(), last: [] };
+    let available = shuffle(block.questions.filter(question => !history.seen.has(question)));
+    if (available.length < questionsPerBlock) {
+      const remaining = shuffle(block.questions.filter(
+        question => !history.last.includes(question) && !available.includes(question)
+      ));
+      available = available.concat(remaining);
+      history.seen.clear();
+    }
+    history.last = available.slice(0, questionsPerBlock);
+    for (const question of history.last) history.seen.add(question);
+    practiceDraws.set(block, history);
+    return history.last.map(question => ({ ...question, topic: block.label }));
+  }
+
   function showPracticeSetup() {
     showPracticeScreen("Práctica sin calculadora");
     const form = document.createElement("form");
@@ -6459,9 +6844,9 @@ function initializeCheatsheet() {
     label.htmlFor = "guide-practice-block";
     const select = document.createElement("select");
     select.id = label.htmlFor;
-    select.add(new Option("Mixto · 12 ejercicios", "all"));
+    select.add(new Option("Mixto · " + questionsPerBlock * Object.keys(GUIDE_PRACTICE).length + " ejercicios", "all"));
     for (const [topic, block] of Object.entries(GUIDE_PRACTICE)) {
-      select.add(new Option(block.label + " · " + block.questions.length + " ejercicios", topic));
+      select.add(new Option(block.label + " · " + questionsPerBlock + " ejercicios", topic));
     }
     const start = element("button", "Empezar");
     start.type = "submit";
@@ -6470,7 +6855,7 @@ function initializeCheatsheet() {
     form.addEventListener("submit", event => {
       event.preventDefault();
       const blocks = select.value === "all" ? Object.values(GUIDE_PRACTICE) : [GUIDE_PRACTICE[select.value]];
-      showPracticeQuestions(blocks.flatMap(block => block.questions.map(question => ({ ...question, topic: block.label }))));
+      showPracticeQuestions(shuffle(blocks.flatMap(drawPracticeBlock)));
     });
     practicePanel.append(form);
   }
@@ -6522,12 +6907,17 @@ function initializeCheatsheet() {
 
   function showPracticeResults(questions, answers) {
     showPracticeScreen("Corrección paso a paso");
-    const correct = questions.filter((question, index) => answers[index] === String(question.answer)).length;
+    const pending = questions.filter((question, index) => answers[index] !== String(question.answer));
+    const correct = questions.length - pending.length;
     const blank = answers.filter(answer => answer === null).length;
     practicePanel.append(
       element("p", correct + " de " + questions.length + " aciertos · " + blank + " sin responder"),
       practiceButton("Empezar otra sesión", showPracticeSetup)
     );
+    if (pending.length) {
+      practicePanel.append(practiceButton("Repetir falladas y en blanco (" + pending.length + ")",
+        () => showPracticeQuestions(shuffle(pending)), true));
+    }
     questions.forEach((question, index) => {
       const answer = answers[index];
       const details = document.createElement("details");
