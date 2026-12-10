@@ -6262,6 +6262,148 @@ const GUIDE_EXERCISES = {
   ]
 };
 
+const GUIDE_PRACTICE = {
+  4: {
+    label: "Subredes",
+    questions: [
+      {
+        prompt: "Un equipo tiene 192.168.5.117/28. ¿Cuáles son su dirección de red y la de difusión?",
+        options: ["192.168.5.96 y 192.168.5.111", "192.168.5.112 y 192.168.5.127", "192.168.5.116 y 192.168.5.131", "192.168.5.112 y 192.168.5.128"],
+        answer: 1,
+        steps: [
+          "De los 32 bits de IPv4 quedan 32 − 28 = 4 para hosts. Hay 2⁴ = 16 direcciones por bloque.",
+          "Cerca de 117, los múltiplos de 16 son 112 y 128. El 117 cae en el bloque que arranca en 112.",
+          "La difusión es la última dirección de ese bloque, 128 − 1 = 127. El 128 ya es la dirección de red siguiente."
+        ]
+      },
+      {
+        prompt: "Tienes 10.4.0.0/24 y necesitas al menos diez subredes del mismo tamaño, con la mayor capacidad posible por subred. ¿Qué prefijo y capacidad asignable convencional corresponden a cada una?",
+        options: ["/27 y 30 hosts", "/28 y 16 hosts", "/29 y 6 hosts", "/28 y 14 hosts"],
+        answer: 3,
+        steps: [
+          "Tres bits prestados dan ocho subredes. Cuatro dan dieciséis. Cuatro es lo mínimo para llegar a diez.",
+          "Suma esos cuatro bits al /24 original. Obtienes /28 y quedan cuatro bits para hosts.",
+          "Cada bloque tiene 16 direcciones. Reserva la de red y la de difusión. Quedan 14 asignables."
+        ]
+      },
+      {
+        prompt: "¿Qué puerta de enlace está en la subred de 172.16.11.40/22 y se puede asignar a una interfaz de router?",
+        options: ["172.16.8.1", "172.16.12.1", "172.16.11.255", "172.16.8.0"],
+        answer: 0,
+        steps: [
+          "En /22 hay 16 bits completos y seis bits de máscara en el tercer octeto. Seis unos dejan dos bits libres en ese octeto, así que el salto es 4.",
+          "El 11 cae en el bloque que va del tercer octeto 8 al 11. Red 172.16.8.0 y difusión 172.16.11.255.",
+          "La .8.1 queda dentro del rango asignable. .8.0 y .11.255 están reservadas y .12.1 pertenece al bloque siguiente."
+        ]
+      },
+      {
+        prompt: "Necesitas una subred IPv4 convencional para 120 interfaces. ¿Cuál es el bloque más pequeño que las admite?",
+        options: ["/26 con 62 hosts", "/24 con 254 hosts", "/25 con 126 hosts", "/25 con 128 hosts"],
+        answer: 2,
+        steps: [
+          "Incluye las dos reservas. Para 120 interfaces hacen falta 122 direcciones totales.",
+          "La potencia de dos inmediatamente superior es 128 = 2⁷. El prefijo es 32 − 7 = /25.",
+          "Los hosts asignables son 128 − 2 = 126. Un /24 también sirve, pero el enunciado pide el bloque más pequeño."
+        ]
+      }
+    ]
+  },
+  8: {
+    label: "SQL",
+    questions: [
+      {
+        prompt: "¿Qué identificadores devuelve la consulta y en qué orden?",
+        input: "piezas(id, tipo, segundos)\n1  radio  30\n2  video  80\n3  radio  50\n4  radio  20\n\nSELECT id FROM piezas\nWHERE tipo = 'radio' AND segundos >= 30\nORDER BY segundos DESC, id ASC;",
+        options: ["2, 3, 1", "1, 3", "3", "3, 1"],
+        answer: 3,
+        steps: [
+          "Aplica las dos condiciones juntas. La pieza 2 falla por ser vídeo y la 4 por durar 20 s.",
+          "La pieza 1 entra porque la comparación >= incluye 30 s. La 3 entra con 50 s.",
+          "Ordena de mayor a menor duración. Primero 3 y después 1. SELECT devuelve únicamente los identificadores."
+        ]
+      },
+      {
+        prompt: "¿Qué filas devuelve la consulta?",
+        input: "ingestas(sala, minutos)\nA  20\nA  30\nB  40\nC  55\nC   5\n\nSELECT sala, SUM(minutos) AS total\nFROM ingestas GROUP BY sala\nHAVING SUM(minutos) > 50;",
+        options: ["Solo C con 60", "A con 50 y C con 60", "Solo C con 55", "A, B y C"],
+        answer: 0,
+        steps: [
+          "Agrupa las filas por sala. A suma 20 + 30 = 50. B tiene 40. C suma 55 + 5 = 60.",
+          "HAVING aplica la comparación al total de cada grupo. El signo > excluye el valor exacto 50.",
+          "Solo C supera el umbral. El resultado es C con 60. Filtrar antes de agrupar descartaría sus 5 minutos."
+        ]
+      },
+      {
+        prompt: "Para el equipo B, ¿qué valores devuelve COUNT(*) y COUNT(p.id), respectivamente?",
+        input: "equipos(id)     partes(id, equipo_id)\nA               7  A\nB               8  A\n\nSELECT e.id, COUNT(*), COUNT(p.id)\nFROM equipos AS e\nLEFT JOIN partes AS p ON p.equipo_id = e.id\nGROUP BY e.id;",
+        options: ["0 y 0", "1 y 1", "1 y 0", "0 y 1"],
+        answer: 2,
+        steps: [
+          "La unión conserva cada equipo del lado izquierdo. B no tiene parte y genera una fila con p.id igual a NULL.",
+          "COUNT(*) cuenta esa fila, así que da 1. COUNT(p.id) cuenta identificadores presentes, así que da 0.",
+          "Si el objetivo es contar partes, COUNT(p.id) expresa ese objetivo siempre que el identificador de cada parte real sea obligatorio."
+        ]
+      },
+      {
+        prompt: "Hay cuatro contactos con correo igual a NULL, «a@ejemplo.org», «a@ejemplo.org» y «b@ejemplo.org». ¿Qué resultado produce esta consulta?",
+        input: "SELECT COUNT(correo), COUNT(DISTINCT correo)\nFROM contactos\nWHERE correo IS NOT NULL;",
+        options: ["4 y 3", "3 y 2", "3 y 3", "2 y 2"],
+        answer: 1,
+        steps: [
+          "El filtro elimina la fila con NULL y deja tres correos presentes.",
+          "COUNT(correo) cuenta los tres, incluidas las dos apariciones de a@ejemplo.org.",
+          "DISTINCT reduce esas dos apariciones a un único valor. Quedan dos correos diferentes."
+        ]
+      }
+    ]
+  },
+  15: {
+    label: "Audio y vídeo",
+    questions: [
+      {
+        prompt: "Una toma PCM mono se graba a 32 kHz y 16 bits durante 30 segundos. Ignora cabeceras. ¿Cuánto ocupa en MB decimales?",
+        options: ["0,96 MB", "3,84 MB", "1,92 MB", "15,36 MB"],
+        answer: 2,
+        steps: [
+          "Mono significa un canal. Cada muestra de 16 bits ocupa 2 bytes.",
+          "32 000 muestras por segundo por 2 bytes dan 64 000 bytes/s, es decir, 64 kB/s decimales.",
+          "Durante 30 s se almacenan 64 × 3 × 10 = 1920 kB. Divide entre mil para obtener 1,92 MB."
+        ]
+      },
+      {
+        prompt: "Un audio PCM pasa de 24 kHz y 16 bits a 48 kHz y 24 bits. Conserva el número de canales. ¿Por cuánto se multiplica la tasa de bits?",
+        options: ["Por 2", "Por 3", "Por 4", "Por 1,5"],
+        answer: 1,
+        steps: [
+          "La tasa es frecuencia por bits por muestra por canales. Como los canales se mantienen, no afectan a la proporción.",
+          "De 24 a 48 kHz se duplica el número de muestras por segundo.",
+          "De 16 a 24 bits cada muestra ocupa una vez y media lo anterior. Multiplica 2 × 1,5 = 3."
+        ]
+      },
+      {
+        prompt: "Una pieza dura 40 s. El vídeo se codifica a 12 Mbit/s y el audio a 0,8 Mbit/s, ambos con tasa constante. ¿Cuánto ocupa en MB decimales sin sobrecarga?",
+        options: ["64 MB", "60 MB", "512 MB", "12,8 MB"],
+        answer: 0,
+        steps: [
+          "Suma las tasas de las dos pistas. 12 + 0,8 = 12,8 Mbit/s.",
+          "Divide por ocho para expresarlo en megabytes por segundo. 12,8 ÷ 8 = 1,6 MB/s.",
+          "Multiplica por 40 segundos. 1,6 × 4 × 10 = 64 MB. Los 60 MB contarían únicamente el vídeo."
+        ]
+      },
+      {
+        prompt: "Un clip progresivo de 720 × 480 píxeles dura 8 s a 25 fotogramas/s. Supón 16 bits por píxel, sin compresión, audio ni relleno. ¿Cuántos fotogramas contiene y qué tamaño ocupa?",
+        options: ["200 y 69,12 MB", "25 y 17,28 MB", "400 y 276,48 MB", "200 y 138,24 MB"],
+        answer: 3,
+        steps: [
+          "Calcula la cantidad de imágenes. 25 × 8 = 200 fotogramas.",
+          "Cada píxel cuesta 2 bytes. Un fotograma tiene 720 × 480 = 345 600 píxeles y ocupa 691 200 bytes.",
+          "Para multiplicar por 200, duplica 691 200 y añade dos ceros. Obtienes 138 240 000 bytes, equivalentes a 138,24 MB decimales."
+        ]
+      }
+    ]
+  }
+};
+
 function initializeCheatsheet() {
   const picker = document.getElementById("guide-topic");
   const article = document.getElementById("guide-lesson");
@@ -6271,6 +6413,139 @@ function initializeCheatsheet() {
     const node = document.createElement(tag);
     node.textContent = text;
     return node;
+  }
+
+  const practicePanel = document.createElement("section");
+  practicePanel.className = "guide-practice";
+  practicePanel.hidden = true;
+  article.after(practicePanel);
+
+  function openPractice() {
+    article.hidden = true;
+    picker.hidden = true;
+    for (const label of picker.labels) label.hidden = true;
+    practicePanel.hidden = false;
+    showPracticeSetup();
+  }
+
+  function closePractice() {
+    practicePanel.hidden = true;
+    article.hidden = false;
+    picker.hidden = false;
+    for (const label of picker.labels) label.hidden = false;
+    article.querySelector(".guide-practice-start").focus();
+  }
+
+  function practiceButton(label, action, primary = false) {
+    const button = element("button", label);
+    button.type = "button";
+    button.className = primary ? "primary-button" : "secondary-button";
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  function showPracticeScreen(title) {
+    const heading = element("h2", title);
+    heading.tabIndex = -1;
+    practicePanel.replaceChildren(heading);
+    practicePanel.append(practiceButton("Volver al temario", closePractice));
+    heading.focus();
+  }
+
+  function showPracticeSetup() {
+    showPracticeScreen("Práctica sin calculadora");
+    const form = document.createElement("form");
+    const label = element("label", "Bloque de ejercicios");
+    label.htmlFor = "guide-practice-block";
+    const select = document.createElement("select");
+    select.id = label.htmlFor;
+    select.add(new Option("Mixto · 12 ejercicios", "all"));
+    for (const [topic, block] of Object.entries(GUIDE_PRACTICE)) {
+      select.add(new Option(block.label + " · " + block.questions.length + " ejercicios", topic));
+    }
+    const start = element("button", "Empezar");
+    start.type = "submit";
+    start.className = "primary-button";
+    form.append(label, select, start);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const blocks = select.value === "all" ? Object.values(GUIDE_PRACTICE) : [GUIDE_PRACTICE[select.value]];
+      showPracticeQuestions(blocks.flatMap(block => block.questions.map(question => ({ ...question, topic: block.label }))));
+    });
+    practicePanel.append(form);
+  }
+
+  function showPracticeQuestions(questions) {
+    showPracticeScreen("Resuelve los ejercicios");
+    const form = document.createElement("form");
+    questions.forEach((question, index) => {
+      const field = document.createElement("fieldset");
+      const legend = element("legend", (index + 1) + ". " + question.topic);
+      field.append(legend, element("p", question.prompt));
+      if (question.input) {
+        const block = document.createElement("pre");
+        block.append(element("code", question.input));
+        field.append(block);
+      }
+      question.options.forEach((option, choice) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "question-" + index;
+        radio.value = String(choice);
+        label.className = "guide-practice-choice";
+        label.append(radio, element("span", option));
+        field.append(label);
+      });
+      form.append(field);
+    });
+
+    const progress = element("p", "");
+    progress.setAttribute("role", "status");
+    const finish = element("button", "Terminar y corregir");
+    finish.className = "primary-button";
+    finish.type = "submit";
+    function updateAnswered() {
+      const count = [...new FormData(form)].length;
+      progress.textContent = count + " de " + questions.length + " respondidos";
+    }
+    form.addEventListener("change", updateAnswered);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const responses = new FormData(form);
+      showPracticeResults(questions, questions.map((_, index) => responses.get("question-" + index)));
+    });
+    form.append(progress, finish);
+    practicePanel.append(form);
+    updateAnswered();
+  }
+
+  function showPracticeResults(questions, answers) {
+    showPracticeScreen("Corrección paso a paso");
+    const correct = questions.filter((question, index) => answers[index] === String(question.answer)).length;
+    const blank = answers.filter(answer => answer === null).length;
+    practicePanel.append(
+      element("p", correct + " de " + questions.length + " aciertos · " + blank + " sin responder"),
+      practiceButton("Empezar otra sesión", showPracticeSetup)
+    );
+    questions.forEach((question, index) => {
+      const answer = answers[index];
+      const details = document.createElement("details");
+      const status = answer === null ? "Sin responder" : answer === String(question.answer) ? "Correcta" : "Incorrecta";
+      details.append(element("summary", (index + 1) + ". " + question.topic + " · " + status));
+      details.append(element("p", question.prompt));
+      if (question.input) {
+        const block = document.createElement("pre");
+        block.append(element("code", question.input));
+        details.append(block);
+      }
+      if (answer !== null) details.append(element("p", "Elegiste «" + question.options[Number(answer)] + "»."));
+      details.append(element("p", "Respuesta correcta. " + question.options[question.answer]));
+      const steps = document.createElement("ol");
+      for (const step of question.steps) steps.append(element("li", step));
+      details.append(steps);
+      practicePanel.append(details);
+    });
   }
 
   function renderExercises(exercises, contents) {
@@ -6316,6 +6591,9 @@ function initializeCheatsheet() {
     const topic = Number(picker.value);
     article.replaceChildren(element("h2", TOPIC_NAMES[topic]));
     article.append(element("p", GUIDE_FOUNDATIONS[topic - 1]));
+    const startPractice = practiceButton("Practicar sin calculadora", openPractice, true);
+    startPractice.classList.add("guide-practice-start");
+    article.append(startPractice);
     const glossary = document.createElement("details");
     glossary.append(element("summary", "Siglas y conceptos del tema"));
     const definitions = document.createElement("dl");
