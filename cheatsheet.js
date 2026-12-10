@@ -359,8 +359,7 @@ const GUIDE_CHAPTERS = [
         {
           "id": "TEI-2007-092",
           "title": "El sistema como intermediario",
-          "body": "La aplicación pide abrir un archivo, el sistema comprueba permisos y gestiona la operación de hardware. Así distintos programas comparten recursos mediante reglas comunes. Sin esa mediación cada uno tendría que coordinar por su cuenta el acceso.",
-          "application": "La mediación también permite protección. Un programa solicita abrir una carpeta y recibe una denegación aunque el disco funcione perfectamente. El sistema ha aplicado una regla de acceso antes de entregar el contenido."
+          "body": "Sigue la apertura de un archivo desde el editor hasta el disco. El editor solicita la operación al sistema. El sistema comprueba primero si esa cuenta tiene permiso y después coordina la lectura mediante el controlador. Así, dos editores distintos pueden abrir archivos con las mismas reglas de acceso y sin conocer el modelo de disco instalado."
         },
         {
           "id": "TEI-2007-093",
@@ -460,9 +459,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2023-094",
-          "title": "Espacio perdido dentro del bloque",
-          "body": "Si el sistema asigna bloques de 4 KiB, un archivo pequeño puede ocupar un bloque completo aunque use pocos bytes. El resto del último bloque queda desaprovechado para otros archivos. Esa pérdida es fragmentación interna.",
-          "application": "Con bloques de 4 KiB y un archivo de 5 KiB hacen falta dos bloques, es decir, 8 KiB asignados en el modelo sencillo. La diferencia de 3 KiB está dentro del último bloque. Reordenar los bloques no la elimina."
+          "title": "Medir el espacio sobrante en el último bloque",
+          "body": "Con bloques de 4 KiB, un archivo de 5 KiB necesita dos. Tiene 8 KiB asignados y deja 3 KiB sin usar. Como el espacio sobrante está dentro de un bloque asignado, se llama fragmentación interna. Juntar físicamente los dos bloques no cambia esos tres KiB."
         },
         {
           "id": "TEI-2025-016",
@@ -515,9 +513,8 @@ const GUIDE_CHAPTERS = [
         {
           "id": "H-022",
           "title": "De letras a octal sin tabla",
-          "body": "Para rwx suma 4 + 2 + 1 = 7. Para r-x suma 4 + 1 = 5 y para r-- conserva 4. Escribe propietario, grupo y otros en ese orden para obtener 754. El guion significa ausencia del permiso correspondiente.",
-          "code": "rwx   r-x   r--\n421   4·1   4··\n 7     5     4",
-          "application": "Cambia solo el grupo para que también pueda escribir. El dígito central pasa de 5 a 7 y el permiso completo se convierte en 774. Variar un único permiso ayuda a comprobar que dominas cada posición."
+          "body": "Cuenta lectura como 4, escritura como 2 y ejecución como 1. rwx suma 7, r-x suma 5 y r-- vale 4. El orden propietario, grupo y otros da 754. Cambiar solo el permiso del grupo a rwx daría 774.",
+          "code": "rwx   r-x   r--\n421   4·1   4··\n 7     5     4"
         },
         {
           "id": "H-036",
@@ -533,9 +530,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2023-087",
-          "title": "Traducir 710 a permisos",
-          "body": "El 7 del propietario concede lectura, escritura y ejecución. El 1 del grupo concede solo ejecución y el 0 del resto ninguna de esas facultades. Lee cada dígito en su posición para no trasladar permisos de un sujeto a otro.",
-          "application": "En un directorio, x permite atravesar la ruta si se conocen los nombres y se cumplen los demás permisos. Leer la lista completa de nombres requiere lectura. Por eso el significado práctico del 1 depende también del tipo de objeto."
+          "title": "Permisos del grupo con 710",
+          "body": "El dígito central es 1. Para un archivo ordinario, permite intentar ejecutarlo y deja fuera lectura y escritura. El propietario tiene 7 y otros usuarios 0. Si se trata de un directorio, el permiso de ejecución permite atravesarlo, mientras que listar sus nombres exige lectura."
         },
         {
           "id": "TEI-2025-019",
@@ -581,9 +577,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2020-012",
-          "title": "Construir el octal 754",
-          "body": "Para propietario rwx suma 4 + 2 + 1. Para grupo r-x suma 4 + 1. Para otros r-- usa 4. chmod 754 fija esos permisos en ese orden, sin tener que memorizar el número entero.",
-          "application": "Prueba la operación inversa con 750. Propietario y grupo conservan los mismos permisos de 754 y el resto pierde lectura. La diferencia se localiza exclusivamente en la tercera posición."
+          "title": "Aplicar el permiso 754",
+          "body": "Para pasar de 750 a 754 solo cambia el acceso de otros usuarios. El 4 final añade lectura del archivo. Si la intención fuera mantenerlo privado para el propietario y su grupo, ese cambio concedería más acceso del previsto. La definición de cada cifra está en el apartado sobre permisos en octal."
         },
         {
           "id": "TEI-2011-057",
@@ -818,16 +813,14 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "H-035",
-          "title": "Una ruta que parece UNC y falla",
-          "body": "Tras el nombre de servidor debe venir un recurso compartido. Insertar C: en esa posición mezcla la ruta local de Windows con el espacio de nombres de red. Utiliza el nombre publicado, que puede ser diferente del directorio físico.",
-          "code": "Ruta incorrecta: \\\\servidor\\C:\\Archivo\\clip.mp4",
-          "application": "Si el administrador compartió directamente la carpeta Archivo con ese nombre, una ruta coherente sería \\\\servidor\\Archivo\\clip.mp4. Si la compartió como Material, utiliza ese alias. Lo decisivo es la publicación real."
+          "title": "Corregir la unidad local dentro de una UNC",
+          "body": "En la ruta errónea, C: ocupa el lugar reservado al recurso compartido. Si el servidor publica esa carpeta como Archivo, la ruta debe comenzar por dos barras inversas, el servidor y Archivo. A partir de ahí se añaden las carpetas y el fichero que existan dentro de esa compartición.",
+          "code": "Ruta incorrecta: \\\\servidor\\C:\\Archivo\\clip.mp4"
         },
         {
           "id": "TEI-2025-095",
-          "title": "Una UNC con una letra local",
-          "body": "En la ruta propuesta, C: es una unidad local y aparece donde debería estar el nombre publicado del recurso. Una UNC válida comienza por servidor y compartición. El árbol local del servidor no es automáticamente el árbol visible por red.",
-          "application": "Si el administrador publica la carpeta bajo el nombre Repositorio, el cliente debe usar ese nombre después del servidor y añadir Video.mp4. La letra de unidad del disco remoto no forma parte de esa ruta publicada."
+          "title": "Deducir el nombre publicado de una carpeta",
+          "body": "Si un administrador publica C:\\Repositorio como Videos, el cliente debe solicitar Videos. Repositorio es el nombre local y Videos el que conoce el servicio de archivos. Confirma el nombre publicado antes de investigar si faltan permisos para llegar a Video.mp4."
         },
         {
           "id": "TEI-P2020-007",
@@ -1274,9 +1267,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2020-018",
-          "title": "Dos mitades de un /24",
-          "body": "La máscara .128 parte el último octeto en los bloques 0–127 y 128–255. Cada mitad contiene 128 direcciones. Al reservar primera y última, cada subred ofrece 126 hosts en el caso normal.",
-          "application": "En la mitad superior, .128 identifica la red, .255 la difusión y .129–.254 son direcciones de host. Contar ambos extremos incluidos da 254 − 129 + 1 = 126."
+          "title": "Dos bloques de 128 direcciones",
+          "body": "Al dividir un /24 en dos /25 obtienes los bloques .0–.127 y .128–.255. Cada uno aporta 126 direcciones asignables tras reservar sus extremos. Si te piden el total de hosts en ambos bloques, el resultado es 252. Restar solo dos direcciones al conjunto completo daría 254 y contaría dos reservas internas como hosts."
         },
         {
           "id": "TEI-2020-036",
@@ -1292,9 +1284,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-P2020-003",
-          "title": "Bloque de 192.168.30.200",
-          "body": "Con máscara /25 hay saltos de 128 en el último octeto. Doscientos cae en la mitad superior. La dirección de red es 192.168.30.128 y la difusión del bloque es .255.",
-          "application": "La primera asignable de ese bloque es .129 y la última .254. La .255 se reserva para difusión. El host .200 está entre ambas, lo que permite comprobar el resultado."
+          "title": "Ubicar el host .200 en su bloque",
+          "body": "En 192.168.30.200/25, doscientos cae entre 128 y 255. La red es 192.168.30.128, la difusión es 192.168.30.255 y los hosts de ese bloque pueden ocupar .129–.254. El resultado identifica el bloque del propio equipo y permite decidir si el destino .100 necesitaría una ruta."
         },
         {
           "id": "TEI-P2020-005",
@@ -1376,9 +1367,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "H-037",
-          "title": "Vaciar la caché DNS del cliente",
-          "body": "ipconfig /flushdns fuerza a descartar entradas locales guardadas. Úsalo cuando se ha verificado que la resolución antigua está en ese cliente. No vacía las cachés de todos los servidores intermedios ni cambia el registro autoritativo.",
-          "application": "Comprueba el resultado repitiendo la resolución mediante el cliente afectado. Si sigue apareciendo el valor antiguo, revisa otras fuentes como hosts o la caché propia de la aplicación antes de repetir el vaciado."
+          "title": "Comprobar si el vaciado de DNS resolvió la incidencia",
+          "body": "Tras limpiar la caché con ipconfig /flushdns, vuelve a solicitar el mismo nombre desde la aplicación afectada. Si el resolvedor devuelve la dirección actual pero la aplicación sigue usando la anterior, comprueba si esta mantiene su propia caché o usa otra fuente de resolución."
         },
         {
           "id": "TEI-2023-074",
@@ -2288,8 +2278,7 @@ const GUIDE_CHAPTERS = [
         {
           "id": "T08-008",
           "title": "Normalización y anomalías",
-          "body": "Si el teléfono de un proveedor está repetido en cien facturas, actualizar solo noventa deja contradicciones. Separar los hechos por entidad reduce ese riesgo y permite guardar un proveedor aunque aún no tenga facturas.",
-          "application": "También se evita una anomalía de borrado. Si eliminas la última factura, los datos del proveedor siguen existiendo en su tabla y podrás utilizarlos cuando vuelva a facturar."
+          "body": "Si el teléfono de un proveedor se repite en cada factura, corregir solo algunas filas crea datos contradictorios. Guárdalo en la ficha del proveedor y usa una referencia desde las facturas. Así también puedes conservar la ficha después de borrar la última factura."
         },
         {
           "id": "T08-009",
@@ -2477,9 +2466,8 @@ const GUIDE_CHAPTERS = [
       "notes": [
         {
           "id": "T08-010",
-          "title": "Proyectar una columna",
-          "body": "SELECT nombre FROM personas devuelve la columna nombre de las filas seleccionadas. Sin WHERE considera todas las filas y no elimina automáticamente nombres repetidos. La proyección decide columnas, no unicidad.",
-          "application": "Si hay dos Ana y un Luis, SELECT nombre devuelve tres filas. SELECT DISTINCT nombre devolvería dos nombres diferentes. Ninguna de las dos consultas garantiza un orden concreto sin ORDER BY."
+          "title": "Elegir una única columna de salida",
+          "body": "SELECT nombre FROM personas devuelve una columna. Si hay tres filas, dos llamadas Ana y una Luis, salen los tres valores porque se eligió la columna sin pedir que se eliminen repeticiones. Con DISTINCT quedarían dos nombres. Con WHERE podrías seleccionar antes a una parte de las personas."
         },
         {
           "id": "T08-014",
@@ -2502,8 +2490,7 @@ const GUIDE_CHAPTERS = [
         {
           "id": "T08-017",
           "title": "Contar filas y valores",
-          "body": "Con cinco filas y dos correos nulos, COUNT(*) devuelve cinco y COUNT(correo) devuelve tres. El segundo cuenta entradas con valor de esa columna, incluso si dos personas comparten la misma dirección.",
-          "application": "Si además dos de los tres correos presentes coinciden, COUNT(DISTINCT correo) devuelve dos. La palabra DISTINCT elimina repeticiones antes del recuento de valores presentes."
+          "body": "Con cinco filas y dos valores nulos en correo, COUNT(*) cuenta cinco filas y COUNT(correo) tres valores presentes. Si dos de esos tres correos coinciden, COUNT(DISTINCT correo) da dos. La pregunta es si quieres contar filas, valores presentes o valores presentes distintos."
         },
         {
           "id": "T08-018",
@@ -2565,15 +2552,13 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2025-013",
-          "title": "Todas las columnas y filas",
-          "body": "En SELECT * FROM nombreTabla, el asterisco elige todas las columnas y la ausencia de WHERE deja pasar todas las filas. No se establece un orden garantizado sin ORDER BY.",
-          "application": "Si hay diez filas y tres columnas, el resultado ordinario conserva las diez filas y las tres columnas. Para devolver solo registros de Madrid tendrías que añadir una condición y mantener el asterisco si quieres todos sus campos."
+          "title": "Leer el asterisco en SELECT",
+          "body": "En SELECT * FROM nombreTabla, el asterisco pide todas las columnas. Como no hay WHERE, entran también todas las filas. Si una tabla tiene tres columnas y diez filas, obtienes esas tres columnas en las diez filas. Para cambiar qué datos se muestran por fila modifica la proyección. Para cambiar qué filas entran, añade un filtro."
         },
         {
           "id": "TEI-2025-024",
-          "title": "COUNT(*) como recuento",
-          "body": "SELECT COUNT(*) FROM tabla devuelve una fila cuyo valor agregado es el número de filas de entrada. No devuelve todos los registros ni excluye filas que contengan algún campo nulo.",
-          "application": "En una tabla vacía, el agregado global COUNT(*) sin agrupación produce una fila con cero. Una consulta SELECT * sobre la misma tabla devuelve cero filas. Distingue el número calculado del tamaño del resultado."
+          "title": "Distinguir contar de listar",
+          "body": "SELECT COUNT(*) FROM tabla produce un resultado agregado de una fila. Si la tabla está vacía, esa fila contiene 0. SELECT * devuelve cero filas en el mismo caso. La diferencia es la forma del resultado, además de los datos que contiene."
         },
         {
           "id": "TEI-P2025-021",
@@ -3019,9 +3004,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2025-046",
-          "title": "PHP en una web cliente-servidor",
-          "body": "En el despliegue web convencional del supuesto, PHP se interpreta en el servidor antes de responder. El navegador recibe el resultado generado. JavaScript puede ejecutarse en el navegador y también en otros entornos.",
-          "application": "Si una plantilla PHP calcula el nombre de un programa y lo inserta en un encabezado, el cliente ve ese encabezado ya construido. Una modificación posterior del DOM en el navegador no cambia la plantilla almacenada en el servidor."
+          "title": "Reconocer qué recibe el navegador",
+          "body": "Si PHP genera un encabezado con el nombre de un programa, el navegador recibe el encabezado terminado en la respuesta. Inspeccionar esa respuesta permite leer el nombre y las etiquetas enviadas, mientras que para revisar cómo se eligió el programa hay que acudir a la lógica del servidor."
         },
         {
           "id": "TEI-2025-050",
@@ -3055,9 +3039,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2011-029",
-          "title": "Dónde se genera la salida PHP",
-          "body": "En una página dinámica, el servidor puede consultar datos y producir HTML antes de enviarlo. Ver el código fuente en el navegador muestra la respuesta entregada y no las instrucciones PHP que la generaron.",
-          "application": "Si dos solicitudes reciben páginas distintas, el servidor pudo generarlas con usuarios o datos diferentes. La ausencia de etiquetas PHP en la respuesta es normal cuando el servidor procesó correctamente la plantilla."
+          "title": "Diagnosticar una salida PHP incorrecta",
+          "body": "Si el servidor entrega una cifra equivocada dentro del HTML, comprueba primero la respuesta recibida. Si ya contiene el error, revisa el cálculo, los datos y la plantilla que ejecutó el servidor. Si la cifra cambia después de recibir un valor correcto, estudia el código que modifica la página en el navegador."
         },
         {
           "id": "TEI-2011-032",
@@ -3091,9 +3074,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2007-048",
-          "title": "Ejecución y entrega de PHP",
-          "body": "En el escenario web se ejecuta PHP en el servidor. Si cambia un cálculo PHP, el cliente verá el efecto después de solicitar la respuesta actualizada. No necesita instalar localmente el intérprete que construye esa respuesta.",
-          "application": "Esto también explica dónde investigar fallos. Una excepción PHP se busca en el servidor y sus registros. Un error al ejecutar JavaScript ya entregado puede examinarse en la consola del navegador."
+          "title": "Localizar el lugar de ejecución de PHP",
+          "body": "Un navegador puede abrir la respuesta desde otro equipo sin tener PHP instalado. El equipo que necesita el intérprete es el servidor que genera esa respuesta. Por eso una página puede funcionar en un navegador recién instalado aunque dependa de extensiones PHP en el servidor."
         },
         {
           "id": "TEI-2007-053",
@@ -3225,9 +3207,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2023-008",
-          "title": "Reconocer una etiqueta de cierre",
-          "body": "Para cerrar NOMBRE_ETIQUETA se escribe </NOMBRE_ETIQUETA>. Debe conservar exactamente el nombre y mayúsculas de la apertura. La barra va antes del nombre. <nombre/> tiene el significado diferente de elemento vacío.",
-          "application": "Si abres <Titulo> y escribes </titulo>, la diferencia en la inicial rompe el emparejamiento. Revisa carácter a carácter el nombre cuando varias alternativas parecen visualmente idénticas."
+          "title": "Emparejar apertura y cierre en XML",
+          "body": "Al leer <Titulo>, el nombre pendiente es Titulo con mayúscula. </titulo> falla aunque las letras se parezcan. Escribe </Titulo> para cerrar el elemento. Cuando haya varias aperturas, cierra primero la más interna y luego su padre."
         },
         {
           "id": "TEI-2023-036",
@@ -3286,9 +3267,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2011-026",
-          "title": "Un elemento sin contenido",
-          "body": "<nombre/> representa un elemento nombre vacío, equivalente a <nombre></nombre>. El elemento sí existe. Es distinto de omitirlo por completo o de darle como contenido literal la palabra null.",
-          "application": "Una consulta que compruebe existencia puede encontrar <nombre/> aunque no haya texto dentro. Si el problema exige un nombre con contenido, la validación debe ir más allá de comprobar que el elemento exista."
+          "title": "Distinguir un elemento vacío de uno ausente",
+          "body": "<nombre/> y <nombre></nombre> representan un elemento existente sin contenido. Si omites la etiqueta, una consulta que comprueba si existe nombre dará otro resultado. Un esquema puede exigir su presencia y, por separado, exigir que contenga texto."
         },
         {
           "id": "TEI-2011-041",
@@ -3464,10 +3444,9 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "T11-006",
-          "title": "Parámetro y argumento",
-          "body": "En sumar(a,b), a y b son nombres internos de la definición. En sumar(2,3) los argumentos son 2 y 3. Durante esa llamada los parámetros reciben esos valores, sin que la definición cambie para futuras llamadas.",
-          "code": "def sumar(a, b):\n    return a + b\n\nsumar(2, 3)",
-          "application": "Cambia la llamada a sumar(7,4). Los parámetros de la definición siguen llamándose a y b y ahora reciben 7 y 4. El trabajo se reutiliza sin copiar el algoritmo para cada pareja de valores."
+          "title": "Leer una llamada con parámetros con nombre",
+          "body": "En sumar(a,b), a y b son los parámetros de la definición. Al llamar sumar(2,3), los argumentos 2 y 3 se asignan a esos parámetros y la función devuelve 5. Cambiar la llamada altera los valores de esa ejecución sin cambiar el significado de la definición.",
+          "code": "def sumar(a, b):\n    return a + b\n\nsumar(2, 3)"
         },
         {
           "id": "T11-007",
@@ -3664,9 +3643,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "T11-016",
-          "title": "La respuesta de PHP",
-          "body": "El intérprete procesa PHP en el servidor y genera contenido para el cliente. El navegador puede recibir HTML sin recibir las instrucciones PHP que lo construyeron. Un fallo de configuración del servidor es una cuestión distinta.",
-          "application": "Si el servidor genera hoy una tabla de audiencias, dos clientes pueden recibir resultados distintos según sus permisos. Ambos reciben una respuesta ya construida sin tener que ejecutar la consulta original."
+          "title": "Entender por qué PHP es una tecnología de servidor",
+          "body": "Imagina que la parrilla depende de los permisos de quien consulta. El servidor identifica al solicitante, decide qué registros puede ver y genera la respuesta. El navegador presenta esos registros. Este reparto explica por qué las reglas de autorización se comprueban en el servidor."
         },
         {
           "id": "T11-017",
@@ -4101,9 +4079,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-P2025-020",
-          "title": "Reconstruir la capacidad desde RAID 10",
-          "body": "Ocho discos forman cuatro pares en espejo. Si hay 16 TiB netos, cada par aporta 4 TiB y cada disco tiene 4 TiB. En RAID 5 se aprovecha el equivalente a siete discos: 7 × 4 = 28 TiB antes de reservas.",
-          "application": "Comprueba el cálculo por otro camino. La cabina tiene 32 TiB físicos porque el espejo aprovecha la mitad. Al reservar el equivalente a 4 TiB para paridad quedan 28. La capacidad útil cambia sin añadir discos."
+          "title": "Deducir el tamaño de cada disco en RAID 10",
+          "body": "Ocho discos forman cuatro parejas en espejo. Con 16 TiB útiles, cada pareja aporta 4 TiB y cada disco mide 4 TiB. Si los mismos discos configuraran un RAID 5, el almacenamiento útil sería el equivalente de siete discos, 28 TiB antes de reservas. El dato intermedio que hay que recuperar es el tamaño de cada disco."
         },
         {
           "id": "TEI-2011-047",
@@ -4333,21 +4310,18 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "H-030",
-          "title": "Nyquist para audio de 44,1 kHz",
-          "body": "Divide 44,1 por dos separando 44 y 0,1. Sus mitades son 22 y 0,05. El resultado es 22,05 kHz. El ejercicio pide la frontera teórica, no la tasa de muestreo necesaria para otra señal.",
-          "application": "Prueba la pregunta inversa. Para una señal de banda base limitada a 20 kHz necesitas superar la referencia de 40 kHz y prever margen de filtrado. El muestreo de 44,1 kHz deja una banda de transición."
+          "title": "Calcular Nyquist con un decimal",
+          "body": "Para audio a 44,1 kHz, la mitad de 44 es 22 y la mitad de 0,1 es 0,05. Suma ambas para obtener 22,05 kHz. La profundidad de bits y el número de canales intervienen en el cálculo del caudal, mientras que aquí solo necesitas la frecuencia de muestreo."
         },
         {
           "id": "TEI-2025-044",
-          "title": "Nyquist a 48 kHz",
-          "body": "Divide la frecuencia de muestreo por dos. Para 48 000 muestras por segundo resulta 24 000 Hz, es decir, 24 kHz. Esa frontera teórica no equivale a la banda útil garantizada por todos los filtros reales.",
-          "application": "Comprueba que la magnitud final siga en hercios. No intervienen aquí el número de canales ni los bits por muestra. Esos dos factores cambian el caudal PCM, pero no la frontera de frecuencia para un muestreo dado."
+          "title": "Reconocer la frontera de Nyquist a 48 kHz",
+          "body": "La mitad de 48 000 muestras por segundo es 24 000 Hz. Si una ficha afirma que el audio a 48 kHz representa sin problemas una componente de 30 kHz, esa componente supera la frontera teórica. Los filtros reales requieren margen y la cifra de 24 kHz no fija por sí sola la banda útil."
         },
         {
           "id": "TEI-2020-019",
-          "title": "PCM de 32 kHz en bytes",
-          "body": "Dos canales por 32 000 muestras y 16 bits dan 1 024 000 bit/s. Divide entre ocho para expresar 128 000 bytes/s, equivalentes a 128 kB/s decimales. El cambio de unidad explica la aparente diferencia entre ambas respuestas.",
-          "application": "Como comprobación, un segundo contiene 32 000 parejas de muestras. Cada pareja ocupa cuatro bytes porque cada muestra usa dos. Multiplicar 32 000 por cuatro da directamente el caudal en bytes."
+          "title": "Resolver PCM cuando se piden bytes por segundo",
+          "body": "A 32 kHz, cada segundo contiene 32 000 parejas de muestras estéreo. Cada muestra de 16 bits ocupa dos bytes. La pareja ocupa cuatro bytes y 32 000 × 4 da 128 000 bytes/s, o 128 kB/s decimales. Si el enunciado pidiera bits, serían 1 024 000 bit/s."
         },
         {
           "id": "TEI-2011-066",
@@ -4818,8 +4792,7 @@ const GUIDE_CHAPTERS = [
         {
           "id": "T17-011",
           "title": "Seudonimizar con una tabla aparte",
-          "body": "Sustituir nombres por códigos reduce exposición directa. Si una tabla auxiliar conserva la correspondencia, todavía es posible identificar y los datos siguen siendo personales. Protege esa información adicional por separado.",
-          "application": "Si el código E017 sustituye al nombre y Recursos Humanos conserva la correspondencia, la identidad sigue siendo recuperable. Destruir una tabla tampoco acredita por sí solo anonimización si otras combinaciones permiten identificar."
+          "body": "Sustituir un nombre por E017 limita la exposición directa. Si existe una tabla que permite recuperar la identidad, los datos siguen siendo personales. La seudonimización exige proteger esa información adicional por separado. Eliminar una tabla no acredita anonimización si todavía existen otras maneras razonables de identificar a la persona."
         },
         {
           "id": "T17-012",
@@ -4853,9 +4826,8 @@ const GUIDE_CHAPTERS = [
         },
         {
           "id": "TEI-2025-065",
-          "title": "La ley orgánica española",
-          "body": "La Ley Orgánica 3/2018, de 5 de diciembre, se denomina de Protección de Datos Personales y garantía de los derechos digitales. Complementa el marco europeo del RGPD. Distingue el número y fecha de la ley nacional de la numeración del reglamento europeo.",
-          "application": "Para recordar la relación, ubica el Reglamento (UE) 2016/679 en el marco europeo y la Ley Orgánica 3/2018 en el español. La sigla LOPDGDD incluye también la garantía de los derechos digitales."
+          "title": "Identificar la norma española",
+          "body": "Si el enunciado pide la norma española que desarrolla este marco y garantiza derechos digitales, reconoce la Ley Orgánica 3/2018, de 5 de diciembre. Si pide el reglamento europeo, la referencia es el Reglamento (UE) 2016/679. Leer primero el ámbito evita intercambiar los números."
         },
         {
           "id": "TEI-2025-088",
@@ -5159,121 +5131,462 @@ const GUIDE_CHAPTERS = [
   ]
 ];
 
+const GUIDE_FOUNDATIONS = [
+  "Un ordenador recibe datos, ejecuta instrucciones y entrega resultados. Llamamos hardware a las piezas que puedes tocar y software a las instrucciones. El firmware también contiene instrucciones, pero viene integrado en un dispositivo. Para entender un apagón distingue memoria de trabajo, donde queda lo que estás usando, y almacenamiento, donde se conserva lo que ya se guardó.",
+  "El sistema operativo es el conjunto de programas que coordina el equipo para las aplicaciones y las personas. Su núcleo administra recursos y el intérprete de órdenes lee lo que escribes en consola. Un directorio organiza nombres y rutas. Los permisos deciden qué operaciones puede realizar cada cuenta sobre esos objetos.",
+  "Un cliente solicita un recurso y un servidor lo proporciona. Un dominio permite administrar conjuntamente cuentas y equipos. Autenticarse acredita una identidad. Después el sistema comprueba qué acciones están autorizadas. Poder entrar en la cuenta y poder modificar una carpeta son comprobaciones diferentes.",
+  "Una red conecta equipos. Un protocolo es el acuerdo sobre cómo interpretar lo que se envía. Una trama sirve para el salto local y un paquete IP identifica un destino que puede estar en otra red. Una subred agrupa direcciones con un prefijo común. Escribir /24 indica cuántos bits se reservan a ese prefijo.",
+  "Internet conecta redes y la web es uno de sus servicios. Un nombre, como noticias.ejemplo.org, permite localizar un destino mediante DNS. Un puerto ayuda a identificar a qué servicio del equipo debe entregarse la comunicación. Un certificado ayuda a comprobar la identidad de un extremo de la conexión.",
+  "Piensa en soporte como un trabajo que deja registro. El servicio es la función que una persona necesita utilizar. El síntoma describe lo que observa. La causa explica por qué ocurre. Una medida temporal puede recuperar esa función antes de conocer la causa.",
+  "Un activo puede ser un dato, un equipo o un servicio del que depende el trabajo. Una vulnerabilidad es una debilidad. Una amenaza puede aprovecharla y el riesgo expresa las posibles consecuencias y su probabilidad. Empieza identificando qué quieres proteger y qué podría ocurrirle.",
+  "Una base de datos organiza hechos. En una tabla, una columna describe un atributo y una fila representa una ocurrencia. Una clave identifica una fila o establece una relación. Una consulta pide un resultado. Una transacción reúne operaciones que necesitan confirmarse juntas.",
+  "Un programa ejecuta instrucciones. Una variable da nombre a un valor, una condición decide el camino y un bucle repite pasos. Cuando estudies una secuencia, anota el valor de cada variable después de ejecutar cada línea. En la web añade una pregunta más. ¿La instrucción se ejecuta en el servidor o en el navegador?",
+  "Un formato acuerda cómo se representa información al intercambiarla. La codificación convierte caracteres en bytes y viceversa. La sintaxis indica qué textos están bien escritos. Un esquema añade reglas sobre campos, tipos y valores que acepta una aplicación.",
+  "El tipo indica qué clase de valor maneja un programa. Una función realiza una operación. Un objeto asocia sus propios datos con operaciones y una clase describe cómo se construyen objetos de una familia. Las bibliotecas aportan código reutilizable que una aplicación puede necesitar tanto al construirse como al ejecutarse.",
+  "El código fuente es el texto que escribe quien programa. Compilar lo transforma en una representación ejecutable o intermedia. Depurar permite observar qué ocurre al ejecutarlo. Una prueba compara el resultado obtenido con el esperado, y el control de versiones guarda el historial de cambios.",
+  "Un equipo físico aporta recursos reales. La virtualización permite presentar parte de ellos a sistemas invitados. Para guardar datos, separa capacidad, tolerancia a fallos y recuperación de versiones. Un dispositivo puede resolver una de estas necesidades sin cubrir las demás.",
+  "Un servicio en la nube ofrece recursos por red bajo demanda. Para entender qué contratas, identifica quién administra la infraestructura, el sistema, la aplicación y las cuentas. En colaboración importa también qué ocurre con cada copia, permiso y versión al compartir o retirar acceso.",
+  "El sonido digital parte de muestras y el vídeo de imágenes presentadas con una cadencia. Un códec decide cómo se representan esas señales y un contenedor agrupa pistas. El caudal mide cuántos bits pasan en un segundo. Multiplicarlo por la duración permite estimar cuánto espacio ocupa la pieza.",
+  "Un activo es algo que la organización necesita identificar y gestionar. El inventario describe qué existe. Un procedimiento indica cómo actuar y una evidencia permite verificar qué pasó. La trazabilidad conecta esas piezas para reconstruir una intervención.",
+  "Un dato personal permite identificar a una persona, directamente o junto con otros datos. Tratar datos incluye acciones tan distintas como leer, almacenar, enviar y borrar. Estudia cada ejemplo siguiendo cuatro preguntas. Qué dato se usa, para qué, quién puede acceder y cuánto tiempo hace falta conservarlo.",
+  "Un peligro es una posible fuente de daño. El riesgo tiene en cuenta la probabilidad de que ocurra y su gravedad. Prevenir implica actuar antes de la lesión, eliminar el peligro cuando sea posible y reducir la exposición cuando quede riesgo."
+];
+
 const GUIDE_TERMS = [
   [
     [
-      "CPU y unidad de control",
-      "CPU significa Central Processing Unit. Al leer una instrucción distingue el código de operación, que indica qué hacer, de los operandos sobre los que se trabaja. Que un programa quepa en el disco no garantiza que el procesador entienda sus instrucciones."
+      "BIOS",
+      "Basic Input/Output System. Firmware tradicional que prepara el equipo para arrancar."
     ],
     [
-      "GPU y paralelismo",
-      "Graphics Processing Unit es la unidad de procesamiento gráfico. Aplicar una transformación a millones de píxeles ofrece muchas operaciones independientes. Un trabajo que debe esperar el resultado de cada paso anterior apenas puede aprovechar esa forma de paralelismo."
-    ],
-    [
-      "RAM, ROM y flash",
-      "Random Access Memory describe el acceso directo a posiciones de memoria. En el puesto de trabajo la memoria principal habitual es DRAM volátil. El firmware necesita conservarse al apagar y suele almacenarse en flash reprogramable. Volatilidad y posibilidad de reescribir son propiedades distintas."
+      "bit y byte",
+      "Un bit representa un 0 o un 1. Ocho bits forman un byte. Divide Mbit/s entre 8 para obtener MB/s en unidades decimales."
     ],
     [
       "Caché y localidad",
       "La localidad temporal significa que es probable reutilizar pronto un dato recién leído. La espacial significa que es probable leer otros cercanos. Ambas ayudan a entender por qué una caché relativamente pequeña puede ahorrar numerosos accesos lentos."
     ],
     [
-      "NVMe, PCIe y SATA",
-      "NVMe expresa órdenes para almacenamiento no volátil y en un SSD de PC suele operar sobre PCI Express. SATA es otra interfaz de almacenamiento. Una ficha de compra debe cuadrar en dimensiones, conector e interfaz admitida por el equipo."
+      "CPU",
+      "Central Processing Unit. Procesador principal que ejecuta instrucciones."
+    ],
+    [
+      "DRAM",
+      "Dynamic RAM. Memoria que debe refrescar periódicamente sus celdas para conservar los bits."
+    ],
+    [
+      "GPU",
+      "Graphics Processing Unit. Procesador especializado en ejecutar muchas operaciones similares en paralelo."
+    ],
+    [
+      "HDD",
+      "Hard Disk Drive. Unidad que conserva datos en platos magnéticos y los lee con cabezales móviles."
+    ],
+    [
+      "KVM",
+      "Keyboard, Video and Mouse. Teclado, vídeo y ratón. Un extensor lleva esas señales hasta un puesto remoto."
+    ],
+    [
+      "NIC",
+      "Network Interface Card. Adaptador mediante el que el equipo se conecta a una red."
+    ],
+    [
+      "NVMe",
+      "Non-Volatile Memory Express. Protocolo de acceso a almacenamiento no volátil, normalmente sobre PCIe en un PC."
+    ],
+    [
+      "OCR",
+      "Optical Character Recognition. Reconocimiento óptico de caracteres que convierte letras de una imagen en texto utilizable."
     ],
     [
       "OCR y KVM",
       "Optical Character Recognition convierte la apariencia de signos en texto procesable. Keyboard, Video, Mouse nombra las señales que extiende o conmuta una consola. El escaneo, el reconocimiento y el control remoto solucionan pasos distintos del trabajo de digitalización."
+    ],
+    [
+      "PCIe",
+      "Peripheral Component Interconnect Express. Interconexión de alta velocidad entre componentes."
+    ],
+    [
+      "RAM",
+      "Random Access Memory. Memoria de trabajo donde residen los datos y programas en uso. La memoria principal habitual pierde su contenido al apagar."
+    ],
+    [
+      "RAM, ROM y flash",
+      "Random Access Memory describe el acceso directo a posiciones de memoria. En el puesto de trabajo la memoria principal habitual es DRAM volátil. El firmware necesita conservarse al apagar y suele almacenarse en flash reprogramable. Volatilidad y posibilidad de reescribir son propiedades distintas."
+    ],
+    [
+      "SATA",
+      "Serial ATA. Interfaz para conectar unidades de almacenamiento. Una unidad M.2 puede usar SATA o PCIe según el modelo."
+    ],
+    [
+      "SSD",
+      "Solid-State Drive. Unidad de almacenamiento persistente que suele utilizar memoria flash sin piezas móviles."
+    ],
+    [
+      "UEFI",
+      "Unified Extensible Firmware Interface. Interfaz moderna del firmware que prepara el arranque y ofrece funciones como Secure Boot."
     ]
   ],
   [
     [
-      "Kernel, shell y aplicación",
-      "El kernel ejecuta operaciones privilegiadas. El shell admite órdenes y solicita servicios al núcleo. Un editor de texto también pide al sistema que abra archivos, pero su interfaz está diseñada para editar. La distinción se basa en qué responsabilidad asume cada pieza."
+      "ACL",
+      "Access Control List. Lista que indica qué identidades pueden realizar operaciones concretas sobre un recurso."
     ],
     [
-      "PID y nombre de proceso",
-      "Process ID identifica una ejecución concreta. Dos ventanas pueden pertenecer a procesos con el mismo nombre y PID distintos. Un PID puede reutilizarse tras terminar un proceso, por lo que interesa comprobar también usuario, nombre y momento de observación."
+      "CPU",
+      "Central Processing Unit. Procesador principal que ejecuta instrucciones."
     ],
     [
-      "ACL y permisos efectivos",
-      "Access Control List permite indicar sujetos concretos además de los grupos básicos del permiso Unix. Una entrada nominal y la máscara pueden arrojar un acceso efectivo más limitado que los permisos escritos en esa entrada. Busca la operación solicitada, por ejemplo lectura frente a modificación."
+      "DHCP",
+      "Dynamic Host Configuration Protocol. Entrega automáticamente parámetros de red y puede asignar direcciones durante un plazo."
+    ],
+    [
+      "DNS",
+      "Domain Name System. Sistema distribuido que consulta información sobre nombres de red, como direcciones y servidores de correo."
+    ],
+    [
+      "FAT32 y exFAT",
+      "File Allocation Table es una familia de sistemas de archivos. FAT32 limita cada archivo a 4 GiB menos un byte. exFAT admite archivos grandes y facilita el intercambio entre sistemas compatibles."
+    ],
+    [
+      "HDD",
+      "Hard Disk Drive. Unidad que conserva datos en platos magnéticos y los lee con cabezales móviles."
+    ],
+    [
+      "IP",
+      "Internet Protocol. Hace posible direccionar y encaminar paquetes entre redes."
     ],
     [
       "Journaling",
       "El diario registra información necesaria para recuperar la coherencia del sistema de archivos. Tras un apagado puede ayudar a terminar o descartar operaciones pendientes. Esa función no conserva necesariamente la versión anterior de un documento que el propio usuario sobrescribió."
     ],
     [
+      "Kernel, shell y aplicación",
+      "El kernel ejecuta operaciones privilegiadas. El shell admite órdenes y solicita servicios al núcleo. Un editor de texto también pide al sistema que abra archivos, pero su interfaz está diseñada para editar. La distinción se basa en qué responsabilidad asume cada pieza."
+    ],
+    [
+      "MSI",
+      "Microsoft Installer. Extensión habitual de paquetes que procesa Windows Installer."
+    ],
+    [
+      "NTFS",
+      "New Technology File System. Sistema de archivos de Windows que admite, entre otras funciones, permisos por usuario y grupo."
+    ],
+    [
+      "PATH",
+      "Variable de entorno que enumera directorios en los que el intérprete busca ejecutables."
+    ],
+    [
+      "PID y UID",
+      "Process Identifier identifica una ejecución. User Identifier identifica una cuenta en Unix o Linux."
+    ],
+    [
+      "RAM",
+      "Random Access Memory. Memoria de trabajo donde residen los datos y programas en uso. La memoria principal habitual pierde su contenido al apagar."
+    ],
+    [
+      "SSD",
+      "Solid-State Drive. Unidad de almacenamiento persistente que suele utilizar memoria flash sin piezas móviles."
+    ],
+    [
+      "SSH",
+      "Secure Shell. Protocolo que permite abrir sesiones remotas protegidas y autenticar el servidor."
+    ],
+    [
+      "TCP",
+      "Transmission Control Protocol. Transporta un flujo de bytes ordenado y fiable mientras la conexión funciona."
+    ],
+    [
+      "TPM",
+      "Trusted Platform Module. Módulo que proporciona funciones criptográficas protegidas, como custodiar claves."
+    ],
+    [
+      "UAC",
+      "User Account Control. Control de cuentas de usuario de Windows que interviene cuando una acción solicita elevar privilegios."
+    ],
+    [
       "UAC, TPM y arranque seguro",
       "UAC interviene durante la sesión cuando una aplicación solicita privilegios elevados. El TPM ofrece funciones criptográficas protegidas y Secure Boot interviene al arrancar. Reconocer en qué momento aparece el mensaje ayuda a identificar qué mecanismo se está observando."
+    ],
+    [
+      "UEFI",
+      "Unified Extensible Firmware Interface. Interfaz moderna del firmware que prepara el arranque y ofrece funciones como Secure Boot."
     ]
   ],
   [
     [
+      "ACL",
+      "Access Control List. Lista que indica qué identidades pueden realizar operaciones concretas sobre un recurso."
+    ],
+    [
+      "AD DS",
+      "Active Directory Domain Services. Servicio de Microsoft que administra identidades y objetos de un dominio y permite localizar sus recursos."
+    ],
+    [
+      "Directorio de trabajo",
+      "Las rutas relativas se resuelven desde una ubicación inicial del proceso. Una tarea programada puede ejecutar exactamente el mismo fichero que el usuario y abrir otro archivo relativo distinto. Registrar la ruta absoluta observada evita atribuirlo a un cambio inexistente del script."
+    ],
+    [
+      "DNS",
+      "Domain Name System. Sistema distribuido que consulta información sobre nombres de red, como direcciones y servidores de correo."
+    ],
+    [
       "Dominio, directorio y controlador",
       "El dominio fija un ámbito de identidades y administración. El directorio es la información organizada sobre sus objetos. El controlador es el servidor que presta servicios de dominio. Confundir el dominio con una única máquina ocultaría la función de la replicación."
+    ],
+    [
+      "GPO",
+      "Group Policy Object. Conjunto de ajustes que puede aplicarse a usuarios o equipos según su ámbito y filtros."
+    ],
+    [
+      "IP",
+      "Internet Protocol. Hace posible direccionar y encaminar paquetes entre redes."
+    ],
+    [
+      "LDAP",
+      "Lightweight Directory Access Protocol. Permite consultar y gestionar entradas de un directorio."
     ],
     [
       "LDAP y resolución DNS",
       "Lightweight Directory Access Protocol permite consultar entradas y atributos. Antes de consultar el servicio correcto, el equipo debe localizarlo. Los registros DNS de servicio, como los SRV, ayudan a descubrir dónde se prestan funciones de dominio."
     ],
     [
+      "MAC",
+      "Media Access Control. En este temario identifica la dirección que se utiliza para entregar tramas en un enlace."
+    ],
+    [
+      "NTFS",
+      "New Technology File System. Sistema de archivos de Windows que admite, entre otras funciones, permisos por usuario y grupo."
+    ],
+    [
+      "OU",
+      "Organizational Unit. Unidad organizativa del directorio que agrupa objetos para gestionar políticas y delegar administración."
+    ],
+    [
+      "RDP",
+      "Remote Desktop Protocol. Protocolo que permite usar un escritorio gráfico remoto."
+    ],
+    [
+      "SMB y CIFS",
+      "Server Message Block comparte archivos por red. Common Internet File System es una denominación ligada a variantes históricas de SMB."
+    ],
+    [
       "SMB y UNC",
       "Server Message Block establece las operaciones sobre el recurso de red. Universal Naming Convention aporta la forma de escribir dónde está. Un nombre sintácticamente correcto puede fallar porque el recurso no está publicado o porque los permisos impiden el acceso."
     ],
     [
-      "Directorio de trabajo",
-      "Las rutas relativas se resuelven desde una ubicación inicial del proceso. Una tarea programada puede ejecutar exactamente el mismo fichero que el usuario y abrir otro archivo relativo distinto. Registrar la ruta absoluta observada evita atribuirlo a un cambio inexistente del script."
+      "SRV",
+      "Registro DNS de servicio. Indica dónde localizar un servicio y publica datos como servidor, puerto y prioridad."
+    ],
+    [
+      "SSH",
+      "Secure Shell. Protocolo que permite abrir sesiones remotas protegidas y autenticar el servidor."
+    ],
+    [
+      "TLS",
+      "Transport Layer Security. Protege la comunicación y permite comprobar la identidad del extremo según el contexto."
+    ],
+    [
+      "UNC",
+      "Universal Naming Convention. Forma de identificar una ruta de red empezando por servidor y recurso compartido."
     ]
   ],
   [
     [
-      "MAC y dominio de difusión",
-      "Una MAC sirve para entregar tramas en un enlace. Una difusión de Ethernet alcanza el dominio de capa 2 correspondiente. Separar dos grupos con VLAN limita esa difusión, incluso si sus puertos están en la misma caja física."
+      "A, AAAA y MX",
+      "El registro A publica direcciones IPv4. AAAA publica IPv6. Mail Exchange, o MX, identifica servidores de correo."
     ],
     [
-      "TCP, UDP e ICMP",
-      "TCP identifica conexiones y entrega datos a aplicaciones mediante puertos. UDP también usa puertos y envía datagramas independientes. ICMP comunica información de control de IP. Un destino que no responde a eco ICMP puede seguir aceptando conexiones a un servicio."
+      "BGP, OSPF y RIP",
+      "Border Gateway Protocol intercambia rutas entre sistemas autónomos. Open Shortest Path First y Routing Information Protocol son ejemplos de encaminamiento interior."
+    ],
+    [
+      "bit y byte",
+      "Un bit representa un 0 o un 1. Ocho bits forman un byte. Divide Mbit/s entre 8 para obtener MB/s en unidades decimales."
+    ],
+    [
+      "CIDR",
+      "Classless Inter-Domain Routing. Usa prefijos de longitud variable. En /24, los 24 primeros bits identifican la red."
+    ],
+    [
+      "DHCP",
+      "Dynamic Host Configuration Protocol. Entrega automáticamente parámetros de red y puede asignar direcciones durante un plazo."
     ],
     [
       "Dirección pública y clases históricas",
       "Los ejercicios antiguos llaman clase A, B o C a grupos derivados de los primeros bits. Una dirección 201.55.23.147 encaja en la antigua clase C y queda fuera de los rangos privados. Para resolver redes actuales usa el prefijo CIDR declarado. Salir de RFC 1918 tampoco basta para descartar todos los demás rangos especiales."
     ],
     [
-      "BGP, métrica y siguiente salto",
-      "Border Gateway Protocol comunica información de encaminamiento entre sistemas autónomos, cada uno bajo una política administrativa. El siguiente salto es el vecino al que se entrega ahora el paquete. La ruta elegida puede depender de políticas y preferencias, además de métricas."
+      "DNS",
+      "Domain Name System. Sistema distribuido que consulta información sobre nombres de red, como direcciones y servidores de correo."
+    ],
+    [
+      "HTTP y HTTPS",
+      "Hypertext Transfer Protocol intercambia peticiones y respuestas web. HTTPS protege ese intercambio mediante TLS."
+    ],
+    [
+      "ICMP",
+      "Internet Control Message Protocol. Comunica mensajes de control y diagnóstico relacionados con IP."
+    ],
+    [
+      "IEEE y RFC",
+      "Institute of Electrical and Electronics Engineers publica estándares como Ethernet. Request for Comments es una serie documental que incluye especificaciones de Internet, como los rangos privados IPv4."
+    ],
+    [
+      "IP",
+      "Internet Protocol. Hace posible direccionar y encaminar paquetes entre redes."
+    ],
+    [
+      "LAN y WAN",
+      "Local Area Network conecta dispositivos en un ámbito local. Wide Area Network interconecta redes a mayor distancia."
+    ],
+    [
+      "MAC",
+      "Media Access Control. En este temario identifica la dirección que se utiliza para entregar tramas en un enlace."
+    ],
+    [
+      "MPO",
+      "Multi-fiber Push On. Conector que agrupa varias fibras ópticas."
+    ],
+    [
+      "NAT",
+      "Network Address Translation. Traducción de direcciones entre redes. Puede combinarse con traducción de puertos para compartir una IP pública."
+    ],
+    [
+      "NIC",
+      "Network Interface Card. Adaptador mediante el que el equipo se conecta a una red."
+    ],
+    [
+      "OS2",
+      "Categoría de fibra óptica monomodo empleada, entre otros usos, en enlaces de largo alcance."
+    ],
+    [
+      "OSI",
+      "Open Systems Interconnection. Modelo de referencia de siete capas para estudiar funciones de comunicación."
+    ],
+    [
+      "Presupuesto óptico",
+      "Una óptica emite cierta potencia y el receptor necesita un mínimo. Fibra, conectores y empalmes introducen pérdidas. La diferencia disponible debe cubrir esas pérdidas y un margen. Por eso un alcance anunciado presupone ópticas, fibra y condiciones compatibles."
+    ],
+    [
+      "QoS",
+      "Quality of Service. Gestiona prioridades y recursos cuando varios flujos compiten, con especial interés para tráfico sensible al retardo."
+    ],
+    [
+      "SNMP",
+      "Simple Network Management Protocol. Permite consultar parámetros de equipos de red y recibir notificaciones."
+    ],
+    [
+      "SSID y BSSID",
+      "Service Set Identifier es el nombre lógico de la red Wi-Fi. Basic Service Set Identifier identifica un conjunto básico concreto, normalmente asociado a una interfaz de radio."
+    ],
+    [
+      "TCP",
+      "Transmission Control Protocol. Transporta un flujo de bytes ordenado y fiable mientras la conexión funciona."
+    ],
+    [
+      "TCP, UDP e ICMP",
+      "TCP identifica conexiones y entrega datos a aplicaciones mediante puertos. UDP también usa puertos y envía datagramas independientes. ICMP comunica información de control de IP. Un destino que no responde a eco ICMP puede seguir aceptando conexiones a un servicio."
     ],
     [
       "Troncal y puerto de acceso",
       "Un puerto de acceso suele asociar un terminal a una VLAN. Un enlace troncal transporta varias VLAN entre dispositivos y suele distinguirlas mediante etiquetas IEEE 802.1Q. Poder transportar varias VLAN por el mismo cable no crea comunicación entre ellas por sí solo."
     ],
     [
-      "Presupuesto óptico",
-      "Una óptica emite cierta potencia y el receptor necesita un mínimo. Fibra, conectores y empalmes introducen pérdidas. La diferencia disponible debe cubrir esas pérdidas y un margen. Por eso un alcance anunciado presupone ópticas, fibra y condiciones compatibles."
+      "UDP",
+      "User Datagram Protocol. Transporta datagramas sin garantizar por sí mismo orden, entrega ni retransmisión."
+    ],
+    [
+      "VLAN",
+      "Virtual LAN. Segmento lógico que delimita qué dispositivos comparten la difusión de capa de enlace."
     ]
   ],
   [
+    [
+      "A, AAAA y MX",
+      "El registro A publica direcciones IPv4. AAAA publica IPv6. Mail Exchange, o MX, identifica servidores de correo."
+    ],
     [
       "Certificado y clave privada",
       "El certificado puede distribuirse públicamente. Quien conserva la clave privada correspondiente puede demostrar su posesión durante la autenticación. Renovar un certificado caducado y revocar una clave comprometida responden a incidentes distintos."
     ],
     [
-      "Registros A, AAAA y MX",
-      "La consulta adecuada depende de lo que se busca. Para una dirección IPv4 se consulta A, para una IPv6 AAAA y para averiguar dónde entregar correo MX. Un servidor puede responder bien a uno de esos tipos y carecer de los otros."
+      "DNS",
+      "Domain Name System. Sistema distribuido que consulta información sobre nombres de red, como direcciones y servidores de correo."
+    ],
+    [
+      "FTP, FTPS y SFTP",
+      "File Transfer Protocol transfiere archivos. FTPS añade TLS a FTP. SSH File Transfer Protocol funciona sobre SSH."
+    ],
+    [
+      "HTTP y HTTPS",
+      "Hypertext Transfer Protocol intercambia peticiones y respuestas web. HTTPS protege ese intercambio mediante TLS."
+    ],
+    [
+      "IP",
+      "Internet Protocol. Hace posible direccionar y encaminar paquetes entre redes."
+    ],
+    [
+      "IRC",
+      "Internet Relay Chat. Protocolo de conversación en tiempo real mediante canales y mensajes."
+    ],
+    [
+      "OSI",
+      "Open Systems Interconnection. Modelo de referencia de siete capas para estudiar funciones de comunicación."
     ],
     [
       "Puerto y protocolo de aplicación",
       "El puerto es un número que permite entregar tráfico del transporte a un servicio. El protocolo define cómo interpretar los mensajes. Que una aplicación acepte una conexión en el puerto 443 no acredita por sí solo el nombre ni la validez de su certificado."
+    ],
+    [
+      "SAN de un certificado",
+      "Subject Alternative Name. Extensión que enumera identidades como los nombres DNS que cubre un certificado."
+    ],
+    [
+      "SMTP, IMAP y POP3",
+      "Simple Mail Transfer Protocol envía y transfiere mensajes. Internet Message Access Protocol sincroniza el buzón. Post Office Protocol versión 3 recupera mensajes hacia el cliente."
+    ],
+    [
+      "SSH",
+      "Secure Shell. Protocolo que permite abrir sesiones remotas protegidas y autenticar el servidor."
+    ],
+    [
+      "TCP",
+      "Transmission Control Protocol. Transporta un flujo de bytes ordenado y fiable mientras la conexión funciona."
+    ],
+    [
+      "TLS",
+      "Transport Layer Security. Protege la comunicación y permite comprobar la identidad del extremo según el contexto."
+    ],
+    [
+      "TTL",
+      "Time To Live. En DNS indica cuánto tiempo puede mantenerse en caché una respuesta obtenida."
+    ],
+    [
+      "UDDI",
+      "Universal Description, Discovery, and Integration. Especificación histórica para publicar y descubrir servicios web."
+    ],
+    [
+      "UDP",
+      "User Datagram Protocol. Transporta datagramas sin garantizar por sí mismo orden, entrega ni retransmisión."
+    ],
+    [
+      "URL",
+      "Uniform Resource Locator. Dirección de un recurso. Puede contener esquema, host, ruta, consulta y fragmento."
     ]
   ],
   [
+    [
+      "Causa, síntoma y solución temporal",
+      "El síntoma es lo observable, como audio entrecortado. La causa es el mecanismo que lo produce. Una solución temporal permite continuar aun sin conocerlo. Separarlos en el registro evita presentar como causa confirmada una hipótesis todavía abierta."
+    ],
     [
       "Impacto y urgencia",
       "Para estimar impacto pregunta qué función de negocio queda interrumpida y cuántos servicios dependen de ella. Para estimar urgencia pregunta cuánto tiempo queda antes de sufrir el efecto y si existe una alternativa. El número de personas que llaman es solo una parte de la evidencia."
     ],
     [
-      "Causa, síntoma y solución temporal",
-      "El síntoma es lo observable, como audio entrecortado. La causa es el mecanismo que lo produce. Una solución temporal permite continuar aun sin conocerlo. Separarlos en el registro evita presentar como causa confirmada una hipótesis todavía abierta."
+      "ITIL",
+      "Information Technology Infrastructure Library. Marco de buenas prácticas de gestión de servicios. En preguntas históricas identifica qué versión se menciona."
     ]
   ],
   [
@@ -5282,19 +5595,87 @@ const GUIDE_TERMS = [
       "Una amenaza puede materializarse aprovechando una vulnerabilidad. El riesgo toma en cuenta la posibilidad y las consecuencias para el servicio. La misma debilidad puede tener distinto impacto en un equipo aislado de pruebas y en el que realiza la emisión."
     ],
     [
+      "API",
+      "Application Programming Interface. Contrato que indica qué operaciones puede pedir un programa a otro y cómo se intercambian los datos."
+    ],
+    [
       "Autenticación y autorización",
       "Autenticar responde a quién afirma ser el sujeto y con qué prueba. Autorizar decide si ese sujeto puede realizar una operación concreta sobre un recurso. Una respuesta «acceso denegado» después de iniciar sesión correctamente conduce a revisar permisos y ámbito."
+    ],
+    [
+      "CIA",
+      "Confidentiality, Integrity, Availability. Confidencialidad, integridad y disponibilidad de la información."
+    ],
+    [
+      "DMZ",
+      "Demilitarized Zone. Zona de red separada que aloja servicios expuestos con comunicaciones restringidas hacia el interior."
+    ],
+    [
+      "EDR",
+      "Endpoint Detection and Response. Detección, investigación y respuesta en equipos como portátiles y servidores."
+    ],
+    [
+      "ENS",
+      "Esquema Nacional de Seguridad. Para el examen recuerda las dimensiones de confidencialidad, integridad, disponibilidad, autenticidad y trazabilidad."
     ],
     [
       "Hash, firma y cifrado",
       "Un resumen criptográfico condensa datos para detectar cambios al compararlo con un valor fiable. Una firma permite verificar integridad y procedencia con la clave y el contexto adecuados. El cifrado busca impedir la lectura sin la clave. Un dato firmado puede permanecer visible."
     ],
     [
+      "HTTP y HTTPS",
+      "Hypertext Transfer Protocol intercambia peticiones y respuestas web. HTTPS protege ese intercambio mediante TLS."
+    ],
+    [
+      "IDS e IPS",
+      "Intrusion Detection System genera alertas sobre actividad sospechosa. Intrusion Prevention System puede intervenir según las reglas configuradas."
+    ],
+    [
       "IDS, WAF y EDR",
       "Relaciona la alerta con el punto de observación. Un IDS puede detectar un patrón de comunicaciones. El WAF ve solicitudes dirigidas a la aplicación web. Un EDR puede mostrar en el equipo qué proceso abrió un archivo. Cada observación permite investigar una parte distinta."
+    ],
+    [
+      "JWT, JWS y JWE",
+      "JSON Web Token representa afirmaciones. JSON Web Signature describe su firma en el caso estudiado. JSON Web Encryption describe un mecanismo de cifrado."
+    ],
+    [
+      "MFA",
+      "Multi-Factor Authentication. Autenticación con factores de categorías distintas, como conocimiento y posesión."
+    ],
+    [
+      "RSA e IDEA",
+      "RSA toma su nombre de Rivest, Shamir y Adleman y utiliza claves asimétricas. International Data Encryption Algorithm utiliza una clave secreta compartida."
+    ],
+    [
+      "TLS",
+      "Transport Layer Security. Protege la comunicación y permite comprobar la identidad del extremo según el contexto."
+    ],
+    [
+      "VPN y WLAN",
+      "Virtual Private Network protege comunicaciones a través de otra red. Wireless Local Area Network es una red de ámbito local sin cables."
+    ],
+    [
+      "WAF",
+      "Web Application Firewall. Cortafuegos que inspecciona comunicaciones de aplicaciones web."
+    ],
+    [
+      "WPA3",
+      "Wi-Fi Protected Access 3. Familia de mecanismos de seguridad para el acceso inalámbrico."
+    ],
+    [
+      "XSS",
+      "Cross-Site Scripting. Riesgo de que una aplicación web permita interpretar datos no fiables como código en el navegador."
     ]
   ],
   [
+    [
+      "ACID",
+      "Atomicidad, consistencia, aislamiento y durabilidad. Resume propiedades de las transacciones."
+    ],
+    [
+      "DDL, DML y DQL",
+      "Data Definition Language define estructuras. Data Manipulation Language opera sobre datos. Algunas clasificaciones usan Data Query Language para separar las consultas."
+    ],
     [
       "Dominio, grado y cardinalidad",
       "El dominio delimita valores admisibles para un atributo. El grado cuenta columnas de una relación y su cardinalidad cuenta filas en un momento dado. La palabra cardinalidad también se usa en diseño para expresar cuántas entidades se pueden asociar, como 1:N. Identifica cuál de los dos contextos utiliza el ejercicio."
@@ -5304,81 +5685,253 @@ const GUIDE_TERMS = [
       "Si una emisión referencia el programa 7, el sistema comprueba que existe la clave destino. Al borrar el programa, el resultado depende de la regla declarada: rechazar el borrado, propagarlo o modificar la referencia cuando esté permitido. La clave foránea hace explícita esa dependencia."
     ],
     [
+      "OLTP y OLAP",
+      "Online Transaction Processing se orienta a operaciones breves y frecuentes. Online Analytical Processing se orienta al análisis y la agregación."
+    ],
+    [
       "Proyección, filtro y agregación",
       "Elegir nombre y apellido reduce columnas. Elegir solo las personas de Madrid reduce filas. Contar personas por ciudad cambia la unidad del resultado, que pasa de una persona a un grupo. Una consulta puede combinar las tres operaciones y conviene identificarlas por separado."
     ],
     [
-      "OLTP y transacción",
-      "Online Transaction Processing está orientado a operaciones frecuentes como reservar, editar o confirmar registros. Un error a mitad de una reserva no debería dejar ocupado el recurso si el alta quedó sin confirmar. Ese requisito explica por qué las operaciones relacionadas se agrupan."
+      "SGBD, DBMS y DBA",
+      "Sistema Gestor de Bases de Datos y Database Management System designan el software que administra los datos. Database Administrator designa a quien los administra."
+    ],
+    [
+      "SQL",
+      "Structured Query Language. Lenguaje para consultar, modificar y definir estructuras de datos relacionales."
     ]
   ],
   [
+    [
+      "API",
+      "Application Programming Interface. Contrato que indica qué operaciones puede pedir un programa a otro y cómo se intercambian los datos."
+    ],
     [
       "Argumento, retorno y excepción",
       "Un argumento proporciona un dato de entrada. El valor de retorno permite continuar el cálculo tras una ejecución normal. Una excepción desvía el flujo para comunicar un fallo. Si la conversión falla, utilizar cero como sustituto silencioso podría convertir un dato incorrecto en una medición aparentemente válida."
     ],
     [
-      "DOM y eventos",
-      "Document Object Model representa el documento como nodos manipulables. Una pulsación, el cambio de selección de una lista y la llegada de un mensaje son eventos. Registrar una función como manejadora fija qué debe ocurrir después y no ejecuta por adelantado el suceso."
+      "CSS",
+      "Cascading Style Sheets. Hojas de estilo que controlan cómo se presentan los elementos de una página."
     ],
     [
-      "Cliente, servidor y contrato de API",
-      "El cliente formula una solicitud. El servidor decide si la acepta y construye la respuesta. El contrato expresa la forma de datos esperada y los errores posibles. Que un valor aparezca deshabilitado en pantalla no elimina la necesidad de comprobarlo al recibirlo."
+      "DOM",
+      "Document Object Model. Representación del documento como un árbol que el código puede consultar o modificar."
     ],
     [
-      "Clase CSS, identificador y posición",
-      "Una clase puede repetirse en muchos elementos y un elemento admite varias clases. Un identificador debe distinguir un elemento del documento. La posición de hijo depende del orden entre hermanos y puede cambiar si se inserta otro nodo. Estos criterios seleccionan elementos por razones diferentes."
+      "HTML",
+      "HyperText Markup Language. Marcado que expresa la estructura y el significado de una página."
+    ],
+    [
+      "HTTP y HTTPS",
+      "Hypertext Transfer Protocol intercambia peticiones y respuestas web. HTTPS protege ese intercambio mediante TLS."
+    ],
+    [
+      "JSON",
+      "JavaScript Object Notation. Formato textual para intercambiar valores estructurados entre programas."
+    ],
+    [
+      "PHP y ASP",
+      "PHP se desarrolla como PHP: Hypertext Preprocessor. Active Server Pages es una tecnología histórica de Microsoft. En estos ejercicios ambas generan respuestas desde el servidor."
+    ],
+    [
+      "SOAP",
+      "Nombre histórico de Simple Object Access Protocol. Especificación de mensajería estructurada para servicios web."
+    ],
+    [
+      "UDDI",
+      "Universal Description, Discovery, and Integration. Especificación histórica para publicar y descubrir servicios web."
+    ],
+    [
+      "URL",
+      "Uniform Resource Locator. Dirección de un recurso. Puede contener esquema, host, ruta, consulta y fragmento."
+    ],
+    [
+      "WSDL",
+      "Web Services Description Language. Describe las operaciones y mensajes que acepta un servicio web."
     ]
   ],
   [
+    [
+      "API",
+      "Application Programming Interface. Contrato que indica qué operaciones puede pedir un programa a otro y cómo se intercambian los datos."
+    ],
+    [
+      "CSV",
+      "Comma-Separated Values. Familia de formatos tabulares de texto. Importar requiere conocer delimitador, comillas y codificación."
+    ],
+    [
+      "Delimitador, comillas y codificación",
+      "El delimitador separa columnas. Las comillas permiten que un campo incluya ese delimitador. La codificación asigna caracteres a secuencias de bytes. Corregir uno de estos parámetros no resuelve automáticamente fallos en los otros dos. Prueba con una fila que contenga ambos tipos de dificultad."
+    ],
+    [
+      "DTD y XSD",
+      "Document Type Definition declara estructuras y atributos permitidos. XML Schema Definition permite además definir tipos y restricciones de valores."
+    ],
+    [
+      "HTML",
+      "HyperText Markup Language. Marcado que expresa la estructura y el significado de una página."
+    ],
+    [
+      "JSON",
+      "JavaScript Object Notation. Formato textual para intercambiar valores estructurados entre programas."
+    ],
     [
       "Nodo, atributo y texto",
       "En <ciudad codigo=\"PAR\">París</ciudad>, ciudad es el elemento, codigo es un atributo y París es el texto. Una consulta que selecciona @codigo recupera PAR. Elegir el nodo ciudad permite seguir navegando por sus hijos y atributos."
     ],
     [
-      "Delimitador, comillas y codificación",
-      "El delimitador separa columnas. Las comillas permiten que un campo incluya ese delimitador. La codificación asigna caracteres a secuencias de bytes. Corregir uno de estos parámetros no resuelve automáticamente fallos en los otros dos. Prueba con una fila que contenga ambos tipos de dificultad."
+      "UTF-8 y ASCII",
+      "Unicode Transformation Format de 8 bits representa puntos de código Unicode con secuencias de bytes. American Standard Code for Information Interchange cubre el conjunto básico que UTF-8 conserva con un byte por carácter ASCII."
+    ],
+    [
+      "WSDL",
+      "Web Services Description Language. Describe las operaciones y mensajes que acepta un servicio web."
+    ],
+    [
+      "XML",
+      "Extensible Markup Language. Formato de texto que representa información jerárquica mediante etiquetas y atributos."
     ]
   ],
   [
     [
+      "API",
+      "Application Programming Interface. Contrato que indica qué operaciones puede pedir un programa a otro y cómo se intercambian los datos."
+    ],
+    [
       "Clase abstracta e instancia",
       "Una clase abstracta permite expresar comportamiento común y operaciones pendientes de especialización. Una variable del tipo abstracto puede referirse a un objeto concreto compatible. Declarar esa variable no equivale a construir una instancia directa de la clase abstracta."
+    ],
+    [
+      "HTML",
+      "HyperText Markup Language. Marcado que expresa la estructura y el significado de una página."
+    ],
+    [
+      "J2EE",
+      "Java 2 Platform, Enterprise Edition. Nombre histórico de una plataforma Java para aplicaciones empresariales."
+    ],
+    [
+      "JSP, EJB y JPA",
+      "JavaServer Pages produce respuestas web. Enterprise JavaBeans organiza componentes de negocio. Java Persistence API se ocupa del acceso persistente a entidades en el contexto histórico."
+    ],
+    [
+      "JVM y JDK",
+      "Java Virtual Machine ejecuta el bytecode. Java Development Kit incluye las herramientas de desarrollo, como el compilador."
+    ],
+    [
+      "LIFO y FIFO",
+      "Last In, First Out extrae primero lo último que entró, como una pila. First In, First Out extrae primero lo más antiguo, como una cola ordinaria."
+    ],
+    [
+      "MVC",
+      "Modelo, vista y controlador. Separa datos y reglas, presentación y gestión de acciones."
+    ],
+    [
+      "POO",
+      "Programación orientada a objetos. Organiza estado y operaciones alrededor de objetos."
+    ],
+    [
+      "SDK y SPA",
+      "Software Development Kit reúne herramientas para construir aplicaciones. Single-Page Application actualiza vistas sin recargar todo el documento para cada acción."
+    ],
+    [
+      "SDK, API y framework",
+      "Un SDK es el conjunto de herramientas para desarrollar en una plataforma. Una API define operaciones que el programa puede usar. Un framework aporta además estructura y convenciones para organizar el proyecto. Un SDK puede incluir documentación, compiladores y bibliotecas con varias API."
     ],
     [
       "Sobrecarga y redefinición",
       "Dos métodos con igual nombre y distintos parámetros ofrecen varias formas de pedir una operación. Una subclase que redefine el comportamiento heredado conserva el contrato de la operación. La primera diferencia afecta a la llamada que se puede escribir y la segunda al comportamiento del objeto que la recibe."
     ],
     [
-      "SDK, API y framework",
-      "Un SDK es el conjunto de herramientas para desarrollar en una plataforma. Una API define operaciones que el programa puede usar. Un framework aporta además estructura y convenciones para organizar el proyecto. Un SDK puede incluir documentación, compiladores y bibliotecas con varias API."
+      "XML",
+      "Extensible Markup Language. Formato de texto que representa información jerárquica mediante etiquetas y atributos."
+    ],
+    [
+      "XSL y XSLT",
+      "Extensible Stylesheet Language es una familia de tecnologías para XML. XSL Transformations convierte árboles XML en otros resultados."
     ]
   ],
   [
+    [
+      "Dependencia y doble de prueba",
+      "Una dependencia es un colaborador que el módulo necesita para funcionar. En una prueba unitaria se puede sustituir por un objeto controlado para fijar respuestas y observar comportamiento. En una prueba de integración interesa precisamente usar la frontera real que podría fallar."
+    ],
     [
       "Error de sintaxis y error lógico",
       "Un delimitador ausente puede impedir generar el programa. Un porcentaje expresado como 10 donde la fórmula espera 0,10 puede producir un resultado incorrecto sin que el compilador proteste. Las pruebas necesitan valores esperados para distinguir este segundo tipo de error."
     ],
     [
-      "Dependencia y doble de prueba",
-      "Una dependencia es un colaborador que el módulo necesita para funcionar. En una prueba unitaria se puede sustituir por un objeto controlado para fijar respuestas y observar comportamiento. En una prueba de integración interesa precisamente usar la frontera real que podría fallar."
+      "IDE",
+      "Integrated Development Environment. Entorno que reúne herramientas como editor, compilación y depuración."
     ]
   ],
   [
     [
-      "WWN y LUN",
-      "World Wide Name identifica un nodo o puerto en redes de almacenamiento. Logical Unit Number identifica la unidad lógica presentada al iniciador en el contexto correspondiente. Un mismo volumen puede alcanzarse por varios caminos. No debe montarse como si cada ruta fuera un disco independiente."
+      "CPU",
+      "Central Processing Unit. Procesador principal que ejecuta instrucciones."
+    ],
+    [
+      "FAT32 y exFAT",
+      "File Allocation Table es una familia de sistemas de archivos. FAT32 limita cada archivo a 4 GiB menos un byte. exFAT admite archivos grandes y facilita el intercambio entre sistemas compatibles."
+    ],
+    [
+      "GB, GiB, TB y TiB",
+      "GB y TB son unidades decimales. GiB y TiB son binarias. Un GiB equivale a 2³⁰ bytes y un TiB a 2⁴⁰."
+    ],
+    [
+      "IP",
+      "Internet Protocol. Hace posible direccionar y encaminar paquetes entre redes."
+    ],
+    [
+      "NAS, SAN y LUN",
+      "Network-Attached Storage comparte archivos. Storage Area Network conecta equipos y almacenamiento. Logical Unit Number identifica una unidad lógica de bloques presentada al servidor."
+    ],
+    [
+      "NFS",
+      "Network File System. Permite acceder por red a un sistema de archivos remoto."
     ],
     [
       "Paridad y espejo",
       "El espejo conserva varias copias de los mismos datos. La paridad mantiene información calculada con la que se reconstruye una pérdida dentro de la tolerancia del esquema. La capacidad sacrificada y los fallos tolerables dependen del nivel, número de discos y distribución de los fallos."
     ],
     [
-      "TB y TiB",
-      "Un terabyte decimal son diez elevado a doce bytes. Un tebibyte son dos elevado a cuarenta bytes. En un ejercicio de RAID expresado íntegramente en TiB puedes multiplicar el número de discos útiles por TiB sin convertir a bytes. No cambies la unidad del resultado a TB sin conversión."
+      "RAID",
+      "Redundant Array of Independent Disks. Organiza varias unidades para obtener rendimiento o tolerancia a fallos, según el nivel."
+    ],
+    [
+      "RPO y RTO",
+      "Recovery Point Objective fija cuánta pérdida de datos se admite, medida en tiempo. Recovery Time Objective fija el plazo objetivo para recuperar el servicio."
+    ],
+    [
+      "SCSI e iSCSI",
+      "Small Computer System Interface define operaciones entre un equipo y dispositivos. iSCSI transporta esas órdenes por redes IP mediante TCP."
+    ],
+    [
+      "SMB y CIFS",
+      "Server Message Block comparte archivos por red. Common Internet File System es una denominación ligada a variantes históricas de SMB."
+    ],
+    [
+      "TCP",
+      "Transmission Control Protocol. Transporta un flujo de bytes ordenado y fiable mientras la conexión funciona."
+    ],
+    [
+      "VM",
+      "Virtual Machine. Máquina virtual que presenta a un sistema invitado recursos como CPU, memoria y disco."
+    ],
+    [
+      "WWN y LUN",
+      "World Wide Name identifica un nodo o puerto en redes de almacenamiento. Logical Unit Number identifica la unidad lógica presentada al iniciador en el contexto correspondiente. Un mismo volumen puede alcanzarse por varios caminos. No debe montarse como si cada ruta fuera un disco independiente."
+    ],
+    [
+      "WWN, WWNN y WWPN",
+      "World Wide Name identifica componentes en redes de almacenamiento. World Wide Node Name se refiere al nodo y World Wide Port Name al puerto."
     ]
   ],
   [
+    [
+      "IaaS, PaaS y SaaS",
+      "Infrastructure, Platform y Software as a Service. Recibes infraestructura para administrar, una plataforma donde desplegar código o una aplicación lista para usar, respectivamente."
+    ],
     [
       "Retención y sincronización",
       "La retención determina durante cuánto tiempo se conserva un estado recuperable. La sincronización intenta que vistas activas de los datos coincidan. Una carpeta perfectamente sincronizada puede quedar vacía en todos los dispositivos cuando alguien borra su contenido."
@@ -5386,20 +5939,92 @@ const GUIDE_TERMS = [
     [
       "Sesión e identidad",
       "La identidad representa a la persona o servicio. La sesión refleja una autenticación ya realizada y puede seguir activa por un tiempo. Al revisar una baja interesa comprobar qué sesiones y credenciales continúan siendo válidas además de retirar permisos directos."
+    ],
+    [
+      "SSO",
+      "Single Sign-On. Inicio de sesión único que permite acceder a varias aplicaciones compatibles con una autenticación común."
+    ],
+    [
+      "URL",
+      "Uniform Resource Locator. Dirección de un recurso. Puede contener esquema, host, ruta, consulta y fragmento."
+    ],
+    [
+      "VM",
+      "Virtual Machine. Máquina virtual que presenta a un sistema invitado recursos como CPU, memoria y disco."
     ]
   ],
   [
     [
-      "Muestra, canal y profundidad",
-      "Una muestra es una medida de amplitud en un instante de un canal. El estéreo conserva dos medidas por instante. La profundidad indica cuántos bits se asignan a cada medida. Si un fichero PCM tiene dos canales con la misma señal, la fórmula de tamaño sigue contando ambos."
+      "AVC y HEVC",
+      "Advanced Video Coding corresponde a H.264. High Efficiency Video Coding corresponde a H.265."
+    ],
+    [
+      "bit y byte",
+      "Un bit representa un 0 o un 1. Ocho bits forman un byte. Divide Mbit/s entre 8 para obtener MB/s en unidades decimales."
+    ],
+    [
+      "Captura, ingesta y archivo",
+      "La captura obtiene la señal original. La ingesta incorpora material y datos descriptivos al sistema de producción. El archivo conserva piezas localizables con sus derechos y versiones. Un fichero olvidado en una carpeta compartida puede existir físicamente y ser inútil para la redacción si nadie puede encontrarlo o acreditar su uso."
     ],
     [
       "Contenedor, pista y metadato",
       "El contenedor organiza pistas de imagen, sonido o subtítulos. El metadato puede indicar idioma, título o fecha sin modificar las muestras. Un reproductor puede abrir el contenedor y aun así no poder decodificar una de sus pistas."
     ],
     [
-      "Captura, ingesta y archivo",
-      "La captura obtiene la señal original. La ingesta incorpora material y datos descriptivos al sistema de producción. El archivo conserva piezas localizables con sus derechos y versiones. Un fichero olvidado en una carpeta compartida puede existir físicamente y ser inútil para la redacción si nadie puede encontrarlo o acreditar su uso."
+      "FLAC y ALAC",
+      "Free Lossless Audio Codec y Apple Lossless Audio Codec permiten reconstruir las muestras digitales de partida."
+    ],
+    [
+      "GB, GiB, TB y TiB",
+      "GB y TB son unidades decimales. GiB y TiB son binarias. Un GiB equivale a 2³⁰ bytes y un TiB a 2⁴⁰."
+    ],
+    [
+      "HD y HDMI",
+      "High Definition alude a alta definición. High-Definition Multimedia Interface transporta señales digitales audiovisuales."
+    ],
+    [
+      "HLS",
+      "HTTP Live Streaming. Distribuye contenidos con listas de reproducción y segmentos solicitados por HTTP."
+    ],
+    [
+      "HTTP y HTTPS",
+      "Hypertext Transfer Protocol intercambia peticiones y respuestas web. HTTPS protege ese intercambio mediante TLS."
+    ],
+    [
+      "IP",
+      "Internet Protocol. Hace posible direccionar y encaminar paquetes entre redes."
+    ],
+    [
+      "JPEG y PNG",
+      "Joint Photographic Experts Group da nombre a un formato de imagen que suele aplicar pérdidas. Portable Network Graphics comprime imágenes sin pérdida."
+    ],
+    [
+      "MAM y DAM",
+      "Media Asset Management administra activos multimedia. Digital Asset Management abarca activos digitales en general."
+    ],
+    [
+      "MP4 y MKV",
+      "MP4 pertenece a la familia MPEG-4. MKV es la extensión habitual de vídeo Matroska. Ambos organizan pistas audiovisuales y metadatos."
+    ],
+    [
+      "Muestra, canal y profundidad",
+      "Una muestra es una medida de amplitud en un instante de un canal. El estéreo conserva dos medidas por instante. La profundidad indica cuántos bits se asignan a cada medida. Si un fichero PCM tiene dos canales con la misma señal, la fórmula de tamaño sigue contando ambos."
+    ],
+    [
+      "PCM, Hz y fps",
+      "Pulse Code Modulation representa sonido mediante muestras numéricas. Hz indica frecuencia. Frames per second indica el número de fotogramas por segundo."
+    ],
+    [
+      "SIP, RTP y RTSP",
+      "Session Initiation Protocol señaliza sesiones. Real-time Transport Protocol transporta medios. Real Time Streaming Protocol controla sesiones de reproducción."
+    ],
+    [
+      "SMPTE ST 2110 y AES67",
+      "Society of Motion Picture and Television Engineers publica la familia ST 2110 para producción sobre IP. AES67 es un estándar de interoperabilidad de audio de la Audio Engineering Society."
+    ],
+    [
+      "SWF",
+      "Formato histórico de contenido asociado a Flash. En el ejercicio se distingue de los protocolos para enviar vídeo en directo."
     ]
   ],
   [
@@ -5408,28 +6033,52 @@ const GUIDE_TERMS = [
       "El nombre de sala y el usuario son atributos que cambian. El identificador de activo debe permanecer asociado a la misma unidad durante su ciclo de vida. Conservar ambos permite responder a dos preguntas diferentes: dónde está hoy y por qué lugares pasó."
     ],
     [
+      "UTC",
+      "Tiempo Universal Coordinado. Una referencia horaria común permite comparar registros de sistemas situados en zonas horarias distintas."
+    ],
+    [
       "Versión de un procedimiento",
       "Una fecha de modificación no basta para reconocer la versión aprobada. Registra qué cambió, en qué entorno se validó y desde cuándo se aplica. Si se necesita reconstruir una actuación pasada, debe poder saberse qué instrucciones estaban vigentes aquel día."
     ]
   ],
   [
     [
-      "Finalidad, base jurídica y destinatario",
-      "La finalidad explica para qué se usan los datos. La base jurídica justifica el tratamiento y el destinatario identifica a quién se comunican. Que dos departamentos pertenezcan a la misma organización no vuelve pertinente cualquier envío entre ellos."
+      "AEPD y DPD",
+      "La Agencia Española de Protección de Datos es la autoridad estatal de control. El delegado de protección de datos asesora y supervisa desde su función en la organización."
     ],
     [
       "Autenticidad y confidencialidad de un envío",
       "Puedes usar un canal cifrado y aun así entregar el documento a la persona equivocada por autocompletado de direcciones. Verifica identidad y necesidad del destinatario además de seleccionar un canal apropiado. La seguridad del transporte solo cubre una parte de la decisión."
+    ],
+    [
+      "Finalidad, base jurídica y destinatario",
+      "La finalidad explica para qué se usan los datos. La base jurídica justifica el tratamiento y el destinatario identifica a quién se comunican. Que dos departamentos pertenezcan a la misma organización no vuelve pertinente cualquier envío entre ellos."
+    ],
+    [
+      "RGPD, UE y LOPDGDD",
+      "Reglamento General de Protección de Datos de la Unión Europea y Ley Orgánica de Protección de Datos Personales y garantía de los derechos digitales."
+    ],
+    [
+      "SSD",
+      "Solid-State Drive. Unidad de almacenamiento persistente que suele utilizar memoria flash sin piezas móviles."
+    ],
+    [
+      "USB",
+      "Universal Serial Bus. Interfaz habitual de periféricos que también utiliza un tipo común de soporte portátil."
     ]
   ],
   [
+    [
+      "Medida técnica y organizativa",
+      "Regular silla y pantalla cambia el puesto físico. Distribuir tareas para alternar periodos de exposición cambia la organización del trabajo. En una evaluación real pueden ser necesarias ambas medidas, por ejemplo si los reflejos y la duración de la tarea contribuyen a la fatiga."
+    ],
     [
       "Peligro y riesgo laboral",
       "El peligro es una fuente posible de daño, como un conductor eléctrico deteriorado. El riesgo depende de la posibilidad de que el daño ocurra y de sus consecuencias. La comunicación temprana permite retirar la fuente o reducir la exposición antes de una lesión."
     ],
     [
-      "Medida técnica y organizativa",
-      "Regular silla y pantalla cambia el puesto físico. Distribuir tareas para alternar periodos de exposición cambia la organización del trabajo. En una evaluación real pueden ser necesarias ambas medidas, por ejemplo si los reflejos y la duración de la tarea contribuyen a la fatiga."
+      "RD y LPRL",
+      "Real Decreto y Ley de Prevención de Riesgos Laborales. Lee el número, el año y la materia antes de atribuir una regla a una norma."
     ]
   ]
 ];
@@ -5469,8 +6118,9 @@ function initializeCheatsheet() {
   function readChapter() {
     const topic = Number(picker.value);
     article.replaceChildren(element("h2", TOPIC_NAMES[topic]));
+    article.append(element("p", GUIDE_FOUNDATIONS[topic - 1]));
     const glossary = document.createElement("details");
-    glossary.append(element("summary", "Consultar términos del tema"));
+    glossary.append(element("summary", "Siglas y conceptos del tema"));
     const definitions = document.createElement("dl");
     for (const [term, meaning] of GUIDE_TERMS[topic - 1]) {
       definitions.append(element("dt", term), element("dd", meaning));
@@ -5504,7 +6154,8 @@ function initializeCheatsheet() {
           block.append(element("code", note.code));
           point.append(block);
         }
-        point.append(element("p", note.body), element("p", note.application));
+        point.append(element("p", note.body));
+        if (note.application) point.append(element("p", note.application));
         article.append(point);
       }
       for (const sample of section.walkthroughs || []) {
