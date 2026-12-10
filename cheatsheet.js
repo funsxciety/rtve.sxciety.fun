@@ -6104,6 +6104,164 @@ const GUIDE_SOURCES = [
   [["BOE · Ley de Prevención de Riesgos Laborales", "https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"], ["BOE · Pantallas de visualización", "https://www.boe.es/buscar/act.php?id=BOE-A-1997-8671"], ["BOE · Manipulación manual de cargas", "https://www.boe.es/buscar/act.php?id=BOE-A-1997-8670"], ["BOE · Riesgo eléctrico", "https://www.boe.es/buscar/act.php?id=BOE-A-2001-11881"], ["BOE · Accidente de trabajo, artículo 156", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a156"]]
 ];
 
+const GUIDE_EXERCISES = {
+  4: [
+    {
+      title: "Red, difusión y rango de hosts en /27",
+      prompt: "Un puesto tiene la dirección 192.168.10.78/27. Calcula la máscara decimal, la dirección de red, la de difusión y los hosts asignables.",
+      steps: [
+        "IPv4 tiene 32 bits. Con /27 quedan 32 − 27 = 5 bits para la parte de host. Cinco duplicaciones desde 1 dan 32, así que cada bloque abarca 32 direcciones.",
+        "Los tres primeros octetos de la máscara son 255. En el último, resta el tamaño del bloque a 256. Sale 256 − 32 = 224.",
+        "Escribe los inicios .0, .32, .64 y .96. El 78 cae entre .64 y .95. La red empieza en .64 y la difusión es .95, justo antes del bloque siguiente.",
+        "Quita ambos extremos. Quedan 192.168.10.65–192.168.10.94, con 32 − 2 = 30 hosts asignables. La máscara es 255.255.255.224."
+      ]
+    },
+    {
+      title: "Elegir máscara para 50 equipos",
+      prompt: "Puedes utilizar 10.20.30.0/24. Encuentra el bloque convencional más pequeño para 50 interfaces. Usa el primer bloque disponible.",
+      steps: [
+        "El bloque también debe reservar red y difusión. Necesitas al menos 50 + 2 = 52 direcciones en total.",
+        "Prueba las potencias cercanas. Con 5 bits hay 32 direcciones y con 6 hay 64. Seis es el mínimo que alcanza 52.",
+        "Resta esos seis bits a 32. Sale /26, con máscara 255.255.255.192 porque 256 − 64 = 192.",
+        "El primer bloque es 10.20.30.0/26. Va de .0 a .63 y permite asignar .1–.62. Si esos 50 equipos requieren además una interfaz para la puerta de enlace, todavía queda capacidad."
+      ]
+    },
+    {
+      title: "Dividir una red en al menos seis subredes",
+      prompt: "Divide 172.16.40.0/24 en al menos seis bloques iguales. Maximiza el número de hosts por bloque. Indica la tercera subred, contando la que comienza en .0 como primera.",
+      steps: [
+        "Tomar dos bits da 4 bloques. Tomar tres da 8. Tres es el mínimo para llegar a seis.",
+        "Suma tres al prefijo original. /24 pasa a /27 y quedan cinco bits de host. El salto es 32.",
+        "Escribe los primeros inicios. El primero es .0, el segundo .32 y el tercero .64.",
+        "La tercera subred es 172.16.40.64/27. Su difusión es .95 y admite .65–.94, es decir, 30 hosts."
+      ]
+    },
+    {
+      title: "Subred cuando el salto cambia el tercer octeto",
+      prompt: "Para 172.20.19.250/21, calcula red, difusión y cantidad de hosts asignables.",
+      steps: [
+        "Un /21 tiene dos octetos de máscara completos y cinco unos en el tercero. Suma 128 + 64 + 32 + 16 + 8 = 248. La máscara es 255.255.248.0.",
+        "El salto se aplica al tercer octeto. 256 − 248 = 8. Los bloques comienzan en 0, 8, 16 y 24. El 19 cae en el bloque que empieza en 16.",
+        "La red es 172.20.16.0. El siguiente bloque empieza en 172.20.24.0, de modo que la difusión es 172.20.23.255.",
+        "Quedan 11 bits de host. Duplica 1024 para obtener 2048 direcciones y resta dos. Hay 2046 hosts convencionales."
+      ]
+    },
+    {
+      title: "Dos puestos y una puerta de enlace",
+      prompt: "A tiene 192.168.8.190/26 y B tiene 192.168.8.193/26. Ambos están configurados con puerta 192.168.8.129. ¿Comparten subred? ¿Para quién es directamente alcanzable la puerta según la máscara?",
+      steps: [
+        "Con /26 el último octeto avanza en bloques de 64. Los dos bloques relevantes son .128–.191 y .192–.255.",
+        "A cae en la primera subred y B en la segunda. La comunicación entre ellas requiere una ruta.",
+        "La puerta .129 pertenece al mismo bloque que A y es una dirección asignable. El bloque de B empieza en .192, por lo que .129 queda fuera de su enlace lógico ordinario.",
+        "B necesita una puerta alcanzable dentro de su propio bloque o una configuración de encaminamiento especial. Una dirección asignable del bloque solo sirve como puerta si corresponde a un router configurado para ello."
+      ]
+    }
+  ],
+  8: [
+    {
+      title: "Predecir filas tras WHERE y ORDER BY",
+      prompt: "Escribe una consulta que devuelva los títulos de Radio con al menos 20 minutos, de mayor a menor duración. Predice el resultado a mano.",
+      input: "programas(titulo, medio, minutos)\nAlba   Radio  20\nFoco   TV     40\nPulso  Radio  30\nBreve  Radio  15\n",
+      steps: [
+        "Aplica las dos condiciones de WHERE a cada fila. Foco queda fuera por medio y Breve por duración.",
+        "Alba entra porque >= incluye 20. Ordena las dos filas restantes por minutos de mayor a menor. Pulso tiene 30 y Alba 20.",
+        "Como SELECT pide solo titulo, el resultado es una columna con Pulso y Alba, en ese orden."
+      ],
+      query: "SELECT titulo\nFROM programas\nWHERE medio = 'Radio' AND minutos >= 20\nORDER BY minutos DESC, titulo;"
+    },
+    {
+      title: "Agrupar y filtrar con HAVING",
+      prompt: "Devuelve los departamentos cuyo gasto total sea al menos 100 euros y su total. Calcula el resultado antes de escribir la consulta.",
+      input: "gastos(departamento, euros)\nAudio  60\nAudio  40\nVideo  90\nRedes  70\nRedes  50",
+      steps: [
+        "Agrupa por departamento. Suma Audio 60 + 40 = 100, Video 90 y Redes 70 + 50 = 120.",
+        "Aplica el mínimo al total de cada grupo con HAVING. Salen Redes con 120 y Audio con 100. Video queda fuera.",
+        "Si aplicaras WHERE euros >= 100, todas las filas se descartarían antes de agrupar porque ningún gasto individual llega a 100."
+      ],
+      query: "SELECT departamento, SUM(euros) AS total\nFROM gastos\nGROUP BY departamento\nHAVING SUM(euros) >= 100\nORDER BY total DESC;"
+    },
+    {
+      title: "Contar emisiones con LEFT JOIN",
+      prompt: "Muestra todos los canales y cuántas emisiones tiene cada uno. ¿Qué resultado daría COUNT(*) en el canal sin emisiones?",
+      input: "canales(id, nombre)     emisiones(id, canal_id)\n1  Radio                11  1\n2  TV                   12  1\n3  Web                  13  2",
+      steps: [
+        "Recorre canales primero. Radio coincide con dos filas de emisiones, TV con una y Web con ninguna.",
+        "LEFT JOIN conserva a Web en una fila con las columnas de emisiones en NULL. En esa fila COUNT(e.id) cuenta cero valores presentes.",
+        "El recuento es Radio 2, TV 1 y Web 0. COUNT(*) daría Web 1 porque cuenta la fila conservada por la unión."
+      ],
+      query: "SELECT c.nombre, COUNT(e.id) AS total\nFROM canales AS c\nLEFT JOIN emisiones AS e ON e.canal_id = c.id\nGROUP BY c.id, c.nombre\nORDER BY c.id;"
+    },
+    {
+      title: "Detectar qué hace NULL en un filtro",
+      prompt: "Con correos «ana@ejemplo.org», NULL, «ana@ejemplo.org» y NULL, calcula COUNT(*), COUNT(correo) y COUNT(DISTINCT correo). Escribe el filtro para recuperar solo los contactos sin correo.",
+      steps: [
+        "Cada registro cuenta para COUNT(*), así que salen 4 aunque a dos les falte un valor.",
+        "COUNT(correo) cuenta los dos valores presentes. DISTINCT reúne las dos apariciones del mismo correo, de modo que COUNT(DISTINCT correo) da 1.",
+        "Para encontrar la ausencia usa IS NULL. Una igualdad con NULL no se vuelve verdadera en las filas ausentes. Si una fila guardara una cadena vacía, todavía tendría un valor de texto y el filtro no la elegiría."
+      ],
+      query: "SELECT COUNT(*), COUNT(correo), COUNT(DISTINCT correo)\nFROM contactos;\n\nSELECT id FROM contactos WHERE correo IS NULL;"
+    },
+    {
+      title: "Desempatar un listado de los dos primeros",
+      prompt: "Devuelve dos programas del 12 de diciembre de 2026, priorizando la audiencia más alta y el identificador menor en caso de empate. Usa sintaxis con LIMIT.",
+      input: "audiencias(id, fecha, espectadores)\n7  2026-12-12  300\n2  2026-12-12  300\n4  2026-12-12  500\n1  2026-12-11  900",
+      steps: [
+        "WHERE excluye el id 1 aunque tenga la mayor cifra, porque pertenece a otro día.",
+        "Al ordenar por espectadores DESC sale primero el id 4. Los ids 2 y 7 empatan a 300. El criterio id ASC coloca 2 antes de 7.",
+        "Tras ordenar, LIMIT 2 conserva los ids 4 y 2. Un segundo criterio explícito hace que el resultado sea reproducible."
+      ],
+      query: "SELECT id, espectadores\nFROM audiencias\nWHERE fecha = '2026-12-12'\nORDER BY espectadores DESC, id ASC\nLIMIT 2;"
+    }
+  ],
+  15: [
+    {
+      title: "Caudal y tamaño de audio PCM estéreo",
+      prompt: "Una grabación PCM sin comprimir usa 48 kHz, 16 bits por muestra y dos canales. Calcula su tasa en Mbit/s y el tamaño de un minuto en MB decimales. Ignora cabeceras.",
+      steps: [
+        "Convierte primero la profundidad. 16 bits son 2 bytes por muestra. Dos canales ocupan 2 × 2 = 4 bytes por cada instante muestreado.",
+        "Multiplica 48 000 instantes por cuatro. Obtienes 192 000 bytes/s. Multiplica por ocho para recuperar bits. Descompón 192 × 8 en 200 × 8 − 8 × 8 = 1536. Son 1,536 Mbit/s.",
+        "Para un minuto, multiplica 192 kB/s por 60 s. Seis por 192 da 1152 y al multiplicar por diez resulta 11 520 kB, equivalentes a 11,52 MB."
+      ]
+    },
+    {
+      title: "Cambiar profundidad sin rehacer toda la cuenta",
+      prompt: "A 48 kHz y dos canales, el audio PCM de 16 bits necesita 1,536 Mbit/s. ¿Qué tasa tendrá al pasar a 24 bits? ¿Qué tamaño ocuparán 10 segundos en MB?",
+      steps: [
+        "Solo cambia la profundidad. Pasar de 16 a 24 multiplica por 24 ÷ 16 = 1,5. Suma al valor original su mitad, 0,768.",
+        "La nueva tasa es 1,536 + 0,768 = 2,304 Mbit/s. Divide por ocho para obtener 0,288 MB/s. Una comprobación rápida es 288 × 8 = 2304.",
+        "Mueve la coma un lugar al multiplicar por diez segundos. Se obtienen 2,88 MB sin cabeceras."
+      ]
+    },
+    {
+      title: "Nyquist con 44,1 kHz",
+      prompt: "¿Cuál es la frecuencia de Nyquist de un audio muestreado a 44,1 kHz? ¿Dónde queda respecto a una componente de 23 kHz?",
+      steps: [
+        "Divide la frecuencia de muestreo entre dos. La mitad de 44 es 22 y la mitad de 0,1 es 0,05.",
+        "El resultado es 22,05 kHz. La componente de 23 kHz queda por encima del límite.",
+        "Para evitar que componentes demasiado altas aparezcan como frecuencias falsas, un filtro antialias reduce esas componentes antes de muestrear. La frecuencia de Nyquist es una frontera teórica y el filtro real necesita margen."
+      ]
+    },
+    {
+      title: "Tamaño de vídeo con una pista de audio",
+      prompt: "Un vídeo usa 8 Mbit/s y su audio 0,256 Mbit/s. Ambas tasas son constantes. ¿Cuánto ocupan dos minutos en MB decimales sin sobrecarga?",
+      steps: [
+        "Divide cada tasa entre ocho. El vídeo ocupa 1 MB/s y el audio 0,032 MB/s, es decir, 32 kB/s.",
+        "Dos minutos son 120 s. El vídeo ocupa 120 MB. Para el audio calcula 32 × 120 kB como 32 × 12 × 10 = 3840 kB.",
+        "Convierte el audio a 3,84 MB y suma. El total es 123,84 MB. Se suman tamaños en la misma unidad."
+      ]
+    },
+    {
+      title: "Resolución, fotogramas y tamaño sin comprimir",
+      prompt: "Un clip de 10 segundos tiene 1280 × 720 píxeles, 25 fotogramas/s y 24 bits por píxel. Calcula la relación de aspecto con píxeles cuadrados, los fotogramas y el tamaño en MB decimales. Ignora audio, relleno y cabeceras.",
+      steps: [
+        "Divide 1280 y 720 entre 80. Obtienes 16:9. Multiplica la cadencia por el tiempo. 25 × 10 = 250 fotogramas.",
+        "Cada píxel ocupa 24 ÷ 8 = 3 bytes. Un fotograma tiene 1280 × 720 = 921 600 píxeles, así que ocupa 2 764 800 bytes.",
+        "Para multiplicar por 250, multiplica por 1000 y divide entre 4. Sale 691 200 000 bytes, es decir, 691,2 MB. Esta cuenta aplica al vídeo sin comprimir bajo las condiciones del enunciado."
+      ]
+    }
+  ]
+};
+
 function initializeCheatsheet() {
   const picker = document.getElementById("guide-topic");
   const article = document.getElementById("guide-lesson");
@@ -6113,6 +6271,45 @@ function initializeCheatsheet() {
     const node = document.createElement(tag);
     node.textContent = text;
     return node;
+  }
+
+  function renderExercises(exercises, contents) {
+    const heading = element("h3", "Ejercicios sin calculadora");
+    heading.tabIndex = -1;
+    const jump = element("button", heading.textContent);
+    jump.type = "button";
+    jump.className = "text-button";
+    jump.addEventListener("click", () => heading.focus());
+    const item = document.createElement("li");
+    item.append(jump);
+    contents.append(item);
+
+    const practice = document.createElement("section");
+    practice.className = "guide-exercises";
+    practice.append(heading);
+    for (const exercise of exercises) {
+      const problem = document.createElement("section");
+      problem.append(element("h4", exercise.title), element("p", exercise.prompt));
+      if (exercise.input) {
+        const input = document.createElement("pre");
+        input.append(element("code", exercise.input));
+        problem.append(input);
+      }
+
+      const solution = document.createElement("details");
+      solution.append(element("summary", "Ver solución paso a paso"));
+      const steps = document.createElement("ol");
+      for (const step of exercise.steps) steps.append(element("li", step));
+      solution.append(steps);
+      if (exercise.query) {
+        const query = document.createElement("pre");
+        query.append(element("code", exercise.query));
+        solution.append(query);
+      }
+      problem.append(solution);
+      practice.append(problem);
+    }
+    article.append(practice);
   }
 
   function readChapter() {
@@ -6130,6 +6327,7 @@ function initializeCheatsheet() {
     const contents = document.createElement("ul");
     contents.className = "guide-contents";
     article.append(contents);
+    if (GUIDE_EXERCISES[topic]) renderExercises(GUIDE_EXERCISES[topic], contents);
     for (const section of GUIDE_CHAPTERS[topic - 1]) {
       const heading = element("h3", section.title);
       heading.tabIndex = -1;
