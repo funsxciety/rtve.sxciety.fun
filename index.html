@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="RTVE Estudio">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="Estudia los 18 temas de Técnica Informática RTVE con 416 preguntas, test, Trivial y flashcards.">
+  <meta name="description" content="Estudia los 18 temas de Técnica Informática RTVE con 783 preguntas, test, Trivial y flashcards.">
   <title>RTVE Estudio · Técnica Informática</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
@@ -21,6 +21,8 @@
   <script defer src="./app.js"></script>
   <script type="module" crossorigin src="./assets/index-BfqNxbAB.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DJOxkLuZ.css">
+  <link rel="stylesheet" href="./cheatsheet.css">
+  <script defer src="./cheatsheet.js"></script>
 </head>
 <body class="view-home">
   <div id="app" class="app-main">
@@ -41,6 +43,12 @@
 <button id="go-play" class="secondary-button">Elegir modalidad →</button></section>
 
       </div>
+    </section>
+    <section id="guide-view" aria-labelledby="guide-title" hidden>
+      <header class="panel-heading"><h1 id="guide-title" tabindex="-1">Cheatsheet</h1></header>
+      <label for="guide-topic">Tema del programa</label>
+      <select id="guide-topic"></select>
+      <article id="guide-lesson"></article>
     </section>
     <section id="activity-view" class="activity-view" aria-labelledby="activity-title" hidden>
       <header class="panel-heading"><h1 id="activity-title" tabindex="-1">Actividad</h1><div class="study-consistency"><strong id="study-level">Nivel 1</strong><span id="study-xp">0 XP</span><span><strong id="study-streak">0</strong> días seguidos</span></div></header>
