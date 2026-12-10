@@ -1,9 +1,9 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = "rtve-estudio-pwa-cheatsheet-20261210";
+const CACHE_NAME = "rtve-estudio-pwa-cheatsheet-20261210b";
 const CACHE_FILES = [
-  "./app.js",
-  "./cheatsheet.js",
-  "./cheatsheet.css",
+  "./app.js?v=c5364b2",
+  "./cheatsheet.js?v=c5364b2",
+  "./cheatsheet.css?v=c5364b2",
   "./assets/0026-get-fonts.gstatic.com__s_dmsans_v17_rP2Hp2ywxg089UriCZOIHTWEBlw-BNY05QUC.woff2",
   "./assets/0031-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrodmhHkjkotbA-0GQ79yac.woff2",
   "./assets/0032-get-fonts.gstatic.com__s_dmsans_v17_rP2Fp2ywxg089UriCZa4ET-DJF4e8BH9-Dn8Y1iLA.woff2",
@@ -15,7 +15,7 @@ const CACHE_FILES = [
   "./assets/0040-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrgdmhHkjkotbA-DqVHphH-.woff2",
   "./assets/0041-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrkdmhHkjkotbA-Dyk9XLrL.woff2",
   "./assets/0042-get-onts.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko-pyAoGB9p.woff2",
-  "./assets/index-BfqNxbAB.js",
+  "./assets/index-BfqNxbAB.js?v=c5364b2",
   "./assets/index-DJOxkLuZ.css",
   "./exam-media/TEI-2020-032.webp",
   "./exam-media/TEI-2023-027.webp",
