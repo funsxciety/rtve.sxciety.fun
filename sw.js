@@ -1,9 +1,9 @@
 const CACHE_PREFIX = "rtve-estudio-pwa-";
-const CACHE_NAME = "rtve-estudio-pwa-cheatsheet-20261210h";
+const CACHE_NAME = "rtve-estudio-pwa-cheatsheet-20261210i";
 const CACHE_FILES = [
   "./app.js?v=c5364b2",
-  "./cheatsheet.js?v=practica-guardada",
-  "./cheatsheet.css?v=practica12",
+  "./cheatsheet.js?v=progreso-temas",
+  "./cheatsheet.css?v=progreso-temas",
   "./assets/0026-get-fonts.gstatic.com__s_dmsans_v17_rP2Hp2ywxg089UriCZOIHTWEBlw-BNY05QUC.woff2",
   "./assets/0031-get-s.gstatic.com__s_geistmono_v6_or3nQ6H-1_WfwkMZI_qYFrodmhHkjkotbA-0GQ79yac.woff2",
   "./assets/0032-get-fonts.gstatic.com__s_dmsans_v17_rP2Fp2ywxg089UriCZa4ET-DJF4e8BH9-Dn8Y1iLA.woff2",

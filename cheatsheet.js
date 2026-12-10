@@ -6831,7 +6831,7 @@ function initializeCheatsheet() {
   }
 
   function readPractice() {
-    const empty = { pending: [], draws: {}, session: null };
+    const empty = { pending: [], draws: {}, session: null, history: [] };
     try {
       const saved = JSON.parse(localStorage.getItem(practiceKey));
       if (!saved || typeof saved !== "object") return empty;
@@ -6844,10 +6844,11 @@ function initializeCheatsheet() {
           return Number.isInteger(answer) && answer >= 0 && answer < practiceQuestions.get(id).options.length
             ? answer : null;
         }),
+        kind: current.kind === "review" ? "review" : "practice",
         corrected: current.corrected === true
       } : null;
       const draws = saved.draws && typeof saved.draws === "object" && !Array.isArray(saved.draws) ? saved.draws : {};
-      return { pending: knownIds(saved.pending), draws, session };
+      return { pending: knownIds(saved.pending), draws, session, history: readPracticeHistory(saved.history, session) };
     } catch (error) {
       storageWarning = !(error instanceof SyntaxError);
       return empty;
@@ -6878,6 +6879,10 @@ function initializeCheatsheet() {
     picker.hidden = true;
     for (const label of picker.labels) label.hidden = true;
     practicePanel.hidden = false;
+    resumePractice();
+  }
+
+  function resumePractice() {
     const session = practiceState.session;
     if (!session) showPracticeSetup();
     else if (session.corrected) showPracticeResults(currentQuestions(), session.answers);
@@ -6900,7 +6905,7 @@ function initializeCheatsheet() {
     return button;
   }
 
-  function showPracticeScreen(title) {
+  function showPracticeScreen(title, showProgress = true) {
     const heading = element("h2", title);
     heading.tabIndex = -1;
     practicePanel.replaceChildren(heading);
@@ -6908,14 +6913,17 @@ function initializeCheatsheet() {
     warning.className = "guide-practice-warning";
     warning.setAttribute("role", "status");
     warning.hidden = !storageWarning;
-    practicePanel.append(practiceButton("Volver al temario", closePractice), warning);
+    practicePanel.append(practiceButton("Volver al temario", closePractice));
+    if (showProgress) practicePanel.append(practiceButton("Ver progreso", showPracticeProgress));
+    practicePanel.append(warning);
     heading.focus();
   }
 
-  function beginPractice(questions) {
+  function beginPractice(questions, kind = "practice") {
     practiceState.session = {
       ids: questions.map(question => question.id),
       answers: questions.map(() => null),
+      kind,
       corrected: false
     };
     savePractice();
@@ -6945,7 +6953,7 @@ function initializeCheatsheet() {
   function showPendingButton(label) {
     if (!practiceState.pending.length) return;
     practicePanel.append(practiceButton(label + " (" + practiceState.pending.length + ")", () => {
-      beginPractice(shuffle(practiceState.pending.map(id => practiceQuestions.get(id))));
+      beginPractice(shuffle(practiceState.pending.map(id => practiceQuestions.get(id))), "review");
     }, true));
   }
 
@@ -7031,6 +7039,11 @@ function initializeCheatsheet() {
       practiceState.pending = [...pending];
       practiceState.session.answers = answers;
       practiceState.session.corrected = true;
+      practiceState.history.push({
+        date: Date.now(),
+        kind: practiceState.session.kind,
+        topics: countPracticeResults(questions, answers)
+      });
       savePractice();
       showPracticeResults(questions, answers);
       updatePracticeEntry();
@@ -7068,6 +7081,92 @@ function initializeCheatsheet() {
       details.append(steps);
       practicePanel.append(details);
     });
+  }
+
+  function countPracticeResults(questions, answers) {
+    const topics = {};
+    questions.forEach((question, index) => {
+      const counts = topics[question.topic] ??= { total: 0, correct: 0, blank: 0 };
+      counts.total++;
+      if (answers[index] === question.answer) counts.correct++;
+      if (answers[index] === null) counts.blank++;
+    });
+    return topics;
+  }
+
+  function readPracticeHistory(saved, session) {
+    if (!Array.isArray(saved)) {
+      if (!session?.corrected) return [];
+      const questions = session.ids.map(id => practiceQuestions.get(id));
+      return [{ date: null, kind: "previous", topics: countPracticeResults(questions, session.answers) }];
+    }
+    return saved.filter(entry => entry?.topics && Object.values(entry.topics).every(counts =>
+      Number.isInteger(counts?.total) && counts.total > 0 &&
+      Number.isInteger(counts.correct) && counts.correct >= 0 &&
+      Number.isInteger(counts.blank) && counts.blank >= 0 &&
+      counts.correct + counts.blank <= counts.total
+    ));
+  }
+
+  function practicePercent(correct, total) {
+    return total ? Math.round(100 * correct / total) + " %" : "—";
+  }
+
+  function showPracticeProgress() {
+    showPracticeScreen("Progreso de práctica", false);
+    practicePanel.append(practiceButton("Volver a la práctica", resumePractice, true));
+    const table = document.createElement("table");
+    table.className = "guide-practice-progress";
+    const headers = table.createTHead().insertRow();
+    for (const label of ["Tema", "Aciertos", "Porcentaje", "Por repasar"]) {
+      const header = element("th", label);
+      header.scope = "col";
+      headers.append(header);
+    }
+    const body = table.createTBody();
+    for (const { label } of Object.values(GUIDE_PRACTICE)) {
+      let correct = 0;
+      let total = 0;
+      for (const entry of practiceState.history) {
+        const counts = entry.topics[label];
+        if (!counts) continue;
+        correct += counts.correct;
+        total += counts.total;
+      }
+      const pending = practiceState.pending.filter(id => practiceQuestions.get(id).topic === label).length;
+      const row = body.insertRow();
+      const heading = element("th", label);
+      heading.scope = "row";
+      row.append(heading, element("td", correct + " de " + total),
+        element("td", practicePercent(correct, total)), element("td", String(pending)));
+    }
+    practicePanel.append(table, element("p", "El porcentaje divide los aciertos entre todos los ejercicios corregidos, incluidos los que quedaron en blanco. Repetir un ejercicio cuenta como otro intento."));
+    practicePanel.append(element("h3", "Historial de sesiones"));
+    if (!practiceState.history.length) {
+      practicePanel.append(element("p", "Tu primera sesión aparecerá aquí cuando la corrijas."));
+      return;
+    }
+
+    for (const entry of practiceState.history.slice().reverse()) {
+      const byTopic = Object.entries(entry.topics);
+      const total = byTopic.reduce((sum, [, counts]) => sum + counts.total, 0);
+      const correct = byTopic.reduce((sum, [, counts]) => sum + counts.correct, 0);
+      const date = entry.date ? new Date(entry.date) : null;
+      const when = date ? date.toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "Fecha sin registrar";
+      const label = entry.kind === "review" ? "Repaso" :
+        entry.kind === "previous" ? "Última corrección anterior" :
+        byTopic.length === 1 ? byTopic[0][0] : "Mixto";
+      const record = document.createElement("details");
+      record.append(element("summary", when + " · " + label + " · " + correct + " de " + total + " aciertos"));
+      const list = document.createElement("ul");
+      for (const [topic, counts] of byTopic) {
+        const wrong = counts.total - counts.correct - counts.blank;
+        list.append(element("li", topic + " · " + counts.correct + " de " + counts.total + " aciertos (" +
+          practicePercent(counts.correct, counts.total) + ") · " + wrong + (wrong === 1 ? " fallo" : " fallos") + " · " + counts.blank + " en blanco"));
+      }
+      record.append(list);
+      practicePanel.append(record);
+    }
   }
 
   function renderExercises(exercises, contents) {

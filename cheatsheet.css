@@ -30,3 +30,7 @@
 .guide-practice ol { padding-left:1.4rem; }
 .guide-practice li + li { margin-top:.55rem; }
 .guide-practice button { margin:.35rem .25rem .35rem 0; }
+
+.guide-practice-progress { border-collapse:collapse; width:100%; margin:1rem 0; font-size:clamp(.8rem,2.8vw,1rem); }
+.guide-practice-progress th, .guide-practice-progress td { padding:.65rem .35rem; border-bottom:1px solid #666; text-align:left; vertical-align:top; }
+.guide-practice-progress thead th { vertical-align:bottom; }
